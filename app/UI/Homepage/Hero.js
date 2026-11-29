@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 // season: "winter" = tylko zimą, "summer" = tylko latem, brak = cały rok
-// Kolejność w tablicy = kolejność slajdów. Sezon ustawiasz w lib/season.js
+// Kolejność w tablicy = kolejność slajdów. Sezon ustawiasz w CMS (Ustawienia sezonu)
 const ALL_SLIDES = [
   {
     season: "winter",

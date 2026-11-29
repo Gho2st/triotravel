@@ -10,6 +10,12 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // kulig walentynkowy (hu) miał inny początek adresu niż pozostałe kuligi – ujednolicone przy CMS
+      {
+        source: "/hu/szankozas/valentin-napi",
+        destination: "/hu/sz%C3%A1nk%C3%B3z%C3%A1s/valentin-napi",
+        permanent: true,
+      },
       {
         source: "/wycieczki-jednodniowe/92-spacer-w-koronach-drzew",
         destination: "/wycieczki-jednodniowe/spacer-w-koronach-drzew",

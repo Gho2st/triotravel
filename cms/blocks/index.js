@@ -133,6 +133,9 @@ const Prices = {
       fields: [
         text("col1", "Nagłówek kolumny 1", { defaultValue: "Bilet" }),
         text("col2", "Nagłówek kolumny 2", { defaultValue: "Cena" }),
+        text("col3", "Nagłówek kolumny 3 (opcjonalnie)", {
+          admin: { description: "Np. druga cena (inny termin). Puste = 2 kolumny." },
+        }),
       ],
     },
     {
@@ -148,8 +151,11 @@ const Prices = {
         {
           type: "row",
           fields: [
-            text("label", "Nazwa", { admin: { width: "60%" } }),
-            text("price", "Cena", { admin: { width: "40%" } }),
+            text("label", "Nazwa", { admin: { width: "50%" } }),
+            text("price", "Cena", { admin: { width: "25%" } }),
+            text("price2", "Cena (kolumna 3)", {
+              admin: { width: "25%", condition: (_, __, { blockData }) => Boolean(blockData?.col3) },
+            }),
           ],
         },
       ],
@@ -246,6 +252,30 @@ const Why = {
   ],
 };
 
+const Heading = {
+  slug: "heading",
+  labels: { singular: "Nagłówek", plural: "Nagłówki" },
+  fields: [
+    text("title", "Nagłówek"),
+    text("subtitle", "Podtytuł (mniejszy, opcjonalnie)"),
+  ],
+};
+
+const Checklist = {
+  slug: "checklist",
+  labels: { singular: "Lista z ptaszkami", plural: "Listy z ptaszkami" },
+  fields: [
+    text("title", "Nagłówek (np. „W cenie”)"),
+    {
+      name: "items",
+      type: "array",
+      label: "Punkty",
+      labels: { singular: "Punkt", plural: "Punkty" },
+      fields: [text("text", "Tekst")],
+    },
+  ],
+};
+
 const Paragraph = {
   slug: "text",
   labels: { singular: "Akapit", plural: "Akapity" },
@@ -290,7 +320,9 @@ const Widget = {
 
 export const TRIP_BLOCKS = [
   TextImage,
+  Heading,
   List,
+  Checklist,
   Prices,
   Program,
   Days,

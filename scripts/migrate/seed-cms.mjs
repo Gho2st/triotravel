@@ -30,6 +30,9 @@ const pages = JSON.parse(
 // podstrony, których nie ma w katalogu kart
 const EXTRA_TRIPS = {
   tatryZakopane: { link: "/wycieczki-jednodniowe/tatry-i-zakopane" },
+  // kuligi poza listą (sezonowe) – karty z kuligi.cards.3/4
+  kuligSylwester: { card: 3, image: "/kuligi/sylwestrowy.webp", link: "/kuligi/wieczor-sylwestrowy" },
+  kuligWalentynkowy: { card: 4, image: "/walentynki.svg", link: "/kuligi/walentynkowy" },
 };
 
 const payload = await getPayload({ config });
@@ -133,11 +136,12 @@ async function pageFields(dir, locale) {
     pageType: "cms",
     slug: p.slug,
     heading: unescape(p.heading),
-    hideHero: !p.hero,
+    hideHero: !p.hero && !p.heroVideo,
     intro: { heading: unescape(p.intro.heading ?? ""), text: markupToLexical(p.intro.text) },
     layout,
     gallery,
     showCta: p.showCta,
+    heroVideo: p.heroVideo ? unescape(p.heroVideo) : null,
     metaTitle: unescape(p.metaTitle),
     metaDescription: unescape(p.metaDescription),
   };
@@ -159,7 +163,8 @@ function withIds(data, saved) {
 }
 
 // ---------- zapis ----------
-const pageDirByLink = Object.fromEntries(Object.keys(pages).map((d) => [`/wycieczki-jednodniowe/${d}`, d]));
+// klucze w trip-pages.json to polskie adresy podstron
+const pageDirByLink = Object.fromEntries(Object.keys(pages).map((k) => [k, k]));
 const allTrips = { ...TRIPS, ...EXTRA_TRIPS };
 const idByKey = {};
 
@@ -179,11 +184,19 @@ for (const [key, trip] of Object.entries(allTrips)) {
   const img = trip.image
     ? typeof trip.image === "string" ? { summer: trip.image } : trip.image
     : { summer: pages[dir].locales.pl.hero.src };
+  // inne zdjęcie pod nagłówkiem niż na karcie (np. kulig sylwestrowy)
+  const heroSrc = isCms ? pages[dir].locales.pl.hero?.src : null;
+  const heroImage =
+    heroSrc && typeof heroSrc === "string" && heroSrc !== img.summer && heroSrc !== img.winter
+      ? await media(heroSrc, byLocale(dir, (lp) => unescape(lp.hero?.alt)))
+      : null;
   const pl = texts("pl");
 
   const base = {
     ...pl,
     key,
+    kind: trip.link?.startsWith("/kuligi") ? "sleigh" : "trip",
+    heroImage,
     category: trip.category,
     popular: Boolean(trip.popular),
     imageSummer: await media(img.summer, { pl: pl.title }),
@@ -218,6 +231,7 @@ await payload.updateGlobal({
     tripsSummer: ids(TRIPS_PAGE.summer),
     carouselWinter: ids(HOMEPAGE_CAROUSEL.winter),
     carouselSummer: ids(HOMEPAGE_CAROUSEL.summer),
+    sleighs: ids(["kuligKoscielisko", "kuligDolina"]),
   },
   context: ctx,
 });

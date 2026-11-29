@@ -56,6 +56,16 @@ export const Season = {
             tripList("carouselSummer", "Karuzela na stronie głównej (lato)"),
           ],
         },
+        {
+          label: "Kuligi",
+          fields: [
+            tripList(
+              "sleighs",
+              "Kuligi na stronie /kuligi",
+              "Kolejność = kolejność na stronie. Kulig, którego tu nie ma (np. sylwestrowy poza sezonem), nie pojawi się na liście, ale jego podstrona dalej działa.",
+            ),
+          ],
+        },
       ],
     },
   ],

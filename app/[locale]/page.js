@@ -7,17 +7,18 @@ import Services from "../UI/Homepage/Services";
 import Reviews from "../UI/Reviews";
 import FacebookPosts from "../UI/Homepage/FacebookPosts";
 import { createMetadata } from "@/lib/metadata";
-import { getCarouselItems, getSeason, getTripLinkMap } from "@/lib/cms";
+import { getCarouselItems, getSeason, getTripImage, getTripLinkMap } from "@/lib/cms";
 
 export const generateMetadata = createMetadata("metadata.homepage", "/");
 
 export default async function Home({ params }) {
   const { locale } = await params;
   // sezon i karuzelę edytujesz w panelu CMS (/cms → Ustawienia sezonu)
-  const [season, carousel, tripLinks] = await Promise.all([
+  const [season, carousel, tripLinks, kasprowy] = await Promise.all([
     getSeason(locale),
     getCarouselItems(locale),
     getTripLinkMap(locale),
+    getTripImage(locale, "kasprowy"),
   ]);
 
   return (
@@ -29,7 +30,7 @@ export default async function Home({ params }) {
       <Why />
       <Services />
       <Reviews />
-      <Cta />
+      <Cta background={kasprowy?.url} />
     </>
   );
 }

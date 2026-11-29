@@ -8,7 +8,8 @@ import path from "node:path";
 import { parse } from "@babel/parser";
 
 const ROOT = process.cwd();
-const TRIPS_DIR = path.join(ROOT, "app/[locale]/wycieczki-jednodniowe");
+// sekcje stron z podstronami: wycieczki jednodniowe i kuligi
+const PAGE_DIRS = ["wycieczki-jednodniowe", "kuligi"];
 const LOCALES = ["pl", "en", "de", "ar", "hu", "es"];
 const OUT = process.argv[2];
 
@@ -208,10 +209,11 @@ function extractSection(file, ev) {
 }
 
 // ---------- podstrona ----------
-function extractPage(dir, locale) {
+function extractPage(section, dir, locale) {
+  const PAGE_DIR = path.join(ROOT, "app/[locale]", section);
   const warnings = [];
   const warn = (m) => warnings.push(`${dir} [${locale}]: ${m}`);
-  const file = path.join(TRIPS_DIR, dir, "page.js");
+  const file = path.join(PAGE_DIR, dir, "page.js");
   const ast = parseFile(file);
 
   // createMetadata("metadata.x", "/wycieczki-jednodniowe/x")
@@ -262,14 +264,15 @@ function extractPage(dir, locale) {
           blockType: "prices",
           col1: headers[0] ?? "",
           col2: headers[1] ?? "",
+          col3: headers[2] ?? "",
           rows: (p("rows") ?? []).flatMap((row, i) => {
             if (!Array.isArray(row)) {
               warn(`Table: wiersz ${i} nierozpoznany (linia ${attr(node, "rows").loc?.start.line})`);
               return [];
             }
             // [nazwa, , "130 PLN"] – puste komórki tabela pomijała przy wyświetlaniu
-            const [label, price] = row.filter((c) => c !== undefined && c !== null);
-            return [{ label: label ?? "", price: price ?? "" }];
+            const [label, price, price2] = row.filter((c) => c !== undefined && c !== null);
+            return [{ label: label ?? "", price: price ?? "", price2: price2 ?? "" }];
           }),
           note: p("text") ?? "",
         });
@@ -327,6 +330,20 @@ function extractPage(dir, locale) {
       case "Gallery": page.gallery = (p("images") ?? []).map(({ url, alt }) => ({ src: url, alt })); return;
       case "Button": push({ blockType: "buttons", items: [{ label: p("text"), link: p("link") }] }); return;
       case "CtaLink": page.showCta = true; return;
+      // kuligi: film z YouTube zamiast zdjęcia
+      case "iframe": page.heroVideo = p("src"); return;
+      // kuligi: nagłówki nad cennikiem (h3 + h4)
+      case "h3": push({ blockType: "heading", title: ev({ type: "JSXElement", children: node.children }).trim() }); return;
+      case "h4": {
+        const sub = ev({ type: "JSXElement", children: node.children }).trim();
+        const last = page.layout.at(-1);
+        if (last?.blockType === "heading" && !last.subtitle) last.subtitle = sub;
+        else push({ blockType: "heading", subtitle: sub });
+        return;
+      }
+      case "CheckList":
+        push({ blockType: "checklist", title: p("title") ?? "", items: (p("items") ?? []).map((text) => ({ text })) });
+        return;
       case "WhySpacer": {
         const t = (k) => lookup(locale, translators[mainT], k, warn);
         push({ blockType: "why", heading: t("why.header"), items: [1, 2, 3, 4].map((i) => ({ text: t(`why.${i}`) })) });
@@ -337,7 +354,7 @@ function extractPage(dir, locale) {
         if (SECTION_COMPONENTS[n]) {
           // sekcje dostają t z przestrzeni strony
           const sEv = makeEval({ locale, translators: { t: translators[mainT] }, decls: {}, warn });
-          return push(extractSection(path.join(TRIPS_DIR, dir, SECTION_COMPONENTS[n]), sEv));
+          return push(extractSection(path.join(PAGE_DIR, dir, SECTION_COMPONENTS[n]), sEv));
         }
         if (/^[a-z]/.test(n)) return node.children.forEach(visit); // div, section...
         warn(`nieznany komponent <${n}>`);
@@ -364,14 +381,19 @@ function extractPage(dir, locale) {
 
 const result = {};
 const allWarnings = [];
-for (const dir of fs.readdirSync(TRIPS_DIR)) {
-  if (!fs.existsSync(path.join(TRIPS_DIR, dir, "page.js")) || dir.startsWith("[")) continue;
-  result[dir] = { locales: {} };
-  for (const locale of LOCALES) {
-    const r = extractPage(dir, locale);
-    result[dir].pathKey = r.pathKey;
-    result[dir].locales[locale] = r.data;
-    allWarnings.push(...r.warnings);
+// klucz = polski adres podstrony, np. "/wycieczki-jednodniowe/wieden", "/kuligi/walentynkowy"
+for (const section of PAGE_DIRS) {
+  const base = path.join(ROOT, "app/[locale]", section);
+  for (const dir of fs.readdirSync(base)) {
+    if (!fs.existsSync(path.join(base, dir, "page.js")) || dir.startsWith("[")) continue;
+    const key = `/${section}/${dir}`;
+    result[key] = { kind: section === "kuligi" ? "sleigh" : "trip", locales: {} };
+    for (const locale of LOCALES) {
+      const r = extractPage(section, dir, locale);
+      result[key].pathKey = r.pathKey;
+      result[key].locales[locale] = r.data;
+      allWarnings.push(...r.warnings);
+    }
   }
 }
 fs.writeFileSync(OUT, JSON.stringify(result, null, 1));

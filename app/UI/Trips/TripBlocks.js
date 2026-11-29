@@ -20,6 +20,7 @@ import Table from "@/app/UI/Table";
 import TripProgram from "@/app/UI/TripProgram";
 import TripTime from "@/app/UI/TripTime";
 import BackgroundList from "@/app/UI/BackgroundList";
+import CheckList from "@/app/UI/CheckList";
 import Button from "@/app/UI/Buttons/Button";
 import FAQSection from "@/app/UI/Trips/Faq";
 import InfoToggle from "@/app/UI/Trips/InfoToggle";
@@ -183,8 +184,8 @@ function Block({ block, anchor }) {
       return (
         <div className="mt-16" id={anchor ? "szczegoly-wycieczki" : undefined}>
           <Table
-            headers={[block.col1, block.col2]}
-            rows={(block.rows ?? []).map((r) => [r.label, r.price])}
+            headers={block.col3 ? [block.col1, block.col2, block.col3] : [block.col1, block.col2]}
+            rows={(block.rows ?? []).map((r) => (block.col3 ? [r.label, r.price, r.price2] : [r.label, r.price]))}
             text={hasText(block.note) ? <FormattedText text={block.note} /> : undefined}
           />
         </div>
@@ -247,6 +248,23 @@ function Block({ block, anchor }) {
 
     case "why":
       return <Why block={block} />;
+
+    case "heading":
+      return (
+        <div className="mt-20 text-center">
+          {block.title && (
+            <h3 className="text-xl xl:text-2xl md:w-3/4 mx-auto mb-10 font-semibold">{block.title}</h3>
+          )}
+          {block.subtitle && <h4 className="mb-10 text-lg font-medium">{block.subtitle}</h4>}
+        </div>
+      );
+
+    case "checklist":
+      return (
+        <div className="text-center">
+          <CheckList title={block.title} items={(block.items ?? []).map((i) => i.text)} />
+        </div>
+      );
 
     case "text":
       return (

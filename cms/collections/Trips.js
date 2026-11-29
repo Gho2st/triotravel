@@ -15,14 +15,24 @@ export function slugify(value = "", { transliterate = false } = {}) {
 }
 
 // Początek adresu podstrony w każdym języku – musi się zgadzać z i18n/routing.js
-// ("/wycieczki-jednodniowe/[slug]")
-const TRIP_PREFIX = {
-  pl: "/wycieczki-jednodniowe",
-  en: "/en/day-trips",
-  de: "/de/tagesausfluege",
-  ar: "/ar/rihlat-yawmiya",
-  hu: "/hu/egynapos-kirandulasok",
-  es: "/es/excursiones",
+// ("/wycieczki-jednodniowe/[slug]" i "/kuligi/[slug]")
+const PAGE_PREFIX = {
+  trip: {
+    pl: "/wycieczki-jednodniowe",
+    en: "/en/day-trips",
+    de: "/de/tagesausfluege",
+    ar: "/ar/rihlat-yawmiya",
+    hu: "/hu/egynapos-kirandulasok",
+    es: "/es/excursiones",
+  },
+  sleigh: {
+    pl: "/kuligi",
+    en: "/en/sleigh-rides",
+    de: "/de/schlittenfahrten",
+    ar: "/ar/zalajat",
+    hu: "/hu/szánkózás",
+    es: "/es/paseos-en-trineo",
+  },
 };
 
 // Wycieczki: karta (lista, karuzela) + podstrona złożona z bloków.
@@ -36,7 +46,7 @@ export const Trips = {
       const path =
         doc?.pageType === "custom"
           ? `${code === "pl" ? "" : `/${code}`}${doc.link ?? ""}`
-          : doc?.slug && `${TRIP_PREFIX[code] ?? TRIP_PREFIX.pl}/${doc.slug}`;
+          : doc?.slug && `${(PAGE_PREFIX[doc.kind] ?? PAGE_PREFIX.trip)[code]}/${doc.slug}`;
       return path ? `/api/preview?path=${encodeURIComponent(path)}` : null;
     },
     useAsTitle: "title",
@@ -160,10 +170,29 @@ export const Trips = {
               admin: { condition: (data) => data?.pageType !== "custom" },
             },
             {
-              name: "hideHero",
-              type: "checkbox",
-              label: "Nie pokazuj dużego zdjęcia pod nagłówkiem",
-              admin: { condition: (data) => data?.pageType !== "custom" },
+              type: "collapsible",
+              label: "Pod nagłówkiem: zdjęcie lub film",
+              admin: { condition: (data) => data?.pageType !== "custom", initCollapsed: true },
+              fields: [
+                {
+                  name: "heroVideo",
+                  type: "text",
+                  label: "Film z YouTube (link)",
+                  admin: { description: "Np. https://www.youtube.com/watch?v=... – jeśli podany, zamiast zdjęcia pokaże się film." },
+                },
+                {
+                  name: "heroImage",
+                  type: "upload",
+                  relationTo: "media",
+                  label: "Inne zdjęcie niż na karcie (opcjonalnie)",
+                  admin: { description: "Puste = zdjęcie z karty wycieczki (letnie/zimowe)." },
+                },
+                {
+                  name: "hideHero",
+                  type: "checkbox",
+                  label: "Nie pokazuj ani zdjęcia, ani filmu",
+                },
+              ],
             },
             {
               name: "intro",
@@ -223,6 +252,20 @@ export const Trips = {
           ],
         },
       ],
+    },
+    {
+      name: "kind",
+      type: "radio",
+      label: "Rodzaj",
+      defaultValue: "trip",
+      options: [
+        { label: "Wycieczka jednodniowa", value: "trip" },
+        { label: "Kulig", value: "sleigh" },
+      ],
+      admin: {
+        position: "sidebar",
+        description: "Decyduje o adresie: /wycieczki-jednodniowe/… albo /kuligi/…",
+      },
     },
     {
       name: "popular",

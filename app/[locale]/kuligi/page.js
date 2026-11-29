@@ -1,46 +1,17 @@
 import Card from "@/app/UI/Card";
 import Header from "@/app/UI/Header";
 import LineHeader from "@/app/UI/LineHeader";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { getSleighCards } from "@/lib/cms";
 import SleighRides from "@/app/UI/Sleighs/WhySleighRides";
 import { createMetadata } from "@/lib/metadata";
 
 export const generateMetadata = createMetadata("metadata.kuligi", "/kuligi");
-export default function Kuligi() {
-  const t = useTranslations("kuligi");
-  const articles = [
-    {
-      title: t("cards.1.header"),
-      image: "/kuligi/koscielisko.webp",
-      link: "/kuligi/goralski-koscielisko",
-      p: t("cards.1.text"),
-    },
-    {
-      title: t("cards.2.header"),
-      image: "/kuligi/dolina.webp",
-      link: "/kuligi/dolina-chocholowska",
-      p: t("cards.2.text"),
-    },
-    // {
-    //   title: t("cards.4.header"),
-    //   image: "/walentynki.svg",
-    //   link: "/kuligi/walentynkowy",
-    //   p: t("cards.4.text"),
-    // },
-    // {
-    //   title: t("cards.3.header"),
-    //   image: "/kuligi/sylwestrowy.webp",
-    //   link: "/kuligi/wieczor-sylwestrowy",
-    //   p: t("cards.3.text"),
-    // },
-     // {
-    //   title: t("cards.3.header"),
-    //   image: "/kuligi/sylwestrowy.webp",
-    //   link: "/kuligi/wieczor-sylwestrowy",
-    //   p: t("cards.3.text"),
-    // },
-    
-  ];
+export default async function Kuligi({ params }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "kuligi" });
+  // karty kuligów i ich kolejność: /cms → Ustawienia sezonu → Kuligi
+  const articles = await getSleighCards(locale);
   return (
     <>
       <Header text={t("header")} />

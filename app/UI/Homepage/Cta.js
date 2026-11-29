@@ -1,12 +1,9 @@
 import { useTranslations } from "next-intl";
 import Button from "../Buttons/Button";
-import { tripImage } from "@/lib/trips";
 
-export default function Cta() {
+// background – zdjęcie Kasprowego z CMS (letnie/zimowe), przekazywane z app/[locale]/page.js
+export default function Cta({ background }) {
   const t = useTranslations("cta");
-
-  // Kasprowy Wierch – zdjęcie zależy od sezonu (lib/trips.js)
-  const background = tripImage("kasprowy");
 
   return (
     <section
