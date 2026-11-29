@@ -73,6 +73,12 @@ export default buildConfig({
     pool: { connectionString: process.env.PAYLOAD_DATABASE_URI },
     schemaName: "payload",
     migrationDir: path.resolve(dirname, "migrations"),
+    // BEZPIECZNIK: automatyczne zmiany tabel (tryb dev) tylko na bazie lokalnej.
+    // Baza produkcyjna (Neon) zmienia się wyłącznie przez migracje – nawet gdy ktoś
+    // uruchomi `npm run dev` z jej adresem.
+    push:
+      process.env.NODE_ENV !== "production" &&
+      /@(localhost|127\.0\.0\.1)[:/]/.test(process.env.PAYLOAD_DATABASE_URI ?? ""),
   }),
 
   // Maile z panelu (reset hasła) – ta sama skrzynka co formularz kontaktowy

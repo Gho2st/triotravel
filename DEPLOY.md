@@ -5,8 +5,8 @@ są w bazie Neon, zdjęcia w Vercel Blob.
 
 ## Pierwsze wdrożenie
 
-1. **Neon** – utwórz gałąź bazy (np. `cms-preview`) do testów; na produkcję – baza główna.
-   Skopiuj connection string (pooled) → `PAYLOAD_DATABASE_URI`.
+1. **Neon** – CMS używa głównej bazy (`neondb`), tabele są w osobnym schemacie `payload`
+   (stare tabele w `public` nie są ruszane). `PAYLOAD_DATABASE_URI` = ta sama wartość co `DATABASE_URL`.
 2. **Vercel → Storage → Blob** – utwórz Blob Store i podepnij do projektu
    (`BLOB_READ_WRITE_TOKEN` doda się sam).
 3. **Vercel → Settings → Environment Variables** – ustaw zmienne z `.env.example`
@@ -34,8 +34,13 @@ Po zmianie definicji pól (`cms/`) utwórz migrację i dodaj ją do repo:
 NODE_ENV=production npm run payload -- migrate:create opis-zmiany
 ```
 
-(`NODE_ENV=production` – bez tego polecenie czeka na odpowiedź w trybie deweloperskim.)
-Na Vercelu migracje uruchamia `vercel-build`. Lokalnie (`npm run dev`) tabele aktualizują się same.
+- `NODE_ENV=production` – bez tego polecenie czeka na odpowiedź w trybie deweloperskim.
+- **`BLOB_READ_WRITE_TOKEN` musi być ustawiony** – wtyczka Vercel Blob dodaje do zdjęć kolumnę
+  `_objectkey`; migracja wygenerowana bez tokena próbowałaby ją usunąć.
+
+Na Vercelu migracje uruchamia `vercel-build`. Lokalnie (`npm run dev` z bazą na `localhost`) tabele
+aktualizują się same. **Baza produkcyjna nigdy nie zmienia się sama** – `payload.config.js` pozwala
+na automatyczne zmiany tylko na `localhost`, więc `npm run dev` z adresem Neona jej nie przerobi.
 
 ## Gdzie co jest
 
