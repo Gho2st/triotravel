@@ -5,9 +5,7 @@ import Table from "@/app/UI/Table";
 import Gallery from "@/app/UI/Slider";
 import TripProgram from "@/app/UI/TripProgram";
 import { useTranslations } from "next-intl";
-import ButtonComponent from "./ButtonComponent";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import InfoToggle from "@/app/UI/Trips/InfoToggle";
 import CtaLink from "@/app/UI/CtaLink";
 import Slovakia from "@/app/UI/Slovakia";
 import TripTime from "@/app/UI/TripTime";
@@ -15,33 +13,12 @@ import WhySpacer from "@/app/[locale]/wycieczki-jednodniowe/spacer-w-koronach-dr
 import StarySmokovec from "./StarySmokovec";
 import Hrebieniok from "./Hrebieniok";
 import FAQSection from "@/app/UI/Trips/Faq";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.swiatynia-lodowa-hrebieniok",
-  });
-
-  const path =
-    routing.pathnames["/wycieczki-jednodniowe/swiatynia-lodowa-hrebieniok"][
-      locale
-    ]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.swiatynia-lodowa-hrebieniok",
+  "/wycieczki-jednodniowe/swiatynia-lodowa-hrebieniok",
+);
 
 export default function Spacer() {
   const t = useTranslations("offer.tripslist.swiatynia-lodowa-hrebieniok");
@@ -103,7 +80,9 @@ export default function Spacer() {
         </div>
         <div id="szczegoly-wycieczki" className="mt-16">
           <TripProgram title={t("tripprogram.header")} items={tripItems} />
-          <ButtonComponent />
+          <InfoToggle label={t("tripprogram.button")}>
+            <p className="text-lg mt-10">{t("tripprogram.text2")}</p>
+          </InfoToggle>
 
           <TripTime />
           <FAQSection faq={faqData} />

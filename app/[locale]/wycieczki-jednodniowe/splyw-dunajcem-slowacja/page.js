@@ -9,33 +9,13 @@ import FunFact from "@/app/UI/FunFact";
 import { useTranslations } from "next-intl";
 import TripTime from "@/app/UI/TripTime";
 import FAQSection from "@/app/UI/Trips/Faq";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import CtaLink from "@/app/UI/CtaLink";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.splyw-dunajcem-slowacja",
-  });
-
-  const path =
-    routing.pathnames["/wycieczki-jednodniowe/splyw-dunajcem-slowacja"][locale];
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.splyw-dunajcem-slowacja",
+  "/wycieczki-jednodniowe/splyw-dunajcem-slowacja",
+);
 
 export default function Splywslowacja() {
   const t = useTranslations("offer.tripslist.splyw-dunajcem-slowacja");

@@ -8,35 +8,14 @@ import TripProgram from "@/app/UI/TripProgram";
 import FunFact from "@/app/UI/FunFact";
 import FAQSection from "@/app/UI/Trips/Faq";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import CtaLink from "@/app/UI/CtaLink";
 import TripTime from "@/app/UI/TripTime";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.splyw-dunajcem-zakopane",
-  });
-
-  const path =
-    routing.pathnames["/wycieczki-jednodniowe/splyw-dunajcem-zakopane"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.splyw-dunajcem-zakopane",
+  "/wycieczki-jednodniowe/splyw-dunajcem-zakopane",
+);
 
 export default function Splywzakopane() {
   const t = useTranslations("offer.tripslist.splyw-dunajcem-zakopane");

@@ -3,30 +3,13 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import LineHeader from "@/app/UI/LineHeader";
 import CtaLink from "@/app/UI/CtaLink";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import { createMetadata } from "@/lib/metadata";
 
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({ locale, namespace: "metadata.ciekawostki-o-splywie-dunajcem" });
-
-  const path = routing.pathnames["/ciekawostki-o-splywie-dunajcem"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.ciekawostki-o-splywie-dunajcem",
+  "/ciekawostki-o-splywie-dunajcem",
+);
 
 
 // Komponent pojedynczej karty

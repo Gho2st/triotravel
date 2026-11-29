@@ -3,33 +3,16 @@ import Image from "next/image";
 import Gallery from "@/app/UI/Slider";
 import { useTranslations } from "next-intl";
 import Button from "@/app/UI/Buttons/Button";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import BusinessGroupsSection from "@/app/UI/transport/BusinessGroupSection";
 import WhyTransport from "@/app/UI/transport/WhyTransport";
 import TransportOffer from "@/app/UI/transport/TransportOffer";
 import TransportCta from "@/app/UI/transport/TransportCta";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({ locale, namespace: "metadata.transport" });
-
-  const path = routing.pathnames["/transport"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.transport",
+  "/transport",
+);
 
 export default function Transport() {
   const t = useTranslations("transport");

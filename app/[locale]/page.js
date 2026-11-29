@@ -5,28 +5,10 @@ import Offer from "../UI/Homepage/Offer";
 import Why from "../UI/Homepage/Why";
 import Services from "../UI/Homepage/Services";
 import Reviews from "../UI/Reviews";
-import { getTranslations } from "next-intl/server";
 import FacebookPosts from "../UI/Homepage/FacebookPosts";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({ locale, namespace: "metadata.homepage" });
-
-  const defaultLocale = "pl"; // Ustaw domyślny język
-  const canonicalUrl =
-    locale === defaultLocale
-      ? "https://triotravel.pl"
-      : `https://triotravel.pl/${locale}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata("metadata.homepage", "/");
 
 export default function Home() {
   return (

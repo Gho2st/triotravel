@@ -1,31 +1,12 @@
 import Header from "@/app/UI/Header";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import Link from "next/link";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.polityka-cookies",
-  });
-
-  const path = routing.pathnames["/polityka-cookies"][locale];
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.polityka-cookies",
+  "/polityka-cookies",
+);
 
 export default function PolitykaCookies() {
   const t = useTranslations("polityka-cookies");

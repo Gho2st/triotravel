@@ -7,32 +7,14 @@ import Gallery from "@/app/UI/Slider";
 import { useTranslations } from "next-intl";
 import TripTime from "@/app/UI/TripTime";
 import TripProgram from "@/app/UI/TripProgram";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import CtaLink from "@/app/UI/CtaLink";
 import Button from "@/app/UI/Buttons/Button";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({ locale, namespace: "metadata.termy" });
-
-  const path =
-    routing.pathnames["/wycieczki-jednodniowe/chocholowskie-termy"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.termy",
+  "/wycieczki-jednodniowe/chocholowskie-termy",
+);
 
 export default function Termy() {
   const t = useTranslations("offer.tripslist.termy");

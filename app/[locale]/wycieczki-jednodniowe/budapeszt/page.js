@@ -7,33 +7,16 @@ import TripProgram from "@/app/UI/TripProgram";
 import BackgroundList from "@/app/UI/BackgroundList";
 import Majer from "@/app/UI/Majer";
 import { useTranslations } from "next-intl";
-import BudapesztButtons from "./BudapesztButtons";
+import InfoToggle from "@/app/UI/Trips/InfoToggle";
 
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import CtaLink from "@/app/UI/CtaLink";
 import TripTime from "@/app/UI/TripTime";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({ locale, namespace: "metadata.budapeszt" });
-
-  const path = routing.pathnames["/wycieczki-jednodniowe/budapeszt"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.budapeszt",
+  "/wycieczki-jednodniowe/budapeszt",
+);
 
 export default function Budapeszt() {
   const t = useTranslations("offer.tripslist.budapeszt");
@@ -102,7 +85,14 @@ export default function Budapeszt() {
             details={t("details")}
           />
         </div>
-        <BudapesztButtons />
+        <InfoToggle label={t("buttons.header")}>
+          <ul className="xl:text-lg mt-10">
+            <li>{t("buttons.1")}</li>
+            <li>{t("buttons.2")}</li>
+            <li>{t("buttons.3")}</li>
+            <li>{t("buttons.4")}</li>
+          </ul>
+        </InfoToggle>
         <div className="flex justify-center mt-16">
           <BackgroundList
             title={t("header3")}

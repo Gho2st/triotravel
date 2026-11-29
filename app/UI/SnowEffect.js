@@ -8,13 +8,13 @@ export default function SnowEffect() {
     snowContainer.className =
       "fixed inset-0 pointer-events-none z-50 overflow-hidden";
 
-    const snowCount = window.innerWidth < 768 ? 40 : 80;
+    const snowCount = window.innerWidth < 768 ? 18 : 40;
 
     for (let i = 0; i < snowCount; i++) {
       const snowflake = document.createElement("div");
 
-      // Losujemy czas trwania animacji (np. 10s - 20s)
-      const duration = Math.random() * 10 + 10;
+      // Spokojne opadanie (14s - 26s)
+      const duration = Math.random() * 12 + 14;
 
       const delay = Math.random() * -duration;
 
@@ -22,10 +22,10 @@ export default function SnowEffect() {
       snowflake.style.left = `${Math.random() * 100}vw`;
       snowflake.style.animationDuration = `${duration}s`;
       snowflake.style.animationDelay = `${delay}s`;
-      snowflake.style.opacity = `${Math.random() * 0.7 + 0.3}`;
+      snowflake.style.opacity = `${Math.random() * 0.4 + 0.4}`;
 
-      // Opcjonalnie: losowa wielkość dla lepszego efektu głębi
-      const size = Math.random() * 10 + 10; // px
+      // Średnie płatki (8px - 15px)
+      const size = Math.random() * 7 + 8; // px
       snowflake.style.fontSize = `${size}px`;
 
       snowflake.innerHTML = "❄";

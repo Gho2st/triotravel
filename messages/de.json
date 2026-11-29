@@ -1281,7 +1281,7 @@
                 "header": "Eistempel Hrebieniok",
                 "header2": "Was Sie während der Fahrt sehen",
                 "header3": "Reisedetails und praktische Informationen",
-                "text": "Entdecken Sie das magische, winterliche Slowakei aus einer völlig neuen Perspektive! Diese einzigartige Tagesreise ab Zakopane führt Sie ins Herz der Hohen Tatra – nach Starý Smokovec. Von hier aus bringt Sie nach einer komfortablen Fahrt mit der Standseilbahn auf den Hrebienok (1285 m ü. M.) die größte Winterattraktion der Slowakei: der Tatra-Eistempel. Das monumentale Bauwerk, das jedes Jahr neu gestaltet wird, ist in dieser Saison von der Lateranbasilika in Rom inspiriert und eine Hommage an zwei Päpste. An einem Tag erleben Sie atemberaubende Kunst, bewundern die schöne Bergpanorama und entspannen sich in einer außergewöhnlichen, märchenhaften Umgebung aus Eis und Schnee.",
+                "text": "Entdecken Sie das magische, winterliche Slowakei aus einer völlig neuen Perspektive! Diese einzigartige Tagesreise ab Zakopane führt Sie ins Herz der Hohen Tatra – nach Starý Smokovec. Von hier aus bringt Sie nach einer komfortablen Fahrt mit der Standseilbahn auf den Hrebienok (1285 m ü. M.) die größte Winterattraktion der Slowakei: der Tatra-Eistempel. Das monumentale Bauwerk, das jedes Jahr neu gestaltet wird, ist in der Saison 2026/2027 dem heiligen Franz von Assisi gewidmet – 800 Jahre nach seinem Tod – und bildet die Basilika Santa Maria degli Angeli mit der Portiuncula-Kapelle nach. An einem Tag erleben Sie atemberaubende Kunst, bewundern die schöne Bergpanorama und entspannen sich in einer außergewöhnlichen, märchenhaften Umgebung aus Eis und Schnee.",
                 "offer": {
                     "1": {
                         "header": "Starý Smokovec und Fahrt mit der Standseilbahn",
@@ -1298,10 +1298,10 @@
                     },
                     "2": {
                         "header": "Hrebienok – Königreich des Eises und Panorama",
-                        "text": "Hrebienok (1285 m ü. M.) – Meisterwerk der Kunst und Abenteuer Nach der Expressfahrt mit der Bahn erreichen wir das Herz des Wintertourismus, den Hrebienok (Smokovecké Sedlo). Ein Muss auf der Tatra-Karte, mit weiter Panorama auf den Poprad-Kessel. Hauptziel ist der Tatra-Eistempel. Das ist die einzige solche Installation in der Tatra! In diesem Jahr (2025/2026) ist das monumentale Bauwerk, aus Hunderten Tonnen Eis geschnitzt, von der Architektur der Lateranbasilika in Rom inspiriert. Die Tempelräume, voller kunstvoller Details, werden durch spektakuläre farbige Beleuchtung zum Leben erweckt und schaffen eine magische Atmosphäre. Die gesamte Installation ist überdacht und garantiert komfortables Besichtigen. In der Freizeit kann man das Angebot von Hütten und Restaurants nutzen, wie die Bilíkova Chata oder Rainerova Chata, ideal für eine warme Mahlzeit oder ein Getränk. Hrebienok ist auch ein ausgezeichneter Ausgangspunkt. Es ist gut zu wissen, dass von hier ein einfacher Spaziergang (ca. 15-20 Minuten) zu den malerischen Wodospady Zimnej Wody führt, die im Winter oft zu schönen, eisbedeckten Kaskaden gefrieren. Denken Sie daran: Wenn Sie sich für diesen kurzen Weg entscheiden, empfehlen wir Wanderstöcke wegen möglicher Vereisungen.",
+                        "text": "Hrebienok (1285 m ü. M.) – Meisterwerk der Kunst und Abenteuer Nach der Expressfahrt mit der Bahn erreichen wir das Herz des Wintertourismus, den Hrebienok (Smokovecké Sedlo). Ein Muss auf der Tatra-Karte, mit weiter Panorama auf den Poprad-Kessel. Hauptziel ist der Tatra-Eistempel. Das ist die einzige solche Installation in der Tatra! In der Saison 2026/2027 ist das monumentale Bauwerk, aus rund 250 Tonnen Eis geschnitzt, dem heiligen Franz von Assisi gewidmet und bildet die Basilika Santa Maria degli Angeli mit der Portiuncula-Kapelle nach. Die Tempelräume, voller kunstvoller Details, werden durch spektakuläre farbige Beleuchtung zum Leben erweckt und schaffen eine magische Atmosphäre. Die gesamte Installation ist überdacht und garantiert komfortables Besichtigen. In der Freizeit kann man das Angebot von Hütten und Restaurants nutzen, wie die Bilíkova Chata oder Rainerova Chata, ideal für eine warme Mahlzeit oder ein Getränk. Hrebienok ist auch ein ausgezeichneter Ausgangspunkt. Es ist gut zu wissen, dass von hier ein einfacher Spaziergang (ca. 15-20 Minuten) zu den malerischen Wodospady Zimnej Wody führt, die im Winter oft zu schönen, eisbedeckten Kaskaden gefrieren. Denken Sie daran: Wenn Sie sich für diesen kurzen Weg entscheiden, empfehlen wir Wanderstöcke wegen möglicher Vereisungen.",
                         "header2": "Entspannen Sie sich und entdecken Sie die Umgebung",
                         "list": {
-                            "1": "Monumentale Architektur: Besichtigung der Kopie der Lateranbasilika (diesjähriges Motiv).",
+                            "1": "Monumentale Architektur: Besichtigung der Eisnachbildung der Basilika Santa Maria degli Angeli in Assisi mit der Portiuncula-Kapelle (Motiv der Saison 2026/2027).",
                             "2": "Magische Beleuchtung: Bewundern kunstvoller Skulpturen in farbigem Licht.",
                             "3": "Eiskaskaden: Nähe zu den Wodospady Zimnej Wody als zusätzliche Attraktion und touristische Besonderheit von Hrebienok.",
                             "4": "Aufwärmpause: Entspannung und Getränke in der Bilíkova Chata oder Rainerova Chata"
@@ -1362,6 +1362,10 @@
                         "6": {
                             "header": "Welche Temperaturen herrschen im Eistempel?",
                             "text": "Der Tempel befindet sich unter einer überdachten Kuppel, in der eine konstante Temperatur von -6°C bis -10°C aufrechterhalten wird (damit das Eis nicht schmilzt). Warme Kleidung ist erforderlich!"
+                        },
+                        "7": {
+                            "header": "Wann kann man an dem Ausflug zum Eistempel teilnehmen?",
+                            "text": "In der Saison 2026/2027 ist der Tatra-Eistempel vom 13. November 2026 bis zum 18. April 2027 geöffnet. Wir organisieren Ausflüge ab Zakopane während der gesamten Wintersaison – verfügbare Termine finden Sie bei der Buchung."
                         }
                     }
                 }
@@ -2083,7 +2087,7 @@
         },
         "swiatynia-lodowa-hrebieniok": {
             "title": "Eistempel Hrebieniok - Reise mit Trio Travel | Bahn auf Hrebienok",
-            "description": "Besuchen Sie den Eistempel auf Hrebienok mit Trio Travel! Die Reise umfasst Fahrt mit der Bahn, Besichtigung der Eiskathedrale inspiriert vom Wawel sowie Freizeit im Starý Smokovec. Sehen Sie Preisliste und Programm!"
+            "description": "Besuchen Sie den Eistempel auf Hrebienok mit Trio Travel! Die Reise umfasst Fahrt mit der Bahn, Besichtigung des dem heiligen Franz von Assisi gewidmeten Eistempels sowie Freizeit im Starý Smokovec. Sehen Sie Preisliste und Programm!"
         },
         "tatry-i-zakopane": {
             "title": "Ausflüge in der Tatra und Zakopane - Meeresauge, Kasprowy Wierch",

@@ -151,13 +151,3 @@ a {
   z-index: 9999;
 }
 
-.snowflake:nth-child(3n) {
-  font-size: 0.8rem;
-}
-.snowflake:nth-child(3n + 1) {
-  font-size: 1.1rem;
-}
-.snowflake:nth-child(7n) {
-  font-size: 1.5rem;
-  animation-duration: 25s;
-}

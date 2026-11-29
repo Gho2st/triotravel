@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
+import { getCarouselItems } from "@/lib/trips";
 
 export default function Offer() {
   const t = useTranslations("offer");
@@ -14,126 +15,8 @@ export default function Offer() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Czy jesteśmy w sezonie zimowym? Możesz to później zastąpić logiką z datą
-  const isWinter = false;
-
-  const standardGallery = [
-    {
-      url: "/wycieczki/termy/termy.webp",
-      title: t("trips.2"),
-      link: "/wycieczki-jednodniowe/chocholowskie-termy",
-    },
-    {
-      url: "/wycieczki/spacer-w-koronach-drzew/lato/korony.webp",
-      title: t("trips.3"),
-      link: "/wycieczki-jednodniowe/spacer-w-koronach-drzew",
-    },
-    {
-      url: "/wycieczki/jaskinia-bielanska/jaskinia.webp",
-      title: t("trips.4"),
-      link: "/wycieczki-jednodniowe/jaskinia-bielanska",
-    },
-    {
-      url: "/wycieczki/tajemnice-wieliczki/wieliczka.webp",
-      title: t("trips.6"),
-      link: "/wycieczki-jednodniowe/tajemnice-wieliczki",
-    },
-    {
-      url: "/wycieczki/kasprowy-wierch/4.webp",
-      title: t("trips.7"),
-      link: "/bilety-na-kasprowy-wierch",
-    },
-    {
-      url: "/wycieczki/slowacki-raj/slowacki-raj.webp",
-      title: t("trips.8"),
-      link: "/wycieczki-jednodniowe/slowacki-raj",
-    },
-    {
-      url: "/wycieczki/krajobrazy-slowacji/krajobrazy-slowacji.webp",
-      title: t("trips.11"),
-      link: "/wycieczki-jednodniowe/krajobrazy-slowacji",
-    },
-    {
-      url: "/morskie-oko/morskie-oko.webp",
-      title: t("trips.19"),
-      link: "/transport/nad-morskie-oko",
-    },
-    {
-      url: "/wycieczki/biesiada-goralska/5.webp",
-      title: t("trips.16"),
-      link: "/wycieczki-jednodniowe/zabawa-goralska",
-    },
-    {
-      url: "/wycieczki/splyw-dunajcem-zakopane/splyw.webp",
-      title: t("trips.1"),
-      link: "/wycieczki-jednodniowe/splyw-dunajcem-zakopane",
-    },
-    {
-      url: "/wycieczki/splyw-dunajcem-slowacja/splyw.webp",
-      title: t("trips.5"),
-      link: "/wycieczki-jednodniowe/splyw-dunajcem-slowacja",
-    },
-    {
-      url: "/wycieczki/wieden/wieden.webp",
-      title: t("trips.9"),
-      link: "/wycieczki-jednodniowe/wieden",
-    },
-    {
-      url: "/wycieczki/budapeszt/budapeszt.webp",
-      title: t("trips.10"),
-      link: "/wycieczki-jednodniowe/budapeszt",
-    },
-    {
-      url: "/wycieczki/swiatynia-lodowa-hrebieniok/hrebieniok.webp",
-      title: t("trips.12"),
-      link: "/wycieczki-jednodniowe/swiatynia-lodowa-hrebieniok",
-    },
-  ];
-
-  const winterGallery = [
-    {
-      url: "/wycieczki/termy/termy.webp",
-      title: t("trips.2"),
-      link: "/wycieczki-jednodniowe/chocholowskie-termy",
-    },
-    {
-      url: "/wycieczki/swiatynia-lodowa-hrebieniok/hrebieniok.webp",
-      title: t("trips.12"),
-      link: "/wycieczki-jednodniowe/swiatynia-lodowa-hrebieniok",
-    },
-    {
-      url: "/wycieczki/spacer-w-koronach-drzew/zima/korony.webp",
-      title: t("trips.3"),
-      link: "/wycieczki-jednodniowe/spacer-w-koronach-drzew",
-    },
-    {
-      url: "/wycieczki/kasprowy-wierch/4.webp",
-      title: t("trips.7"),
-      link: "/bilety-na-kasprowy-wierch",
-    },
-    {
-      url: "/wycieczki/tajemnice-wieliczki/wieliczka.webp",
-      title: t("trips.6"),
-      link: "/wycieczki-jednodniowe/tajemnice-wieliczki",
-    },
-    {
-      url: "/morskie-oko/morskie-oko.webp",
-      title: t("trips.19"),
-      link: "/transport/nad-morskie-oko",
-    },
-    {
-      url: "/kuligi/koscielisko.webp",
-      title: k("cards.1.header"),
-      link: "/kuligi/goralski-koscielisko",
-    },
-    {
-      url: "/kuligi/dolina.webp",
-      title: k("cards.2.header"),
-      link: "/kuligi/dolina-chocholowska",
-    },
-  ];
-
-  const gallery = isWinter ? winterGallery : standardGallery;
+  // wycieczki w karuzeli (zimą/latem) edytujesz w lib/trips.js
+  const gallery = getCarouselItems(t, k);
 
   const [sliderRef, slider] = useKeenSlider({
     loop: true,

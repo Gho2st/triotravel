@@ -4,35 +4,14 @@ import Gallery from "@/app/UI/Slider";
 import BackgroundList from "@/app/UI/BackgroundList";
 import { useTranslations } from "next-intl";
 import TripTime from "@/app/UI/TripTime";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import CtaLink from "@/app/UI/CtaLink";
 import InstaLink from "@/app/[locale]/wycieczki-jednodniowe/rowery-elektryczne/InstaLink";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.rowery-elektryczne",
-  });
-
-  const path =
-    routing.pathnames["/wycieczki-jednodniowe/rowery-elektryczne"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.rowery-elektryczne",
+  "/wycieczki-jednodniowe/rowery-elektryczne",
+);
 
 export default function RoweryElektryczne() {
   const t = useTranslations("offer.tripslist.rowery-elektryczne");

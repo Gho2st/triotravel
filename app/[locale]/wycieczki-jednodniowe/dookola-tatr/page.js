@@ -9,35 +9,15 @@ import Slovakia from "@/app/UI/Slovakia";
 import TripTime from "@/app/UI/TripTime";
 
 import { useTranslations } from "next-intl";
-import TatryButtons from "./TatryButtons";
+import InfoToggle from "@/app/UI/Trips/InfoToggle";
 
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import CtaLink from "@/app/UI/CtaLink";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.dookola-tatr",
-  });
-
-  const path = routing.pathnames["/wycieczki-jednodniowe/dookola-tatr"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.dookola-tatr",
+  "/wycieczki-jednodniowe/dookola-tatr",
+);
 
 export default function Tatry() {
   const t = useTranslations("offer.tripslist.dookola-tatr");
@@ -94,7 +74,14 @@ export default function Tatry() {
             availableDays={["Śr", "Sob"]} // Przykład: wybrane dni
           />
         </div>
-        <TatryButtons />
+        <InfoToggle label={t("buttons.header")}>
+          <ul className="text-lg mt-10">
+            <li>{t("buttons.1")}</li>
+            <li>{t("buttons.2")}</li>
+            <li>{t("buttons.3")}</li>
+            <li>{t("buttons.4")}</li>
+          </ul>
+        </InfoToggle>
       </section>
       <Majer />
       <div>

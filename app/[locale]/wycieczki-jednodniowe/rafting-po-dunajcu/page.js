@@ -8,33 +8,13 @@ import BackgroundList from "@/app/UI/BackgroundList";
 import { useTranslations } from "next-intl";
 import TripTime from "@/app/UI/TripTime";
 
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import CtaLink from "@/app/UI/CtaLink";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.rafting-po-dunajcu",
-  });
-
-  const path = routing.pathnames["/wycieczki-jednodniowe/rafting-po-dunajcu"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.rafting-po-dunajcu",
+  "/wycieczki-jednodniowe/rafting-po-dunajcu",
+);
 
 export default function Rafting() {
   const t = useTranslations("offer.tripslist.rafting-po-dunajcu");

@@ -9,35 +9,14 @@ import TripTime from "@/app/UI/TripTime";
 
 import { useTranslations } from "next-intl";
 
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import CtaLink from "@/app/UI/CtaLink";
 import TatryZakopane from "@/app/UI/TatryZakopane";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.szlak-papieski",
-  });
-
-  const path =
-    routing.pathnames["/wycieczki-jednodniowe/szlak-papieski"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.szlak-papieski",
+  "/wycieczki-jednodniowe/szlak-papieski",
+);
 
 export default function Szlak() {
   const t = useTranslations("offer.tripslist.szlak-papieski");

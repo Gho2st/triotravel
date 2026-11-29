@@ -1278,7 +1278,7 @@
                 "header": "Jégtemplom Hrebienok",
                 "header2": "Mit fogsz látni az út során",
                 "header3": "Kirándulás részletei és gyakorlati információk",
-                "text": "Fedezd fel a varázslatos téli Szlovákiát teljesen új perspektívából! Ez az egyedülálló egynapos kirándulás Zakopanéból a Magas-Tátra szívébe, Ótátrafüredre (Starý Smokovec) visz. Onnan kényelmes fogaskerekű felvonóval jutunk fel Hrebienokra (1285 m), ahol Szlovákia legnagyobb téli attrakciójához: a Tátrai Jégtemplomhoz. A minden évben újjáépített monumentális jégépítmény az idei (2025/2026) szezonban a római Lateráni Szent János-bazilika ihlette, és két pápa előtti tisztelgésként. Egyetlen nap alatt csodálatos jégművészetet, lélegzetelállító hegyi panorámát és mesebeli jég- és hókörnyezetet élvezhetsz.",
+                "text": "Fedezd fel a varázslatos téli Szlovákiát teljesen új perspektívából! Ez az egyedülálló egynapos kirándulás Zakopanéból a Magas-Tátra szívébe, Ótátrafüredre (Starý Smokovec) visz. Onnan kényelmes fogaskerekű felvonóval jutunk fel Hrebienokra (1285 m), ahol Szlovákia legnagyobb téli attrakciójához: a Tátrai Jégtemplomhoz. A minden évben újjáépített monumentális jégépítmény a 2026/2027-es szezonban Assisi Szent Ferenc előtt tiszteleg halálának 800. évfordulóján, és az assisi Santa Maria degli Angeli-bazilikát idézi meg a Porciunkula-kápolnával. Egyetlen nap alatt csodálatos jégművészetet, lélegzetelállító hegyi panorámát és mesebeli jég- és hókörnyezetet élvezhetsz.",
                 "offer": {
                     "1": {
                         "header": "Ótátrafüred és a fogaskerekű felvonó",
@@ -1295,10 +1295,10 @@
                     },
                     "2": {
                         "header": "Hrebienok – A jég és a panoráma birodalma",
-                        "text": "Hrebienok (1285 m) – Művészet és kaland remekműve A gyors felvonózás után érkezünk a téli turizmus szívébe, Hrebienokra (Ótátrafüredi-nyereg). Kötelező látnivaló a Tátrában, ahonnan páratlan kilátás nyílik a Poprád-medencére. A fő attrakció a Tátrai Jégtemplom – az egyetlen ilyen a Tátrában! Az idei szezonban több száz tonna jégből faragott óriási építmény a Lateráni Szent János-bazilika másolata. A templom belső tere tele van aprólékos részletekkel, amelyeket színes világítás kelt életre, varázslatos hangulatot teremtve. Az egész installáció fedett, így kényelmesen látogatható. Szabadidőben érdemes betérni a Bilíkova chata vagy a Rainerova chata vendéglőkbe egy meleg italra vagy ételre. Hrebienok kiváló kiindulópont rövid sétákhoz is – pl. 15–20 perc könnyű séta a Studenovodské-vízesésekhez, amelyek télen gyakran gyönyörű jégkaskádokká fagynak. Tipp: ha ezt a rövid utat választod, érdemes túracipőre húzható csúszásgátlót (hókampót) vinni a jeges részek miatt.",
+                        "text": "Hrebienok (1285 m) – Művészet és kaland remekműve A gyors felvonózás után érkezünk a téli turizmus szívébe, Hrebienokra (Ótátrafüredi-nyereg). Kötelező látnivaló a Tátrában, ahonnan páratlan kilátás nyílik a Poprád-medencére. A fő attrakció a Tátrai Jégtemplom – az egyetlen ilyen a Tátrában! A 2026/2027-es szezonban a mintegy 250 tonna jégből faragott óriási építmény Assisi Szent Ferencnek állít emléket: az assisi Santa Maria degli Angeli-bazilika másolata a Porciunkula-kápolnával. A templom belső tere tele van aprólékos részletekkel, amelyeket színes világítás kelt életre, varázslatos hangulatot teremtve. Az egész installáció fedett, így kényelmesen látogatható. Szabadidőben érdemes betérni a Bilíkova chata vagy a Rainerova chata vendéglőkbe egy meleg italra vagy ételre. Hrebienok kiváló kiindulópont rövid sétákhoz is – pl. 15–20 perc könnyű séta a Studenovodské-vízesésekhez, amelyek télen gyakran gyönyörű jégkaskádokká fagynak. Tipp: ha ezt a rövid utat választod, érdemes túracipőre húzható csúszásgátlót (hókampót) vinni a jeges részek miatt.",
                         "header2": "Pihenj és fedezd fel a környéket",
                         "list": {
-                            "1": "Monumentális építészet: A Lateráni Szent János-bazilika jégmásolatának megtekintése (az idei téma).",
+                            "1": "Monumentális építészet: Az assisi Santa Maria degli Angeli-bazilika és a Porciunkula-kápolna jégmásolatának megtekintése (a 2026/2027-es szezon témája).",
                             "2": "Varázslatos megvilágítás: A részletgazdag jégszobrok színes fényekkel.",
                             "3": "Jégvízesések: A Studenovodské-vízesések közelsége mint extra látnivaló.",
                             "4": "Melegedő: Pihenő és italok a Bilíkova vagy Rainerova chatában."
@@ -1359,6 +1359,10 @@
                         "6": {
                             "header": "Milyen hőmérséklet van a Jégtemplomban?",
                             "text": "A templom fedett kupola alatt van, ahol állandó -6 és -10 °C közötti hőmérsékletet tartanak (hogy a jég ne olvadjon el). Meleg öltözet kötelező!"
+                        },
+                        "7": {
+                            "header": "Mikor lehet részt venni a Jégtemplom-kiránduláson?",
+                            "text": "A 2026/2027-es szezonban a Tátrai Jégtemplom 2026. november 13-tól 2027. április 18-ig látogatható. Zakopanéból az egész téli szezonban szervezünk kirándulásokat – a szabad időpontokat foglaláskor ellenőrizheted."
                         }
                     }
                 }
@@ -2080,7 +2084,7 @@
         },
         "swiatynia-lodowa-hrebieniok": {
             "title": "Hrebieniok Jégtemplom - Kirándulás a Trio Travellel | Felvonó a Hrebieniokra",
-            "description": "Látogasd meg a Hrebieniok Jégtemplomot a Trio Travellel! A kirándulás magában foglalja a fogaskerekű vasúti utazást, a Wawel által inspirált jégkatedrális látogatását és szabadidőt Ótátrafüreden. Nézd meg az árakat és a programot!"
+            "description": "Látogasd meg a Hrebieniok Jégtemplomot a Trio Travellel! A kirándulás magában foglalja a fogaskerekű vasúti utazást, az Assisi Szent Ferencnek szentelt jégtemplom látogatását és szabadidőt Ótátrafüreden. Nézd meg az árakat és a programot!"
         },
         "tatry-i-zakopane": {
             "title": "Kirándulások a Tátrában és Zakopanében - Morskie Oko, Kasprowy Wierch",

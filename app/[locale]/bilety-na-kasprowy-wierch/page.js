@@ -2,33 +2,17 @@ import Header from "@/app/UI/Header";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import Gallery from "@/app/UI/Slider";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import KasprowyComponent from "./Kasprowy";
 import CtaLink from "@/app/UI/CtaLink";
 import BackgroundList from "@/app/UI/BackgroundList";
 import TripTime from "@/app/UI/TripTime";
+import { tripImage } from "@/lib/trips";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({ locale, namespace: "metadata.kasprowy" });
-
-  const path = routing.pathnames["/bilety-na-kasprowy-wierch"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.kasprowy",
+  "/bilety-na-kasprowy-wierch",
+);
 
 export default function Kasprowy() {
   const t = useTranslations("offer.tripslist.kasprowy");
@@ -47,7 +31,7 @@ export default function Kasprowy() {
       <div className="relative h-136 w-full">
         <Image
           className="object-cover"
-          src="/wycieczki/kasprowy-wierch/4.webp"
+          src={tripImage("kasprowy")}
           fill
           alt="kolejka jadąca na Kasprowy Wierch"
         />

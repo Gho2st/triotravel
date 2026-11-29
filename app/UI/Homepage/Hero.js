@@ -8,77 +8,94 @@ import { IoMail } from "react-icons/io5";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { IS_WINTER } from "@/lib/season";
+
+// season: "winter" = tylko zimą, "summer" = tylko latem, brak = cały rok
+// Kolejność w tablicy = kolejność slajdów. Sezon ustawiasz w lib/season.js
+const ALL_SLIDES = [
+  {
+    season: "winter",
+    background: "/kuligi/sylwestrowy2.webp",
+    translationKey: "headers.header13", // kuligi zimowe
+    link: "/kuligi",
+  },
+  {
+    season: "winter",
+    background: "/wycieczki/swiatynia-lodowa-hrebieniok/hrebieniok.webp",
+    translationKey: "headers.header14", // "Hrebieniok"
+    link: "/wycieczki-jednodniowe/swiatynia-lodowa-hrebieniok",
+  },
+  {
+    season: "winter",
+    background: "/wycieczki/spacer-w-koronach-drzew/zima/korony.webp",
+    translationKey: "headers.header7", // "Spacer W Koronach Drzew"
+    link: "/wycieczki-jednodniowe/spacer-w-koronach-drzew",
+  },
+  {
+    season: "summer",
+    background: "/wycieczki/spacer-w-koronach-drzew/lato/korony.webp",
+    translationKey: "headers.header7", // "Spacer W Koronach Drzew"
+    link: "/wycieczki-jednodniowe/spacer-w-koronach-drzew",
+  },
+  {
+    season: "summer",
+    background: "/wycieczki/splyw-dunajcem-zakopane/5.webp",
+    translationKey: "headers.header1", // "Spływ Dunajcem?"
+    link: "/wycieczki-jednodniowe/splyw-dunajcem-zakopane",
+  },
+  {
+    background: "/baner/baner4.webp",
+    translationKey: "headers.header2", // "Baseny Termalne?"
+    link: "/wycieczki-jednodniowe/chocholowskie-termy",
+  },
+  {
+    background: "/wycieczki/tajemnice-wieliczki/6.webp",
+    translationKey: "headers.header8", // "wieliczka?"
+    link: "/wycieczki-jednodniowe/tajemnice-wieliczki",
+  },
+  {
+    season: "summer",
+    background: "/wycieczki/jaskinia-bielanska/jaskinia.webp",
+    translationKey: "headers.header9", // "jaskinia bielanska"
+    link: "/wycieczki-jednodniowe/jaskinia-bielanska",
+  },
+  {
+    season: "summer",
+    background: "/wycieczki/slowacki-raj/slowacki-raj.webp",
+    translationKey: "headers.header10", // "slowacki raj"
+    link: "/wycieczki-jednodniowe/slowacki-raj",
+  },
+  {
+    season: "summer",
+    background: "/wycieczki/biesiada-goralska/5.webp",
+    translationKey: "headers.header5", // "Biesiada Goralska?"
+    link: "/wycieczki-jednodniowe/zabawa-goralska",
+  },
+  {
+    season: "summer",
+    background: "/wycieczki/krajobrazy-slowacji/krajobrazy-slowacji.webp",
+    translationKey: "headers.header12", // "Krajobraz slowacji"
+    link: "/wycieczki-jednodniowe/krajobrazy-slowacji",
+  },
+  {
+    background: "/baner/baner6.webp",
+    translationKey: "headers.header4", // "transport?"
+    link: "/transport",
+  },
+  {
+    background: "/morskie-oko/morskie-oko.webp",
+    translationKey: "headers.header11", // "transport nad morskie oko?"
+    link: "/transport/nad-morskie-oko",
+  },
+];
 
 export default function Hero() {
   const t = useTranslations("hero");
 
-  const slides = useMemo(
-    () => [
-      {
-        background: "/kuligi/sylwestrowy2.webp",
-        translationKey: "headers.header13", // kuligi zimowe
-        link: "/kuligi",
-      },
-      {
-        background: "/wycieczki/spacer-w-koronach-drzew/lato/korony.webp",
-        translationKey: "headers.header7", // "Spacer W Koronach Drzew"
-        link: "/wycieczki-jednodniowe/spacer-w-koronach-drzew",
-      },
-      {
-        background: "/wycieczki/swiatynia-lodowa-hrebieniok/hrebieniok.webp",
-        translationKey: "headers.header14", // "Hrebieniok"
-        link: "/wycieczki-jednodniowe/swiatynia-lodowa-hrebieniok",
-      },
-      {
-        background: "/wycieczki/splyw-dunajcem-zakopane/5.webp",
-        translationKey: "headers.header1", // "Spływ Dunajcem?"
-        link: "/wycieczki-jednodniowe/splyw-dunajcem-zakopane",
-      },
-
-      {
-        background: "/baner/baner4.webp",
-        translationKey: "headers.header2", // "Baseny Termalne?"
-        link: "/wycieczki-jednodniowe/chocholowskie-termy",
-      },
-
-      {
-        background: "/wycieczki/tajemnice-wieliczki/6.webp",
-        translationKey: "headers.header8", // "wieliczka?"
-        link: "/wycieczki-jednodniowe/tajemnice-wieliczki",
-      },
-      {
-        background: "/wycieczki/jaskinia-bielanska/jaskinia.webp",
-        translationKey: "headers.header9", // "jaskinia bielanska"
-        link: "/wycieczki-jednodniowe/jaskinia-bielanska",
-      },
-      {
-        background: "/wycieczki/slowacki-raj/slowacki-raj.webp",
-        translationKey: "headers.header10", // "slowacki raj"
-        link: "/wycieczki-jednodniowe/slowacki-raj",
-      },
-      {
-        background: "/wycieczki/biesiada-goralska/5.webp",
-        translationKey: "headers.header5", // "Biesiada Goralska?"
-        link: "/wycieczki-jednodniowe/biesiada-goralska",
-      },
-      {
-        background: "/wycieczki/krajobrazy-slowacji/krajobrazy-slowacji.webp",
-        translationKey: "headers.header12", // "Krajobraz slowacji"
-        link: "/wycieczki-jednodniowe/krajobrazy-slowacji",
-      },
-      {
-        background: "/baner/baner6.webp",
-        translationKey: "headers.header4", // "transport?"
-        link: "/transport",
-      },
-      {
-        background: "/morskie-oko/morskie-oko.webp",
-        translationKey: "headers.header11", // "transport nad morskie oko?"
-        link: "/transport-nad-morskie-oko",
-      },
-    ],
-    [],
-  );
+  const slides = useMemo(() => {
+    const current = IS_WINTER ? "winter" : "summer";
+    return ALL_SLIDES.filter((s) => !s.season || s.season === current);
+  }, []);
 
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);

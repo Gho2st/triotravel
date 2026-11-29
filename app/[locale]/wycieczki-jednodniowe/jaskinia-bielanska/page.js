@@ -6,38 +6,17 @@ import Table from "@/app/UI/Table";
 import Gallery from "@/app/UI/Slider";
 import TripProgram from "@/app/UI/TripProgram";
 import { useTranslations } from "next-intl";
-import ButtonComponent from "./ButtonComponent";
+import InfoToggle from "@/app/UI/Trips/InfoToggle";
 
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import CtaLink from "@/app/UI/CtaLink";
 import Slovakia from "@/app/UI/Slovakia";
 import TripTime from "@/app/UI/TripTime";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.jaskinia-bielanska",
-  });
-
-  const path =
-    routing.pathnames["/wycieczki-jednodniowe/jaskinia-bielanska"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.jaskinia-bielanska",
+  "/wycieczki-jednodniowe/jaskinia-bielanska",
+);
 
 export default function Jaskinia() {
   const t = useTranslations("offer.tripslist.jaskinia-bielanska");
@@ -93,7 +72,14 @@ export default function Jaskinia() {
             <BackgroundList title={t("header3")} items={customItems} />
           </div>
         </div>
-        <ButtonComponent />
+        <InfoToggle label={t("buttons.header")}>
+          <ul className="text-lg mt-10">
+            <li>{t("buttons.1")}</li>
+            <li>{t("buttons.2")}</li>
+            <li>{t("buttons.3")}</li>
+            <li>{t("buttons.4")}</li>
+          </ul>
+        </InfoToggle>
       </section>
       <div>
         <Gallery

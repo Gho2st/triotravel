@@ -7,34 +7,13 @@ import TripProgram from "@/app/UI/TripProgram";
 import { useTranslations } from "next-intl";
 import TripTime from "@/app/UI/TripTime";
 import BackgroundList from "@/app/UI/BackgroundList";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import CtaLink from "@/app/UI/CtaLink";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.tajemnice-wieliczki",
-  });
-
-  const path =
-    routing.pathnames["/wycieczki-jednodniowe/tajemnice-wieliczki"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.tajemnice-wieliczki",
+  "/wycieczki-jednodniowe/tajemnice-wieliczki",
+);
 
 export default function Wieliczka() {
   const t = useTranslations("offer.tripslist.wieliczka");

@@ -5,36 +5,16 @@ import Table from "@/app/UI/Table";
 import Gallery from "@/app/UI/Slider";
 import TripProgram from "@/app/UI/TripProgram";
 import { useTranslations } from "next-intl";
-import ButtonComponent from "./ButtonComponent";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import InfoToggle from "@/app/UI/Trips/InfoToggle";
 import CtaLink from "@/app/UI/CtaLink";
 import Slovakia from "@/app/UI/Slovakia";
 import TripTime from "@/app/UI/TripTime";
+import { createMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({ params }) {
-  const resolvedParams = await params;
-  const { locale } = resolvedParams;
-  const t = await getTranslations({
-    locale,
-    namespace: "metadata.slowacki-raj",
-  });
-
-  const path = routing.pathnames["/wycieczki-jednodniowe/slowacki-raj"][locale]; // Pobieramy ścieżkę dla języka
-  // Jeśli locale to 'pl', pomijamy prefix języka, w przeciwnym razie go dodajemy
-  const canonicalUrl =
-    locale === "pl"
-      ? `https://triotravel.pl${path}`
-      : `https://triotravel.pl/${locale}${path}`;
-
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
-}
+export const generateMetadata = createMetadata(
+  "metadata.slowacki-raj",
+  "/wycieczki-jednodniowe/slowacki-raj",
+);
 
 export default function SlowackiRaj() {
   const t = useTranslations("offer.tripslist.slowacki-raj");
@@ -93,7 +73,13 @@ export default function SlowackiRaj() {
           />
         </div>
         {/* buttons */}
-        <ButtonComponent />
+        <InfoToggle label={t("buttons.header")}>
+          <ul className="text-lg mt-10">
+            <li>{t("buttons.1")}</li>
+            <li>{t("buttons.2")}</li>
+            <li>{t("buttons.3")}</li>
+          </ul>
+        </InfoToggle>
       </section>
       <div>
         <Gallery

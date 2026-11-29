@@ -1273,7 +1273,7 @@
                 "header": "Ice Temple Hrebienok",
                 "header2": "What you will see during the trip",
                 "header3": "Trip Details and Practical Information",
-                "text": "Discover the magical winter Slovakia from a completely new perspective! This unique one-day trip from Zakopane will take you to the heart of the High Tatras – Starý Smokovec. From there, after a comfortable ride on the funicular railway to Hrebienok (1285 m a.s.l.), you will visit Slovakia’s greatest winter attraction: the Tatra Ice Temple. This monumental structure, newly carved every year, is inspired this season by the Basilica of St. John Lateran in Rome and is a tribute to two popes. In just one day you will experience incredible ice art, admire breathtaking mountain panoramas and relax in a fairy-tale setting of ice and snow.",
+                "text": "Discover the magical winter Slovakia from a completely new perspective! This unique one-day trip from Zakopane will take you to the heart of the High Tatras – Starý Smokovec. From there, after a comfortable ride on the funicular railway to Hrebienok (1285 m a.s.l.), you will visit Slovakia’s greatest winter attraction: the Tatra Ice Temple. This monumental structure, newly carved every year, pays tribute this season (2026/2027) to St. Francis of Assisi, 800 years after his death, recreating the Basilica of Santa Maria degli Angeli with the Porziuncola chapel. In just one day you will experience incredible ice art, admire breathtaking mountain panoramas and relax in a fairy-tale setting of ice and snow.",
                 "offer": {
                     "1": {
                         "header": "Starý Smokovec and Funicular Railway Ride",
@@ -1290,10 +1290,10 @@
                     },
                     "2": {
                         "header": "Hrebienok – Kingdom of Ice and Panoramas",
-                        "text": "Hrebienok (1285 m a.s.l.) – Masterpiece of Art and Adventure After a quick funicular ride we arrive at the heart of winter tourism – Hrebienok (Smokovec Saddle). It is a must-see spot in the Tatras offering a wide panorama of the Poprad Basin. The main attraction is the Tatra Ice Temple – the only installation of its kind in the Tatras! This year (2025/2026 season) the monumental structure, carved from hundreds of tons of ice, is inspired by the architecture of the Basilica of St. John Lateran in Rome. The temple’s interiors, full of intricate details, come alive thanks to spectacular coloured lighting, creating a magical atmosphere. The entire installation is covered, ensuring comfortable visiting conditions. During free time you can visit mountain huts and restaurants such as Bilíkova Chata or Rainerova Chata – perfect for a warm meal or drink. Hrebienok is also an excellent starting point for short walks. It is worth knowing that an easy 15–20 minute walk leads to the picturesque Studenovodské vodopády (Cold Water Waterfalls), which in winter often turn into beautiful frozen cascades. Note: if you decide to take this short trail, we recommend bringing crampons/microspikes due to possible icing.",
+                        "text": "Hrebienok (1285 m a.s.l.) – Masterpiece of Art and Adventure After a quick funicular ride we arrive at the heart of winter tourism – Hrebienok (Smokovec Saddle). It is a must-see spot in the Tatras offering a wide panorama of the Poprad Basin. The main attraction is the Tatra Ice Temple – the only installation of its kind in the Tatras! In the 2026/2027 season the monumental structure, carved from around 250 tons of ice, is dedicated to St. Francis of Assisi and recreates the Basilica of Santa Maria degli Angeli together with the Porziuncola chapel. The temple’s interiors, full of intricate details, come alive thanks to spectacular coloured lighting, creating a magical atmosphere. The entire installation is covered, ensuring comfortable visiting conditions. During free time you can visit mountain huts and restaurants such as Bilíkova Chata or Rainerova Chata – perfect for a warm meal or drink. Hrebienok is also an excellent starting point for short walks. It is worth knowing that an easy 15–20 minute walk leads to the picturesque Studenovodské vodopády (Cold Water Waterfalls), which in winter often turn into beautiful frozen cascades. Note: if you decide to take this short trail, we recommend bringing crampons/microspikes due to possible icing.",
                         "header2": "Relax and Explore the Area",
                         "list": {
-                            "1": "Monumental Architecture: Visit the ice replica of the Basilica of St. John Lateran (this year’s theme).",
+                            "1": "Monumental Architecture: Visit the ice replica of the Basilica of Santa Maria degli Angeli in Assisi with the Porziuncola chapel (2026/2027 theme).",
                             "2": "Magical Lighting: Admire the intricate ice sculptures surrounded by colourful illumination.",
                             "3": "Ice Cascades: Proximity to the Cold Water Waterfalls as an additional attraction and tourist highlight of Hrebienok.",
                             "4": "Warm-up Break: Rest and drinks at Bilíkova Chata or Rainerova Chata."
@@ -1354,6 +1354,10 @@
                         "6": {
                             "header": "What temperatures are inside the Ice Temple?",
                             "text": "The temple is located under a covered dome where a constant temperature of -6°C to -10°C is maintained (to prevent the ice from melting). Warm clothing is required!"
+                        },
+                        "7": {
+                            "header": "When can I go on the Ice Temple trip?",
+                            "text": "In the 2026/2027 season the Tatra Ice Temple is open from 13 November 2026 to 18 April 2027. We run trips from Zakopane throughout the winter season – check available dates when booking."
                         }
                     }
                 }
@@ -2075,7 +2079,7 @@
         },
         "swiatynia-lodowa-hrebieniok": {
             "title": "Hrebienok Ice Temple - Trip with Trio Travel | Hrebienok Funicular",
-            "description": "Visit the Hrebienok Ice Temple with Trio Travel! The trip includes a funicular ride, exploring the ice cathedral inspired by Wawel, and free time in Stary Smokovec. Check prices and program!"
+            "description": "Visit the Hrebienok Ice Temple with Trio Travel! The trip includes a funicular ride, exploring the ice temple dedicated to St. Francis of Assisi, and free time in Stary Smokovec. Check prices and program!"
         },
         "tatry-i-zakopane": {
             "title": "Trips in the Tatras and Zakopane - Morskie Oko, Kasprowy Wierch",

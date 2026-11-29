@@ -1,6 +1,7 @@
 import { Mountain, Trees, Info, Eye, MapPin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { IS_WINTER } from "@/lib/season";
 
 export default function SciezkaWBachledce({ t }) {
   return (
@@ -51,7 +52,11 @@ export default function SciezkaWBachledce({ t }) {
         {/* Zdjęcie */}
         <div className="relative order-1 lg:order-2 rounded-2xl overflow-hidden shadow-lg">
           <Image
-            src="/wycieczki/spacer-w-koronach-drzew/lato/5.webp"
+            src={
+              IS_WINTER
+                ? "/wycieczki/spacer-w-koronach-drzew/zima/6.webp"
+                : "/wycieczki/spacer-w-koronach-drzew/lato/5.webp"
+            }
             alt={t("alt.6")}
             className="w-full h-full object-cover"
             width={100}

@@ -1281,7 +1281,7 @@
                 "header": "Templo de Hielo Hrebieniok",
                 "header2": "Qué verás durante el viaje",
                 "header3": "Detalles de la Excursión e Información Práctica",
-                "text": "¡Conoce la Eslovaquia invernal mágica desde perspectiva completamente nueva! Esta excepcional expedición de un día desde Zakopane te llevará al corazón de los Altos Tatras – Starý Smokovec. Desde aquí, tras cómodo ascenso en tren de cremallera a Hrebienok (1285 m s.n.m.), les espera la mayor atracción invernal de Eslovaquia: el Templo de Hielo de los Tatras. La construcción monumental, que cada año se talla de nuevo, esta temporada está inspirada en la Basílica de San Juan de Letrán en Roma y es homenaje a dos papas. En un día experimentarás arte increíble, admiración de hermosa panorámica montañosa y te relajarás en entorno excepcional y de cuento de hielo y nieve.",
+                "text": "¡Conoce la Eslovaquia invernal mágica desde perspectiva completamente nueva! Esta excepcional expedición de un día desde Zakopane te llevará al corazón de los Altos Tatras – Starý Smokovec. Desde aquí, tras cómodo ascenso en tren de cremallera a Hrebienok (1285 m s.n.m.), les espera la mayor atracción invernal de Eslovaquia: el Templo de Hielo de los Tatras. La construcción monumental, que cada año se talla de nuevo, en la temporada 2026/2027 rinde homenaje a San Francisco de Asís, 800 años después de su muerte, y recrea la Basílica de Santa María de los Ángeles con la capilla de la Porciúncula. En un día experimentarás arte increíble, admiración de hermosa panorámica montañosa y te relajarás en entorno excepcional y de cuento de hielo y nieve.",
                 "offer": {
                     "1": {
                         "header": "Starý Smokovec y Ascenso en Tren de Cremallera",
@@ -1298,10 +1298,10 @@
                     },
                     "2": {
                         "header": "Hrebienok – Reino del Hielo y Panoramas",
-                        "text": "Hrebienok (1285 m s.n.m.) – Obra Maestra de Arte y Aventura Tras ascenso exprés en tren llegamos al corazón del turismo invernal, a Hrebienok (Silla de Smokovec). Es punto obligatorio en el mapa de los Tatras, desde donde se extiende amplia panorámica a la Cuenca de Poprad. El objetivo principal es el Templo de Hielo de los Tatras. ¡Es la única instalación así en los Tatras! Este año (2025/2026) la construcción monumental, tallada de cientos de toneladas de hielo, está inspirada en arquitectura de la Basílica de San Juan de Letrán en Roma. Los interiores del Templo, llenos de detalles minuciosos, cobran vida gracias a iluminación colorida espectacular, creando atmósfera mágica. Toda la instalación está bajo cubierta, garantizando comodidad de visita. En tiempo libre se puede usar oferta de refugios y restaurantes, como Bilíkova Chata o Rainerova Chata, ideales para comida o bebida caliente. Hrebienok es también excelente punto de partida. Vale saber que desde aquí lleva fácil paseo (aprox. 15-20 minutos) a las pintorescas Cascadas de Agua Fría, que en invierno a menudo se convierten en hermosas cascadas cubiertas de hielo. Recuerda: si decides hacer este corto sendero, recomendamos crampones por posibles heladas.",
+                        "text": "Hrebienok (1285 m s.n.m.) – Obra Maestra de Arte y Aventura Tras ascenso exprés en tren llegamos al corazón del turismo invernal, a Hrebienok (Silla de Smokovec). Es punto obligatorio en el mapa de los Tatras, desde donde se extiende amplia panorámica a la Cuenca de Poprad. El objetivo principal es el Templo de Hielo de los Tatras. ¡Es la única instalación así en los Tatras! En la temporada 2026/2027 la construcción monumental, tallada en unas 250 toneladas de hielo, está dedicada a San Francisco de Asís y recrea la Basílica de Santa María de los Ángeles con la capilla de la Porciúncula. Los interiores del Templo, llenos de detalles minuciosos, cobran vida gracias a iluminación colorida espectacular, creando atmósfera mágica. Toda la instalación está bajo cubierta, garantizando comodidad de visita. En tiempo libre se puede usar oferta de refugios y restaurantes, como Bilíkova Chata o Rainerova Chata, ideales para comida o bebida caliente. Hrebienok es también excelente punto de partida. Vale saber que desde aquí lleva fácil paseo (aprox. 15-20 minutos) a las pintorescas Cascadas de Agua Fría, que en invierno a menudo se convierten en hermosas cascadas cubiertas de hielo. Recuerda: si decides hacer este corto sendero, recomendamos crampones por posibles heladas.",
                         "header2": "Relájate y Descubre los Alrededores",
                         "list": {
-                            "1": "Arquitectura Monumental: Visita de réplica de la Basílica de San Juan de Letrán (tema de este año).",
+                            "1": "Arquitectura Monumental: Visita de la réplica de hielo de la Basílica de Santa María de los Ángeles de Asís con la capilla de la Porciúncula (tema de la temporada 2026/2027).",
                             "2": "Iluminación Mágica: Admirar esculturas minuciosas en entorno de iluminación colorida.",
                             "3": "Cascadas de Hielo: Cercanía a Cascadas de Agua Fría como atracción adicional y curiosidad turística de Hrebienok.",
                             "4": "Momento para Calentarse: Descanso y bebidas en Bilíkova Chata o Rainerova Chata"
@@ -1362,6 +1362,10 @@
                         "6": {
                             "header": "¿Qué temperaturas hay en el Templo de Hielo?",
                             "text": "El Templo está bajo cúpula cubierta, donde la temperatura se mantiene constante entre -6°C y -10°C (para que el hielo no se derrita). ¡Se requiere ropa cálida!"
+                        },
+                        "7": {
+                            "header": "¿Cuándo se puede hacer la excursión al Templo de Hielo?",
+                            "text": "En la temporada 2026/2027 el Templo de Hielo de los Tatras está abierto del 13 de noviembre de 2026 al 18 de abril de 2027. Organizamos excursiones desde Zakopane durante toda la temporada de invierno; consulta las fechas disponibles al hacer la reserva."
                         }
                     }
                 }
@@ -2083,7 +2087,7 @@
         },
         "swiatynia-lodowa-hrebieniok": {
             "title": "Templo de Hielo Hrebieniok - Excursión con Trio Travel | Tren a Hrebieniok",
-            "description": "¡Visita el Templo de Hielo en Hrebienok con Trio Travel! La excursión incluye viaje en tren, visita a la catedral de hielo inspirada en Wawel y tiempo libre en Starý Smokovec. ¡Revisa lista de precios y programa!"
+            "description": "¡Visita el Templo de Hielo en Hrebienok con Trio Travel! La excursión incluye viaje en tren, visita al templo de hielo dedicado a San Francisco de Asís y tiempo libre en Starý Smokovec. ¡Revisa lista de precios y programa!"
         },
         "tatry-i-zakopane": {
             "title": "Excursiones en los Tatras y Zakopane - Ojo de Mar, Kasprowy Wierch",
