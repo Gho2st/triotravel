@@ -5,6 +5,7 @@ import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
+import { nodemailerAdapter } from "@payloadcms/email-nodemailer";
 import { pl } from "@payloadcms/translations/languages/pl";
 import { en } from "@payloadcms/translations/languages/en";
 
@@ -61,11 +62,33 @@ export default buildConfig({
   // projekt jest w JS – bez generowania payload-types.ts
   typescript: { autoGenerate: false },
 
-  // Osobny schemat "payload" – tabele CMS nie mieszają się z tabelami Prismy (blog)
+  // Adres strony (linki w mailach, np. reset hasła). Ustawiany tylko na Vercelu –
+  // lokalnie pusty, żeby logowanie do panelu na localhost działało.
+  serverURL: process.env.PAYLOAD_PUBLIC_SERVER_URL || "",
+
+  // Osobny schemat "payload" (stare tabele bloga w tej samej bazie zostają nietknięte).
+  // Lokalnie tabele tworzą się same; na produkcji – migracjami z katalogu /migrations
+  // (npm run payload -- migrate, uruchamiane w vercel-build).
   db: postgresAdapter({
     pool: { connectionString: process.env.PAYLOAD_DATABASE_URI },
     schemaName: "payload",
+    migrationDir: path.resolve(dirname, "migrations"),
   }),
+
+  // Maile z panelu (reset hasła) – ta sama skrzynka co formularz kontaktowy
+  ...(process.env.NODEMAILER_EMAIL &&
+    process.env.NODEMAILER_PW && {
+      email: nodemailerAdapter({
+        defaultFromAddress: process.env.NODEMAILER_EMAIL,
+        defaultFromName: "TrioTravel – panel",
+        transportOptions: {
+          host: "smtp.gmail.com",
+          port: 465,
+          secure: true,
+          auth: { user: process.env.NODEMAILER_EMAIL, pass: process.env.NODEMAILER_PW },
+        },
+      }),
+    }),
 
   sharp,
 
@@ -73,8 +96,13 @@ export default buildConfig({
     // Na Vercelu zdjęcia trafiają do Vercel Blob; lokalnie (bez tokena) – do katalogu /media
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-      collections: { media: true },
+      collections: {
+        // zdjęcia publiczne – serwowane prosto z CDN Vercel Blob, bez pośrednictwa serwera
+        media: { disablePayloadAccessControl: true },
+      },
       token: process.env.BLOB_READ_WRITE_TOKEN,
+      // wgrywanie prosto z przeglądarki do Blob – omija limit 4,5 MB na żądanie na Vercelu
+      clientUploads: true,
     }),
   ],
 });

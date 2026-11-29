@@ -10,3 +10,6 @@ const Page = ({ params, searchParams }) =>
   RootPage({ config, params, searchParams, importMap });
 
 export default Page;
+
+// Vercel: zapisy z panelu uruchamiają automatyczne tłumaczenie w tle – dłuższy limit
+export const maxDuration = 60;

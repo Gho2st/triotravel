@@ -16,3 +16,6 @@ export const DELETE = REST_DELETE(config);
 export const PATCH = REST_PATCH(config);
 export const PUT = REST_PUT(config);
 export const OPTIONS = REST_OPTIONS(config);
+
+// Vercel: automatyczne tłumaczenie po zapisie działa w tle (after) – potrzebuje dłuższego limitu
+export const maxDuration = 60;

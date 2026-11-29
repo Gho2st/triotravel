@@ -8,12 +8,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "payload": "PAYLOAD_CONFIG_PATH=payload.config.js payload"
+    "payload": "PAYLOAD_CONFIG_PATH=payload.config.js payload",
+    "vercel-build": "PAYLOAD_CONFIG_PATH=payload.config.js payload migrate && next build"
   },
   "dependencies": {
     "@ai-sdk/deepseek": "^2.0.35",
     "@next/third-parties": "^15.5.15",
     "@payloadcms/db-postgres": "^3.94.2",
+    "@payloadcms/email-nodemailer": "^3.94.2",
     "@payloadcms/next": "^3.94.2",
     "@payloadcms/richtext-lexical": "^3.94.2",
     "@payloadcms/storage-vercel-blob": "^3.94.2",
