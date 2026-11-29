@@ -7,7 +7,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import ClientBody from "../UI/ClientBody";
 import CookieConsent from "@/app/UI/CookieConsent";
 import SnowEffect from "../UI/SnowEffect";
-import { IS_WINTER } from "@/lib/season";
+import { getSeason } from "@/lib/cms";
 import Script from "next/script";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { ToastContainer } from "react-toastify";
@@ -42,6 +42,7 @@ export default async function LocaleLayout({ children, params }) {
   setRequestLocale(locale);
 
   const messages = await getMessages({ locale });
+  const season = await getSeason(locale); // CMS: Ustawienia sezonu
 
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
@@ -75,7 +76,7 @@ export default async function LocaleLayout({ children, params }) {
               pauseOnHover
               theme="light"
             />
-            {IS_WINTER && <SnowEffect />}
+            {season.isWinter && <SnowEffect />}
             {children}
             <CookieConsent />
             <GoogleTagManager gtmId="GTM-M8ZVL5X6" />

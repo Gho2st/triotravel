@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { routing } from "@/i18n/routing";
 import { localizedPath } from "@/lib/metadata";
+import { getAllTripPages } from "@/lib/cms";
 
 const baseUrl = `https://${process.env.SITE_DOMAIN}`;
 
@@ -45,21 +46,39 @@ export default async function sitemap() {
     }));
   });
 
-  // Strony statyczne – generowane z i18n/routing.js (każda ścieżka we wszystkich językach)
-  const pageEntries = Object.keys(routing.pathnames).map((pathKey) => {
-    const languages = {
-      "x-default": `${baseUrl}${localizedPath(pathKey, routing.defaultLocale)}`,
-    };
-    routing.locales.forEach((locale) => {
-      languages[locale] = `${baseUrl}${localizedPath(pathKey, locale)}`;
+  // Strony statyczne – generowane z i18n/routing.js (każda ścieżka we wszystkich językach);
+  // wzorce z [slug] (np. podstrony wycieczek) są dodawane niżej z CMS
+  const pageEntries = Object.keys(routing.pathnames)
+    .filter((pathKey) => !pathKey.includes("["))
+    .map((pathKey) => {
+      const languages = {
+        "x-default": `${baseUrl}${localizedPath(pathKey, routing.defaultLocale)}`,
+      };
+      routing.locales.forEach((locale) => {
+        languages[locale] = `${baseUrl}${localizedPath(pathKey, locale)}`;
+      });
+
+      return {
+        url: languages[routing.defaultLocale],
+        lastModified: new Date(),
+        alternates: { languages },
+      };
     });
 
+  // Podstrony wycieczek z CMS
+  const withLocale = (locale, path) =>
+    locale === routing.defaultLocale ? path : `/${locale}${path}`;
+  const tripEntries = (await getAllTripPages()).map((trip) => {
+    const languages = { "x-default": `${baseUrl}${trip.paths[routing.defaultLocale]}` };
+    routing.locales.forEach((locale) => {
+      languages[locale] = `${baseUrl}${withLocale(locale, trip.paths[locale])}`;
+    });
     return {
       url: languages[routing.defaultLocale],
-      lastModified: new Date(),
+      lastModified: trip.updatedAt ? new Date(trip.updatedAt) : new Date(),
       alternates: { languages },
     };
   });
 
-  return [...pageEntries, ...blogPostEntries];
+  return [...pageEntries, ...tripEntries, ...blogPostEntries];
 }

@@ -12,6 +12,17 @@ export default function LocaleSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
 
   function changeLocale(nextLocale) {
+    // strona podaje adres w innym języku (<link rel="alternate" hreflang>) – np. podstrony
+    // wycieczek z CMS, gdzie końcówka adresu jest inna w każdym języku
+    const alternate = document.querySelector(
+      `link[rel="alternate"][hreflang="${nextLocale}"]`,
+    );
+    if (alternate?.href) {
+      setIsOpen(false);
+      window.location.assign(new URL(alternate.href).pathname);
+      return;
+    }
+
     // jeśli jesteśmy na wpisie bloga - kieruj na listę bloga w nowym języku
     // (bo slugi mogą się różnić między językami)
     if (/^\/blog\/[^/]+/.test(pathname)) {

@@ -1,12 +1,11 @@
 import Header from "@/app/UI/Header";
 import LineHeader from "@/app/UI/LineHeader";
 import Card from "@/app/UI/Card";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import WhyTrips from "@/app/UI/Trips/WhyTrips";
 import HowItWorks from "@/app/UI/Trips/HowItWorks";
 import FAQSection from "@/app/UI/Trips/Faq";
-import { IS_WINTER } from "@/lib/season";
-import { getTripsPageArticles } from "@/lib/trips";
+import { getTripsPageArticles } from "@/lib/cms";
 import { createMetadata } from "@/lib/metadata";
 
 export const generateMetadata = createMetadata(
@@ -14,10 +13,10 @@ export const generateMetadata = createMetadata(
   "/wycieczki-jednodniowe",
 );
 
-export default function Atrakcje() {
-  const t = useTranslations("offer");
-  const k = useTranslations("kuligi");
-  const f = useTranslations("offer.faq");
+export default async function Atrakcje({ params }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "offer" });
+  const f = await getTranslations({ locale, namespace: "offer.faq" });
 
   const faqData = {
     header: f("header"),
@@ -25,9 +24,8 @@ export default function Atrakcje() {
     list: f.raw("list"),
   };
 
-  // sezon ustawiasz w lib/season.js, wycieczki edytujesz w lib/trips.js
-  const isWinter = IS_WINTER;
-  const articles = getTripsPageArticles(t, k);
+  // sezon i wycieczki edytujesz w panelu CMS (/cms → Ustawienia sezonu, Wycieczki)
+  const { isWinter, articles } = await getTripsPageArticles(locale);
 
   // 🎯 NOWA LOGIKA - HERO + KATEGORIE BEZ POWTÓRZEŃ
   // Top 3 polecane do hero

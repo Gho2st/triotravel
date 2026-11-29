@@ -33,5 +33,6 @@ export default async function middleware(request) {
 }
 
 export const config = {
-  matcher: ["/((?!api|trpc|_next|_vercel|.*\\..*).*)"],
+  // /cms = panel Payload CMS – poza next-intl (bez prefiksów językowych)
+  matcher: ["/((?!api|cms|trpc|_next|_vercel|.*\\..*).*)"],
 };

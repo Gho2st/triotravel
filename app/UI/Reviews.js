@@ -1,9 +1,13 @@
 "use client";
-import Slider from "react-slick";
+import SlickModule from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Stars from "../UI/Stars";
 import { useTranslations } from "next-intl";
+
+// react-slick to pakiet CommonJS – przy "type": "module" import domyślny
+// zwraca cały moduł, a komponent siedzi w .default
+const Slider = SlickModule.default ?? SlickModule;
 
 export default function Reviews() {
   const t = useTranslations("reviews");

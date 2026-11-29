@@ -6,17 +6,15 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
-import { getCarouselItems } from "@/lib/trips";
 
-export default function Offer() {
+// items: [{ url, title, link }] – z CMS (Ustawienia sezonu → Karuzela), patrz app/[locale]/page.js
+export default function Offer({ items }) {
   const t = useTranslations("offer");
-  const k = useTranslations("kuligi"); // na wypadek kuligów w zimie
 
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // wycieczki w karuzeli (zimą/latem) edytujesz w lib/trips.js
-  const gallery = getCarouselItems(t, k);
+  const gallery = items;
 
   const [sliderRef, slider] = useKeenSlider({
     loop: true,

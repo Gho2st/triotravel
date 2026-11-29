@@ -8,7 +8,6 @@ import { IoMail } from "react-icons/io5";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { IS_WINTER } from "@/lib/season";
 
 // season: "winter" = tylko zimą, "summer" = tylko latem, brak = cały rok
 // Kolejność w tablicy = kolejność slajdów. Sezon ustawiasz w lib/season.js
@@ -89,13 +88,15 @@ const ALL_SLIDES = [
   },
 ];
 
-export default function Hero() {
+// isWinter – z CMS (Ustawienia sezonu), przekazywane z app/[locale]/page.js
+// tripLinks – { "/wycieczki-jednodniowe/<polski adres>": "<adres w bieżącym języku>" } z CMS
+export default function Hero({ isWinter, tripLinks }) {
   const t = useTranslations("hero");
 
   const slides = useMemo(() => {
-    const current = IS_WINTER ? "winter" : "summer";
+    const current = isWinter ? "winter" : "summer";
     return ALL_SLIDES.filter((s) => !s.season || s.season === current);
-  }, []);
+  }, [isWinter]);
 
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -187,7 +188,9 @@ export default function Hero() {
           <span className="text-2xl md:text-4xl font-medium p-3 md:p-6 w-52 min-h-24 md:w-96 lg:w-144 text-center flex justify-center items-center">
             {t(slides[currentSlide].translationKey)}
           </span>
-          <HeroButton link={slides[currentSlide].link} />
+          <HeroButton
+            link={tripLinks?.[slides[currentSlide].link] ?? slides[currentSlide].link}
+          />
         </div>
 
         {/* Strzałki - bez animacji */}
