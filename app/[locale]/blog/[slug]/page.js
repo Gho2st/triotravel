@@ -1,93 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { draftMode } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { prisma } from "@/lib/prisma";
-import { cache } from "react";
+import { routing } from "@/i18n/routing";
+import { getAllPosts, getLatestPosts as latestPosts, getPostSlugs, resolvePost } from "@/lib/blog";
 
+// Wpis bloga – treść z CMS (/admin → Blog). Nowe wpisy działają od razu (dynamicParams).
 export const revalidate = 86400; // 24h
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const rows = await prisma.postTranslation.findMany({
-    where: { post: { status: "published" } },
-    select: { slug: true, locale: true },
-  });
-  return rows.map(({ locale, slug }) => ({ locale, slug }));
+  const posts = await getAllPosts();
+  return posts.flatMap((p) => routing.locales.map((locale) => ({ locale, slug: p.slugs[locale] })));
 }
 
-const getPost = cache(async (slug, locale) => {
-  console.log(
-    `📡 [${new Date().toISOString()}] DB HIT wpis — ${locale}/${slug}`,
-  );
+// { post } / { redirectSlug } – podgląd z panelu (draftMode) pokazuje też wersje robocze
+async function loadPost(slug, locale) {
+  const { isEnabled: draft } = await draftMode();
+  return resolvePost(locale, decodeURIComponent(slug), draft);
+}
 
-  const translation = await prisma.postTranslation.findFirst({
-    where: {
-      slug,
-      locale,
-      post: { status: "published" },
-    },
-    include: { post: true },
-  });
+const getPost = async (slug, locale) => (await loadPost(slug, locale)).post ?? null;
 
-  if (!translation) return null;
-
-  return {
-    id: translation.post.id,
-    slug: translation.slug,
-    title: translation.title,
-    excerpt: translation.excerpt,
-    content: translation.content,
-    coverImage: translation.post.coverImage,
-    publishedAt: translation.post.publishedAt,
-    createdAt: translation.post.createdAt,
-    updatedAt: translation.updatedAt,
-    ctaTitle: translation.ctaTitle,
-    ctaDescription: translation.ctaDescription,
-    ctaPrimaryLabel: translation.ctaPrimaryLabel,
-    ctaSecondaryLabel: translation.ctaSecondaryLabel,
-    ctaPrimaryUrl: translation.post.ctaPrimaryUrl,
-    ctaSecondaryUrl: translation.post.ctaSecondaryUrl,
-  };
-});
-
-const getAllTranslationsForPost = cache(async (slug, locale) => {
-  const translation = await prisma.postTranslation.findFirst({
-    where: {
-      slug,
-      locale,
-      post: { status: "published" },
-    },
-    include: {
-      post: {
-        include: { translations: { select: { locale: true, slug: true } } },
-      },
-    },
-  });
-  return translation?.post.translations ?? [];
-});
-
-const getLatestPosts = cache(async (currentSlug, locale, limit = 3) => {
-  const translations = await prisma.postTranslation.findMany({
-    where: {
-      locale,
-      slug: { not: currentSlug },
-      post: { status: "published" },
-    },
-    include: { post: true },
-    orderBy: { post: { publishedAt: "desc" } },
-    take: limit,
-  });
-
-  return translations.map((t) => ({
-    id: t.post.id,
-    slug: t.slug,
-    title: t.title,
-    excerpt: t.excerpt,
-    coverImage: t.post.coverImage,
-    publishedAt: t.post.publishedAt,
-  }));
-});
+const getAllTranslationsForPost = async (post) =>
+  Object.entries(await getPostSlugs(post.id)).map(([locale, slug]) => ({ locale, slug }));
 
 function calculateReadingTime(html) {
   const text = html.replace(/<[^>]+>/g, " ");
@@ -103,7 +40,7 @@ export async function generateMetadata({ params }) {
   const post = await getPost(slug, currentLocale);
   if (!post) return {};
 
-  const allTranslations = await getAllTranslationsForPost(slug, currentLocale);
+  const allTranslations = await getAllTranslationsForPost(post);
   const languages = { "x-default": `/blog/${post.slug}` };
   allTranslations.forEach((t) => {
     if (t.locale === "pl") languages["pl"] = `/blog/${t.slug}`;
@@ -134,11 +71,13 @@ export default async function BlogPostPage({ params }) {
   setRequestLocale(currentLocale);
 
   const t = await getTranslations({ locale: currentLocale, namespace: "blog" });
-  const post = await getPost(slug, currentLocale);
+  const { post, redirectSlug } = await loadPost(slug, currentLocale);
+  const prefix = currentLocale === "pl" ? "" : `/${currentLocale}`;
+  // adres z innego języka -> właściwy adres wpisu w tym języku
+  if (redirectSlug) permanentRedirect(`${prefix}/blog/${redirectSlug}`);
   if (!post) notFound();
 
-  const prefix = currentLocale === "pl" ? "" : `/${currentLocale}`;
-  const latest = await getLatestPosts(slug, currentLocale);
+  const latest = await latestPosts(post.id, currentLocale);
   const readingTime = calculateReadingTime(post.content);
 
   const schema = {

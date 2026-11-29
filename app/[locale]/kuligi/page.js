@@ -10,7 +10,7 @@ export const generateMetadata = createMetadata("metadata.kuligi", "/kuligi");
 export default async function Kuligi({ params }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "kuligi" });
-  // karty kuligów i ich kolejność: /cms → Ustawienia sezonu → Kuligi
+  // karty kuligów i ich kolejność: /admin → Ustawienia sezonu → Kuligi
   const articles = await getSleighCards(locale);
   return (
     <>

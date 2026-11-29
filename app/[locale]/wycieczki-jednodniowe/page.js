@@ -24,7 +24,7 @@ export default async function Atrakcje({ params }) {
     list: f.raw("list"),
   };
 
-  // sezon i wycieczki edytujesz w panelu CMS (/cms → Ustawienia sezonu, Wycieczki)
+  // sezon i wycieczki edytujesz w panelu CMS (/admin → Ustawienia sezonu, Wycieczki)
   const { isWinter, articles } = await getTripsPageArticles(locale);
 
   // 🎯 NOWA LOGIKA - HERO + KATEGORIE BEZ POWTÓRZEŃ

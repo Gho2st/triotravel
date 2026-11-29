@@ -1,6 +1,6 @@
 import { createTripRoute } from "@/app/UI/Trips/TripPage";
 
-// Podstrona wycieczki jednodniowej – treść z CMS (/cms → Wycieczki, rodzaj „Wycieczka jednodniowa”).
+// Podstrona wycieczki jednodniowej – treść z CMS (/admin → Wycieczki, rodzaj „Wycieczka jednodniowa”).
 // Nowe wycieczki dodane w CMS działają od razu (dynamicParams).
 const route = createTripRoute("trip");
 

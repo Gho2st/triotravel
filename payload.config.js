@@ -11,13 +11,14 @@ import { en } from "@payloadcms/translations/languages/en";
 import { Users } from "./cms/collections/Users";
 import { Media } from "./cms/collections/Media";
 import { Trips } from "./cms/collections/Trips";
+import { Posts } from "./cms/collections/Posts";
 import { Season } from "./cms/globals/Season";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default buildConfig({
-  // Panel pod /cms – obecny panel bloga (/admin) zostaje bez zmian
-  routes: { admin: "/cms" },
+  // Panel CMS pod /admin (stary adres /cms przekierowuje – next.config.mjs)
+  routes: { admin: "/admin" },
 
   admin: {
     user: Users.slug,
@@ -49,7 +50,7 @@ export default buildConfig({
     fallback: true,
   },
 
-  collections: [Trips, Media, Users],
+  collections: [Trips, Posts, Media, Users],
   globals: [Season],
 
   editor: lexicalEditor(),

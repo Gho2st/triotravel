@@ -13,7 +13,7 @@ export const generateMetadata = createMetadata("metadata.homepage", "/");
 
 export default async function Home({ params }) {
   const { locale } = await params;
-  // sezon i karuzelę edytujesz w panelu CMS (/cms → Ustawienia sezonu)
+  // sezon i karuzelę edytujesz w panelu CMS (/admin → Ustawienia sezonu)
   const [season, carousel, tripLinks, kasprowy] = await Promise.all([
     getSeason(locale),
     getCarouselItems(locale),

@@ -10,6 +10,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // panel CMS jest pod /admin (wcześniej /cms; stary panel bloga miał też /en/admin itd.)
+      { source: "/cms", destination: "/admin", permanent: false },
+      { source: "/cms/:path*", destination: "/admin/:path*", permanent: false },
+      { source: "/:locale(en|de|ar|hu|es)/admin/:path*", destination: "/admin", permanent: false },
       // kulig walentynkowy (hu) miał inny początek adresu niż pozostałe kuligi – ujednolicone przy CMS
       {
         source: "/hu/szankozas/valentin-napi",

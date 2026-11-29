@@ -1,8 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { prisma } from "@/lib/prisma";
-import { unstable_cache } from "next/cache";
+import { getPostsPage } from "@/lib/blog";
 
 const PER_PAGE = 6;
 
@@ -39,43 +38,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const getPosts = unstable_cache(
-  async (locale, page = 1) => {
-    console.log(
-      `📡 [${new Date().toISOString()}] DB HIT lista — ${locale}/${page}`,
-    );
-
-    const skip = (page - 1) * PER_PAGE;
-    const where = {
-      locale,
-      post: { status: "published" },
-    };
-    const [translations, total] = await Promise.all([
-      prisma.postTranslation.findMany({
-        where,
-        include: { post: true },
-        orderBy: { post: { publishedAt: "desc" } },
-        skip,
-        take: PER_PAGE,
-      }),
-      prisma.postTranslation.count({ where }),
-    ]);
-    return {
-      posts: translations.map((t) => ({
-        id: t.post.id,
-        slug: t.slug,
-        title: t.title,
-        excerpt: t.excerpt,
-        coverImage: t.post.coverImage,
-        publishedAt: t.post.publishedAt,
-      })),
-      total,
-      totalPages: Math.ceil(total / PER_PAGE),
-    };
-  },
-  ["blog-list"],
-  { tags: ["blog"], revalidate: 3600 },
-);
+// lista wpisów z CMS (/admin → Blog), od najnowszego
+const getPosts = (locale, page = 1) => getPostsPage(locale, page, PER_PAGE);
 
 export default async function BlogPage({ params, searchParams }) {
   const { locale } = await params;

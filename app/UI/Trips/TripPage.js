@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/metadata";
 import { hasText } from "@/lib/richtext";
 import { PAGE_PATHS, getAllTripPages, getSeason, getTripPaths, resolveTrip } from "@/lib/cms";
 
-// Wspólny szablon podstrony z CMS (/cms → Wycieczki → zakładka „Podstrona”) –
+// Wspólny szablon podstrony z CMS (/admin → Wycieczki → zakładka „Podstrona”) –
 // dla wycieczek (/wycieczki-jednodniowe/[slug]) i kuligów (/kuligi/[slug]).
 
 const withLocale = (locale, path) =>
