@@ -3,25 +3,15 @@ import SlickModule from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Stars from "../UI/Stars";
-import { useTranslations } from "next-intl";
 
 // react-slick to pakiet CommonJS – przy "type": "module" import domyślny
 // zwraca cały moduł, a komponent siedzi w .default
 const Slider = SlickModule.default ?? SlickModule;
 
-export default function Reviews() {
-  const t = useTranslations("reviews");
+// data – „Strona główna → Opinie” z CMS
+export default function Reviews({ data }) {
 
-  // Tablica recenzji
-  const reviews = [
-    { text: "cards.1.text", nameKey: "cards.1.name" },
-    { text: "cards.2.text", nameKey: "cards.2.name" },
-    { text: "cards.3.text", nameKey: "cards.3.name" },
-    { text: "cards.4.text", nameKey: "cards.4.name" },
-    { text: "cards.5.text", nameKey: "cards.5.name" },
-    { text: "cards.6.text", nameKey: "cards.6.name" },
-    { text: "cards.7.text", nameKey: "cards.7.name" },
-  ];
+  const reviews = data.items ?? [];
 
   const settings = {
     dots: false,
@@ -52,11 +42,11 @@ export default function Reviews() {
     >
       <div className="mx-auto text-center">
         <h2 className="text-3xl xl:text-4xl 2xl:text-5xl font-bold">
-          {t("header2")} <span className="text-customBlue">564</span>{" "}
-          {t("header")} <span className="text-customBlue">4.6/5!</span>
+          {data.before} <span className="text-customBlue">{data.count}</span>{" "}
+          {data.after} <span className="text-customBlue">{data.rating}</span>
         </h2>
         <p className="mt-10 xl:mt-12 2xl:px-16 2xl:mt-16 2xl:mb-24 leading-relaxed  xl:text-xl">
-          {t("text")}
+          {data.text}
         </p>
 
         <div className="mt-0 md:mt-6 2xl:mt-14">
@@ -68,11 +58,11 @@ export default function Reviews() {
                     <Stars />
                   </div>
                   <p className="mt-4 xl:text-lg text-gray-700">
-                    &quot;{t(review.text)}&quot;
+                    &quot;{review.text}&quot;
                   </p>
                   <div className="w-full h-px bg-gray-300 my-4"></div>
                   <p className="font-bold xl:text-xl text-black">
-                    {t(review.nameKey)}
+                    {review.name}
                   </p>
                 </div>
               </div>

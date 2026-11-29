@@ -91,3 +91,44 @@ export const afterTranslate = ({ slugField } = {}) =>
     }
     return doc;
   };
+
+// afterChange dla ustawień globalnych (Strona główna, Dane firmy)
+export const afterTranslateGlobal = () =>
+  async ({ doc, previousDoc, req, global, context }) => {
+    if (skip(req, context) || doc.autoTranslate === false) return doc;
+    const { payload } = req;
+    const all = Boolean(req.context.retranslateAll);
+
+    const job = async () => {
+      let status;
+      try {
+        const { translated } = await translateDocument({
+          payload,
+          global: global.slug,
+          fields: global.fields,
+          plDoc: doc,
+          previousPlDoc: all ? null : previousDoc,
+          all,
+        });
+        status = translated ? `✓ Przetłumaczono (${translated} pól) – ${now()}` : `✓ Tłumaczenia aktualne – ${now()}`;
+      } catch (err) {
+        payload.logger.error(`Tłumaczenie ${global.slug} nieudane: ${err.message}`);
+        status = `⚠ Błąd tłumaczenia (${now()}) – zapisz ponownie lub zaznacz „przetłumacz wszystko”`;
+      }
+      await payload.updateGlobal({
+        slug: global.slug,
+        locale: "pl",
+        data: { translationStatus: status },
+        overrideAccess: true,
+        context: { skipTranslate: true },
+      });
+      revalidateSite({ req });
+    };
+
+    try {
+      after(job);
+    } catch {
+      await job();
+    }
+    return doc;
+  };

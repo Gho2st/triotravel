@@ -9,7 +9,8 @@ import { FaPhoneAlt } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import { useTranslations } from "next-intl";
 
-export default function Form() {
+// company – „Dane firmy” z CMS (telefon, e-mail, adres, godziny), przekazywane z page.js
+export default function Form({ company = {} }) {
   const t = useTranslations("contact");
   const [formData, setFormData] = useState({
     text: "",
@@ -194,20 +195,20 @@ export default function Form() {
                 <FaPhoneAlt className="text-2xl text-customBlue" />
                 <Link
                   className="underline text-lg xl:text-xl"
-                  href={"tel:48881201205"}
+                  href={`tel:${(company.phone ?? "").replace(/[^\d+]/g, "")}`}
                 >
-                  +48 881 201 205{" "}
+                  {company.phone}{" "}
                 </Link>
               </li>
               <li className="flex text-lg xl:text-xl  gap-2 items-center">
                 <IoMail className="text-2xl text-customBlue" />
-                <Link className="underline" href={"mailto:biuro@triotravel.eu"}>
-                  biuro@triotravel.eu{" "}
+                <Link className="underline" href={`mailto:${company.email}`}>
+                  {company.email}{" "}
                 </Link>
               </li>
               <li className="flex  text-lg xl:text-xl gap-2 items-center">
                 <FaLocationDot className="text-2xl text-customBlue" />
-                ul. Kościuszki 23A, 34-500 Zakopane
+                {company.address}
               </li>
             </ul>
           </div>
@@ -215,14 +216,12 @@ export default function Form() {
             <h3 className="text-2xl font-semibold text-customBlue">
               {t("info.header2")}
             </h3>
-            <div className="mt-8">
-              <h4> {t("info.hours1")}:</h4>
-              <p className=" mt-2">9:00 - 17:00</p>
-            </div>
-            <div className="mt-8">
-              <h4>{t("info.hours2")}:</h4>
-              <p className=" mt-2">10:00 - 16:00</p>
-            </div>
+            {(company.hours ?? []).map((h) => (
+              <div className="mt-8" key={h.id ?? h.days}>
+                <h4>{h.days}:</h4>
+                <p className=" mt-2">{h.time}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

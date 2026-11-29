@@ -7,30 +7,38 @@ import Services from "../UI/Homepage/Services";
 import Reviews from "../UI/Reviews";
 import FacebookPosts from "../UI/Homepage/FacebookPosts";
 import { createMetadata } from "@/lib/metadata";
-import { getCarouselItems, getSeason, getTripImage, getTripLinkMap } from "@/lib/cms";
+import {
+  getCarouselItems,
+  getCompany,
+  getHeroSlides,
+  getHomepage,
+  getTripImage,
+} from "@/lib/cms";
 
 export const generateMetadata = createMetadata("metadata.homepage", "/");
 
+// Treści strony głównej edytujesz w panelu: /admin → Strona główna (slajdy, O nas, Dlaczego my,
+// Usługi, Opinie, Sekcja Kasprowy), karuzelę w „Ustawienia sezonu”, kontakt w „Dane firmy”.
 export default async function Home({ params }) {
   const { locale } = await params;
-  // sezon i karuzelę edytujesz w panelu CMS (/admin → Ustawienia sezonu)
-  const [season, carousel, tripLinks, kasprowy] = await Promise.all([
-    getSeason(locale),
+  const [home, slides, carousel, kasprowy, company] = await Promise.all([
+    getHomepage(locale),
+    getHeroSlides(locale),
     getCarouselItems(locale),
-    getTripLinkMap(locale),
     getTripImage(locale, "kasprowy"),
+    getCompany(locale),
   ]);
 
   return (
     <>
-      <Hero isWinter={Boolean(season.isWinter)} tripLinks={tripLinks} />
-      <About />
+      <Hero slides={slides} company={company} />
+      <About data={home.about ?? {}} />
       <Offer items={carousel} />
       <FacebookPosts />
-      <Why />
-      <Services />
-      <Reviews />
-      <Cta background={kasprowy?.url} />
+      <Why data={home.why ?? {}} />
+      <Services cards={home.services?.cards ?? []} />
+      <Reviews data={home.reviews ?? {}} />
+      <Cta data={home.cta ?? {}} background={kasprowy?.url} />
     </>
   );
 }

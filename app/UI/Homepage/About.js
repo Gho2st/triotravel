@@ -1,8 +1,7 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
 
-export default function About() {
-  const t = useTranslations("about");
+// data – „Strona główna → O nas” z CMS (przekazywane z app/[locale]/page.js)
+export default function About({ data }) {
 
   return (
     <section
@@ -34,7 +33,7 @@ export default function About() {
             text-gray-900
           "
           >
-            {t("header1")}
+            {data.heading}
           </h1>
           <p
             className="
@@ -43,7 +42,7 @@ export default function About() {
             leading-relaxed text-gray-700
           "
           >
-            {t("text")}
+            {data.text}
           </p>
         </div>
 
@@ -55,8 +54,8 @@ export default function About() {
         >
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-xl ring-1 ring-gray-200/50">
             <Image
-              src="/wycieczki/splyw-dunajcem-slowacja/5.webp"
-              alt={t("alt.1")}
+              src={data.image1?.url}
+              alt={data.image1?.alt ?? ""}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover hover:scale-105 transition-transform duration-700 ease-out"
@@ -82,8 +81,8 @@ export default function About() {
         >
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-xl ring-1 ring-gray-200/50">
             <Image
-              src="/wycieczki/spacer-w-koronach-drzew/lato/3.webp"
-              alt={t("alt.2")}
+              src={data.image2?.url}
+              alt={data.image2?.alt ?? ""}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover hover:scale-105 transition-transform duration-700 ease-out"
@@ -104,7 +103,7 @@ export default function About() {
             leading-relaxed text-gray-700
           "
           >
-            {t("text2")}
+            {data.text2}
           </p>
         </div>
       </div>

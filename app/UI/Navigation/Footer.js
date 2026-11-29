@@ -14,7 +14,10 @@ import { IoMail } from "react-icons/io5";
 import { IoIosArrowUp } from "react-icons/io";
 import Info from "../Info";
 
-export default function Footer() {
+// company – „Dane firmy” z CMS (telefon, e-mail, social media, godziny), przekazywane z layoutu
+export default function Footer({ company = {} }) {
+  const phone = (company.phone ?? "").replace(/[^\d+]/g, "");
+  const whatsapp = (company.whatsapp || company.phone || "").replace(/[^\d+]/g, "");
   const currentYear = new Date().getFullYear();
   const [showArrow, setShowArrow] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -77,14 +80,12 @@ export default function Footer() {
               {t("hours.header")}
             </h3>
             <div className="space-y-3 sm:space-y-4 text-sm sm:text-base">
-              <div>
-                <p className="font-medium opacity-90">{t("hours.1")}</p>
-                <p className="font-light opacity-75 mt-0.5">9:00 - 17:00</p>
-              </div>
-              <div>
-                <p className="font-medium opacity-90">{t("hours.2")}</p>
-                <p className="font-light opacity-75 mt-0.5">10:00 - 16:00</p>
-              </div>
+              {(company.hours ?? []).map((h) => (
+                <div key={h.id ?? h.days}>
+                  <p className="font-medium opacity-90">{h.days}</p>
+                  <p className="font-light opacity-75 mt-0.5">{h.time}</p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -102,28 +103,28 @@ export default function Footer() {
 
             <div className="flex gap-5 sm:gap-6 lg:gap-8 mt-6 sm:mt-8 text-xl sm:text-2xl lg:text-3xl">
               <Link
-                href="https://www.facebook.com/TrioTravel"
+                href={company.facebook}
                 aria-label="Facebook"
                 className="hover:scale-110 hover:opacity-80 transition-all duration-200"
               >
                 <FaFacebook />
               </Link>
               <Link
-                href="https://www.instagram.com/triotravell/"
+                href={company.instagram}
                 aria-label="Instagram"
                 className="hover:scale-110 hover:opacity-80 transition-all duration-200"
               >
                 <FaInstagram />
               </Link>
               <Link
-                href="https://wa.me/+48881201205"
+                href={`https://wa.me/${whatsapp}`}
                 aria-label="WhatsApp"
                 className="hover:scale-110 hover:opacity-80 transition-all duration-200"
               >
                 <FaWhatsapp />
               </Link>
               <Link
-                href="mailto:biuro@triotravel.eu"
+                href={`mailto:${company.email}`}
                 aria-label="Email"
                 className="hover:scale-110 hover:opacity-80 transition-all duration-200"
               >
@@ -148,19 +149,19 @@ export default function Footer() {
               <li className="flex justify-center xl:justify-start gap-3 items-center">
                 <FaPhoneAlt className="text-base flex-shrink-0 opacity-80" />
                 <Link
-                  href="tel:+48881201205"
+                  href={`tel:${phone}`}
                   className="hover:underline transition-colors"
                 >
-                  +48 881 201 205
+                  {company.phone}
                 </Link>
               </li>
               <li className="flex justify-center xl:justify-start gap-3 items-center">
                 <IoMail className="text-base flex-shrink-0 opacity-80" />
                 <Link
-                  href="mailto:biuro@triotravel.eu"
+                  href={`mailto:${company.email}`}
                   className="hover:underline transition-colors break-all"
                 >
-                  biuro@triotravel.eu
+                  {company.email}
                 </Link>
               </li>
               <li className="flex justify-center xl:justify-start gap-3 items-start">
@@ -209,7 +210,7 @@ export default function Footer() {
 
         {/* WhatsApp floating */}
         <a
-          href="https://wa.me/+48881201205"
+          href={`https://wa.me/${whatsapp}`}
           aria-label="Napisz na WhatsApp"
           className="
             fixed bottom-5 right-5 lg:bottom-10 lg:right-8

@@ -32,9 +32,18 @@ const steps = [
     ],
   },
   {
-    title: "Lato / zima",
+    title: "Lato / zima, kuligi",
     items: [
-      "Ustawienia sezonu → „Oferta zimowa aktywna”. Tam też ustawiasz, które wycieczki i w jakiej kolejności są na liście i w karuzeli.",
+      "Ustawienia sezonu → „Oferta zimowa aktywna”. Tam też ustawiasz, które wycieczki i w jakiej kolejności są na liście, w karuzeli i na stronie kuligów.",
+      "Kulig to też „Wycieczka” – po prawej wybierz „Rodzaj: Kulig”.",
+    ],
+  },
+  {
+    title: "Strona główna, blog, kontakt",
+    items: [
+      "Strona główna: slajdy na górze (zdjęcie, tekst, wycieczka, sezon), „O nas”, „Dlaczego my”, „Usługi”, opinie.",
+      "Blog: „Utwórz nowy”, wpisz tytuł i treść, „Opublikuj zmiany”.",
+      "Dane firmy: telefon, e-mail, adres, godziny otwarcia – zmieniają się na całej stronie.",
     ],
   },
 ];

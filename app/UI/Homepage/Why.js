@@ -1,8 +1,7 @@
-import { useTranslations } from "next-intl";
 
-export default function Why() {
-  const t = useTranslations("why");
-  const cards = [1, 2, 3];
+// data – „Strona główna → Dlaczego my” z CMS
+export default function Why({ data }) {
+  const cards = data.cards ?? [];
 
   return (
     <section
@@ -22,7 +21,7 @@ export default function Why() {
           text-gray-900
         "
         >
-          {t("header")}
+          {data.heading}
           <span
             className="
             block sm:inline 
@@ -43,7 +42,7 @@ export default function Why() {
         gap-5 sm:gap-6 lg:gap-8
       "
       >
-        {cards.map((num) => (
+        {cards.map((card, num) => (
           <article
             key={num}
             className="
@@ -93,7 +92,7 @@ export default function Why() {
               "
               aria-hidden="true"
             >
-              0{num}
+              0{num + 1}
             </span>
 
             {/* Treść */}
@@ -107,7 +106,7 @@ export default function Why() {
                 pr-10
               "
               >
-                {t(`cards.${num}.header`)}
+                {card.title}
               </h3>
               <p
                 className="
@@ -115,7 +114,7 @@ export default function Why() {
                 text-gray-600 leading-relaxed
               "
               >
-                {t(`cards.${num}.text`)}
+                {card.text}
               </p>
             </div>
 

@@ -2,34 +2,19 @@
 import { motion, useInView } from "framer-motion";
 import { FaArrowTurnDown } from "react-icons/fa6";
 import { useRef } from "react";
-import { useTranslations } from "next-intl";
 import { FaBus } from "react-icons/fa";
 import { FaSearch } from "react-icons/fa";
 import { FaPeopleCarry } from "react-icons/fa";
 
-// Define cardsData with translation keys
-const cardsData = [
-  {
-    icon: <FaBus className="text-2xl xl:text-4xl text-white" />,
-    title: "cards.1.header",
-    description: "cards.1.text",
-  },
-  {
-    icon: <FaSearch className="text-2xl xl:text-4xl text-white" />,
-    title: "cards.2.header",
-    description: "cards.2.text",
-  },
-  {
-    icon: <FaPeopleCarry className="text-2xl xl:text-4xl text-white" />,
-    title: "cards.3.header",
-    description: "cards.3.text",
-  },
-];
+const ICONS = {
+  bus: <FaBus className="text-2xl xl:text-4xl text-white" />,
+  search: <FaSearch className="text-2xl xl:text-4xl text-white" />,
+  people: <FaPeopleCarry className="text-2xl xl:text-4xl text-white" />,
+};
 
 function ServiceCard({ icon, title, description, isLeftAligned }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
-  const t = useTranslations("services");
 
   return (
     <motion.article
@@ -43,9 +28,9 @@ function ServiceCard({ icon, title, description, isLeftAligned }) {
     >
       <div className="bg-blue-800 rounded-lg inline-block p-3">{icon}</div>
       <h2 className="text-xl xl:text-2xl leading-snug 2xl:text-4xl 2xl:leading-snug my-5 font-semibold">
-        {t(title)}
+        {title}
       </h2>
-      <p className="text-neutral-800 text-sm 2xl:text-xl">{t(description)}</p>
+      <p className="text-neutral-800 text-sm 2xl:text-xl">{description}</p>
       <span
         className={`absolute top-[50%] translate-y-[-50%] ${
           isLeftAligned ? "right-[-30px]" : "left-[-30px]"
@@ -61,15 +46,16 @@ function ServiceCard({ icon, title, description, isLeftAligned }) {
   );
 }
 
-export default function Services({ cards = cardsData }) {
+// cards – „Strona główna → Usługi” z CMS: [{ icon, title, text }]
+export default function Services({ cards = [] }) {
   return (
     <section className="py-10 xl:px-44 2xl:px-[16%] bg-neutral-100 overflow-x-hidden">
       {cards.map((card, index) => (
         <ServiceCard
           key={index}
-          icon={card.icon}
+          icon={ICONS[card.icon] ?? ICONS.bus}
           title={card.title}
-          description={card.description}
+          description={card.text}
           isLeftAligned={index % 2 === 0}
         />
       ))}

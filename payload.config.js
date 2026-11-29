@@ -13,6 +13,8 @@ import { Media } from "./cms/collections/Media";
 import { Trips } from "./cms/collections/Trips";
 import { Posts } from "./cms/collections/Posts";
 import { Season } from "./cms/globals/Season";
+import { Homepage } from "./cms/globals/Homepage";
+import { Company } from "./cms/globals/Company";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -51,7 +53,7 @@ export default buildConfig({
   },
 
   collections: [Trips, Posts, Media, Users],
-  globals: [Season],
+  globals: [Homepage, Season, Company],
 
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",

@@ -7,7 +7,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import ClientBody from "../UI/ClientBody";
 import CookieConsent from "@/app/UI/CookieConsent";
 import SnowEffect from "../UI/SnowEffect";
-import { getSeason } from "@/lib/cms";
+import { getCompany, getSeason } from "@/lib/cms";
 import Script from "next/script";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { ToastContainer } from "react-toastify";
@@ -42,7 +42,7 @@ export default async function LocaleLayout({ children, params }) {
   setRequestLocale(locale);
 
   const messages = await getMessages({ locale });
-  const season = await getSeason(locale); // CMS: Ustawienia sezonu
+  const [season, company] = await Promise.all([getSeason(locale), getCompany(locale)]); // CMS
 
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
@@ -63,7 +63,7 @@ export default async function LocaleLayout({ children, params }) {
       </head>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ClientBody fontClassName={font.className}>
+          <ClientBody fontClassName={font.className} company={company}>
             <ToastContainer
               position="top-right"
               autoClose={4000}

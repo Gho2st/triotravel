@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import HeroButton from "../Buttons/HeroButton";
 import { FaInstagram } from "react-icons/fa6";
@@ -7,97 +7,11 @@ import { FaFacebook } from "react-icons/fa";
 import { IoMail } from "react-icons/io5";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
 
-// season: "winter" = tylko zimą, "summer" = tylko latem, brak = cały rok
-// Kolejność w tablicy = kolejność slajdów. Sezon ustawiasz w CMS (Ustawienia sezonu)
-const ALL_SLIDES = [
-  {
-    season: "winter",
-    background: "/kuligi/sylwestrowy2.webp",
-    translationKey: "headers.header13", // kuligi zimowe
-    link: "/kuligi",
-  },
-  {
-    season: "winter",
-    background: "/wycieczki/swiatynia-lodowa-hrebieniok/hrebieniok.webp",
-    translationKey: "headers.header14", // "Hrebieniok"
-    link: "/wycieczki-jednodniowe/swiatynia-lodowa-hrebieniok",
-  },
-  {
-    season: "winter",
-    background: "/wycieczki/spacer-w-koronach-drzew/zima/korony.webp",
-    translationKey: "headers.header7", // "Spacer W Koronach Drzew"
-    link: "/wycieczki-jednodniowe/spacer-w-koronach-drzew",
-  },
-  {
-    season: "summer",
-    background: "/wycieczki/spacer-w-koronach-drzew/lato/korony.webp",
-    translationKey: "headers.header7", // "Spacer W Koronach Drzew"
-    link: "/wycieczki-jednodniowe/spacer-w-koronach-drzew",
-  },
-  {
-    season: "summer",
-    background: "/wycieczki/splyw-dunajcem-zakopane/5.webp",
-    translationKey: "headers.header1", // "Spływ Dunajcem?"
-    link: "/wycieczki-jednodniowe/splyw-dunajcem-zakopane",
-  },
-  {
-    background: "/baner/baner4.webp",
-    translationKey: "headers.header2", // "Baseny Termalne?"
-    link: "/wycieczki-jednodniowe/chocholowskie-termy",
-  },
-  {
-    background: "/wycieczki/tajemnice-wieliczki/6.webp",
-    translationKey: "headers.header8", // "wieliczka?"
-    link: "/wycieczki-jednodniowe/tajemnice-wieliczki",
-  },
-  {
-    season: "summer",
-    background: "/wycieczki/jaskinia-bielanska/jaskinia.webp",
-    translationKey: "headers.header9", // "jaskinia bielanska"
-    link: "/wycieczki-jednodniowe/jaskinia-bielanska",
-  },
-  {
-    season: "summer",
-    background: "/wycieczki/slowacki-raj/slowacki-raj.webp",
-    translationKey: "headers.header10", // "slowacki raj"
-    link: "/wycieczki-jednodniowe/slowacki-raj",
-  },
-  {
-    season: "summer",
-    background: "/wycieczki/biesiada-goralska/5.webp",
-    translationKey: "headers.header5", // "Biesiada Goralska?"
-    link: "/wycieczki-jednodniowe/zabawa-goralska",
-  },
-  {
-    season: "summer",
-    background: "/wycieczki/krajobrazy-slowacji/krajobrazy-slowacji.webp",
-    translationKey: "headers.header12", // "Krajobraz slowacji"
-    link: "/wycieczki-jednodniowe/krajobrazy-slowacji",
-  },
-  {
-    background: "/baner/baner6.webp",
-    translationKey: "headers.header4", // "transport?"
-    link: "/transport",
-  },
-  {
-    background: "/morskie-oko/morskie-oko.webp",
-    translationKey: "headers.header11", // "transport nad morskie oko?"
-    link: "/transport/nad-morskie-oko",
-  },
-];
-
-// isWinter – z CMS (Ustawienia sezonu), przekazywane z app/[locale]/page.js
-// tripLinks – { "/wycieczki-jednodniowe/<polski adres>": "<adres w bieżącym języku>" } z CMS
-export default function Hero({ isWinter, tripLinks }) {
-  const t = useTranslations("hero");
-
-  const slides = useMemo(() => {
-    const current = isWinter ? "winter" : "summer";
-    return ALL_SLIDES.filter((s) => !s.season || s.season === current);
-  }, [isWinter]);
-
+// slides – slajdy z CMS („Strona główna → Slajdy”), już przefiltrowane wg sezonu i z gotowymi
+// adresami: [{ background, text, link }]; company – „Dane firmy” (ikony social media).
+// Oba przekazywane z app/[locale]/page.js
+export default function Hero({ slides = [], company = {} }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const pathname = usePathname();
@@ -157,6 +71,8 @@ export default function Hero({ isWinter, tripLinks }) {
     },
   };
 
+  if (!slides.length) return null; // brak slajdów w CMS
+
   return (
     <section className="flex justify-center items-center min-h-screen overflow-hidden relative">
       {/* Animowane tło */}
@@ -186,10 +102,10 @@ export default function Hero({ isWinter, tripLinks }) {
           onMouseLeave={() => setIsPaused(false)}
         >
           <span className="text-2xl md:text-4xl font-medium p-3 md:p-6 w-52 min-h-24 md:w-96 lg:w-144 text-center flex justify-center items-center">
-            {t(slides[currentSlide].translationKey)}
+            {slides[currentSlide].text}
           </span>
           <HeroButton
-            link={tripLinks?.[slides[currentSlide].link] ?? slides[currentSlide].link}
+            link={slides[currentSlide].link}
           />
         </div>
 
@@ -221,7 +137,7 @@ export default function Hero({ isWinter, tripLinks }) {
       >
         <motion.a
           className="cursor-pointer"
-          href="https://www.instagram.com/triotravell/"
+          href={company.instagram}
           aria-label="Instagram TrioTravel"
           whileHover={{
             y: -10,
@@ -234,7 +150,7 @@ export default function Hero({ isWinter, tripLinks }) {
           aria-label="Facebook TrioTravel"
           className="cursor-pointer"
           whileHover={{ y: -10, transition: { yoyo: Infinity, duration: 0.4 } }}
-          href="https://www.facebook.com/TrioTravel"
+          href={company.facebook}
         >
           <FaFacebook />
         </motion.a>
@@ -242,7 +158,7 @@ export default function Hero({ isWinter, tripLinks }) {
           aria-label="Wyślij email do TrioTravel"
           className="cursor-pointer"
           whileHover={{ y: -10, transition: { yoyo: Infinity, duration: 0.4 } }}
-          href="mailto:biuro@triotravel.eu"
+          href={`mailto:${company.email}`}
         >
           <IoMail />
         </motion.a>

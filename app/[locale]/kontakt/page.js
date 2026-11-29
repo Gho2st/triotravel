@@ -1,13 +1,17 @@
 import Header from "@/app/UI/Header";
 import LineHeader from "@/app/UI/LineHeader";
 import Form from "./form";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { createMetadata } from "@/lib/metadata";
+import { getCompany } from "@/lib/cms";
 
 export const generateMetadata = createMetadata("metadata.kontakt", "/kontakt");
 
-export default function Contact() {
-  const t = useTranslations("contact");
+export default async function Contact({ params }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "contact" });
+  // telefon, e-mail, adres, godziny: /admin → Dane firmy
+  const company = await getCompany(locale);
   return (
     <>
       <Header text={t("title")} />
@@ -16,7 +20,7 @@ export default function Contact() {
         <p className="text-xl text-center md:w-3/4 mx-auto mt-10 md:mt-16">
           {t("text")}
         </p>
-        <Form />
+        <Form company={company} />
       </section>
     </>
   );
