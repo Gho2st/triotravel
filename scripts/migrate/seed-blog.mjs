@@ -12,7 +12,8 @@ import config from "../../payload.config.js";
 import { htmlToLexical } from "../../lib/richtext-html.js";
 
 const ROOT = process.cwd();
-const ctx = { skipRevalidate: true, skipTranslate: true };
+// nowy obiekt przy każdym wywołaniu – wtyczka Blob trzyma w nim wgrywany plik, wspólny obiekt blokował kolejne wysyłki
+const ctx = () => ({ skipRevalidate: true, skipTranslate: true });
 
 const env = Object.fromEntries(
   fs.readFileSync(path.join(ROOT, ".env"), "utf8").split("\n").filter((l) => /^[A-Z_]+=/.test(l))
@@ -40,7 +41,7 @@ async function cover(url, alt) {
     console.warn(`  ! brak pliku okładki ${src} – pomijam`);
     return null;
   }
-  const doc = await payload.create({ collection: "media", data: { alt, sourcePath: src }, filePath, locale: "pl", context: ctx });
+  const doc = await payload.create({ collection: "media", data: { alt, sourcePath: src }, filePath, locale: "pl", context: ctx() });
   return doc.id;
 }
 
@@ -71,8 +72,8 @@ for (const post of posts) {
 
   const existing = await payload.find({ collection: "posts", where: { legacyId: { equals: post.id } }, limit: 1, depth: 0, draft: true });
   const doc = existing.docs[0]
-    ? await payload.update({ collection: "posts", id: existing.docs[0].id, data: base, locale: "pl", context: ctx })
-    : await payload.create({ collection: "posts", data: base, locale: "pl", context: ctx });
+    ? await payload.update({ collection: "posts", id: existing.docs[0].id, data: base, locale: "pl", context: ctx() })
+    : await payload.create({ collection: "posts", data: base, locale: "pl", context: ctx() });
 
   for (const t of tr.filter((t) => t !== pl)) {
     const f = fields(t);
@@ -81,7 +82,7 @@ for (const post of posts) {
       id: doc.id,
       locale: t.locale,
       data: { ...f, cta: { ...f.cta, primaryUrl: base.cta.primaryUrl, secondaryUrl: base.cta.secondaryUrl }, _status: base._status },
-      context: ctx,
+      context: ctx(),
     });
   }
   console.log(`✓ ${pl.title} (${tr.map((t) => t.locale).join(", ")})`);

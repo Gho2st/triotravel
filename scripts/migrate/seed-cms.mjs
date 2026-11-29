@@ -19,7 +19,8 @@ import { lexicalToPlain, markupToLexical } from "../../lib/richtext.js";
 
 const LOCALES = ["pl", "en", "de", "ar", "hu", "es"];
 const ROOT = process.cwd();
-const ctx = { skipRevalidate: true, skipTranslate: true }; // skrypt działa poza Next.js; tłumaczenia są już w danych
+// nowy obiekt przy każdym wywołaniu – wtyczka Blob trzyma w nim wgrywany plik, wspólny obiekt blokował kolejne wysyłki
+const ctx = () => ({ skipRevalidate: true, skipTranslate: true }); // skrypt działa poza Next.js; tłumaczenia są już w danych
 const messages = Object.fromEntries(
   LOCALES.map((l) => [l, JSON.parse(fs.readFileSync(path.join(ROOT, "messages", `${l}.json`), "utf8"))]),
 );
@@ -55,7 +56,7 @@ async function media(src, altByLocale) {
         data: { alt: altByLocale?.pl || path.basename(src), sourcePath: src },
         filePath: path.join(ROOT, "public", src),
         locale: "pl",
-        context: ctx,
+        context: ctx(),
       });
       id = doc.id;
     }
@@ -64,7 +65,7 @@ async function media(src, altByLocale) {
   // opisy zdjęcia w pozostałych językach
   for (const locale of LOCALES) {
     const alt = altByLocale?.[locale];
-    if (alt) await payload.update({ collection: "media", id, data: { alt }, locale, context: ctx });
+    if (alt) await payload.update({ collection: "media", id, data: { alt }, locale, context: ctx() });
   }
   return id;
 }
@@ -207,8 +208,8 @@ for (const [key, trip] of Object.entries(allTrips)) {
 
   const existing = await payload.find({ collection: "trips", where: { key: { equals: key } }, limit: 1, depth: 0 });
   let doc = existing.docs[0]
-    ? await payload.update({ collection: "trips", id: existing.docs[0].id, data: base, locale: "pl", context: ctx })
-    : await payload.create({ collection: "trips", data: base, locale: "pl", context: ctx });
+    ? await payload.update({ collection: "trips", id: existing.docs[0].id, data: base, locale: "pl", context: ctx() })
+    : await payload.create({ collection: "trips", data: base, locale: "pl", context: ctx() });
 
   for (const locale of LOCALES.slice(1)) {
     const saved = await payload.findByID({ collection: "trips", id: doc.id, locale, depth: 0 });
@@ -216,7 +217,7 @@ for (const [key, trip] of Object.entries(allTrips)) {
     if (isCms) {
       data.layout = withIds(data.layout, saved.layout);
     }
-    await payload.update({ collection: "trips", id: doc.id, data, locale, context: ctx });
+    await payload.update({ collection: "trips", id: doc.id, data, locale, context: ctx() });
   }
   idByKey[key] = doc.id;
   console.log(`✓ ${key.padEnd(18)} ${isCms ? `podstrona: ${pages[dir].locales.pl.layout.length} sekcji, galeria ${pages[dir].locales.pl.gallery.length}` : `osobna strona: ${trip.link}`}`);
@@ -233,7 +234,7 @@ await payload.updateGlobal({
     carouselSummer: ids(HOMEPAGE_CAROUSEL.summer),
     sleighs: ids(["kuligKoscielisko", "kuligDolina"]),
   },
-  context: ctx,
+  context: ctx(),
 });
 
 const mediaCount = await payload.count({ collection: "media" });

@@ -8,7 +8,8 @@ import config from "../../payload.config.js";
 
 const LOCALES = ["pl", "en", "de", "ar", "hu", "es"];
 const ROOT = process.cwd();
-const ctx = { skipRevalidate: true, skipTranslate: true };
+// nowy obiekt przy każdym wywołaniu – wtyczka Blob trzyma w nim wgrywany plik, wspólny obiekt blokował kolejne wysyłki
+const ctx = () => ({ skipRevalidate: true, skipTranslate: true });
 const msg = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(fs.readFileSync(path.join(ROOT, "messages", `${l}.json`), "utf8"))]));
 const t = (l, key) => key.split(".").reduce((o, k) => o?.[k], msg[l]) ?? key.split(".").reduce((o, k) => o?.[k], msg.pl);
 
@@ -18,9 +19,9 @@ async function media(src, altKey) {
   const found = await payload.find({ collection: "media", where: { sourcePath: { equals: src } }, limit: 1, depth: 0 });
   const id = found.docs[0]?.id ?? (await payload.create({
     collection: "media", data: { alt: altKey ? t("pl", altKey) : path.basename(src), sourcePath: src },
-    filePath: path.join(ROOT, "public", src), locale: "pl", context: ctx,
+    filePath: path.join(ROOT, "public", src), locale: "pl", context: ctx(),
   })).id;
-  if (altKey) for (const l of LOCALES) await payload.update({ collection: "media", id, locale: l, data: { alt: t(l, altKey) }, context: ctx });
+  if (altKey) for (const l of LOCALES) await payload.update({ collection: "media", id, locale: l, data: { alt: t(l, altKey) }, context: ctx() });
   return id;
 }
 
@@ -92,10 +93,10 @@ const aboutImg2 = await media("/wycieczki/spacer-w-koronach-drzew/lato/3.webp", 
 
 async function seedGlobal(slug, build) {
   const pl = build("pl");
-  await payload.updateGlobal({ slug, locale: "pl", data: pl, context: ctx });
+  await payload.updateGlobal({ slug, locale: "pl", data: pl, context: ctx() });
   for (const l of LOCALES.slice(1)) {
     const saved = await payload.findGlobal({ slug, locale: l, depth: 0 });
-    await payload.updateGlobal({ slug, locale: l, data: withIds(build(l), saved), context: ctx });
+    await payload.updateGlobal({ slug, locale: l, data: withIds(build(l), saved), context: ctx() });
   }
 }
 
