@@ -33,7 +33,7 @@ const EXTRA_TRIPS = {
   tatryZakopane: { link: "/wycieczki-jednodniowe/tatry-i-zakopane" },
   // kuligi poza listą (sezonowe) – karty z kuligi.cards.3/4
   kuligSylwester: { card: 3, image: "/kuligi/sylwestrowy.webp", link: "/kuligi/wieczor-sylwestrowy" },
-  kuligWalentynkowy: { card: 4, image: "/walentynki.svg", link: "/kuligi/walentynkowy" },
+  kuligWalentynkowy: { card: 4, image: "/walentynki.webp", link: "/kuligi/walentynkowy" },
 };
 
 const payload = await getPayload({ config });

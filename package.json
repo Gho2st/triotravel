@@ -7,13 +7,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "payload": "PAYLOAD_CONFIG_PATH=payload.config.js payload",
     "vercel-build": "PAYLOAD_CONFIG_PATH=payload.config.js payload migrate && next build"
   },
   "dependencies": {
     "@ai-sdk/deepseek": "^2.0.35",
-    "@next/third-parties": "^15.5.15",
+    "@next/third-parties": "^16.4.6",
     "@payloadcms/db-postgres": "^3.94.2",
     "@payloadcms/email-nodemailer": "^3.94.2",
     "@payloadcms/next": "^3.94.2",
@@ -26,9 +26,9 @@
     "graphql": "^16.15.0",
     "keen-slider": "^6.8.6",
     "lucide-react": "^0.525.0",
-    "next": "^15.3.9",
-    "next-intl": "^4.0.2",
-    "nodemailer": "^6.10.0",
+    "next": "^16.4.6",
+    "next-intl": "^4.16.2",
+    "nodemailer": "^10.6.2",
     "payload": "^3.94.2",
     "pdfjs-dist": "^4.8.69",
     "react": "^19.0.0",
@@ -51,7 +51,7 @@
     "@types/pg": "^8.20.0",
     "@types/react": "^19.2.14",
     "eslint": "^9",
-    "eslint-config-next": "15.2.4",
+    "eslint-config-next": "^16.4.6",
     "pg": "^8.21.0",
     "tailwindcss": "^4"
   }

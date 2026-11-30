@@ -66,7 +66,7 @@ export default function PromoModal() {
           {/* Obrazek z ograniczoną wysokością na mobile */}
           <div className="relative inline-block mb-4 sm:mb-6 group w-full">
             <Image
-              src="/walentynki.svg"
+              src="/walentynki.webp"
               alt={t("alt")}
               width={500}
               height={400}
