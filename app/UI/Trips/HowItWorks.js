@@ -1,11 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { useRef, useState, useEffect } from "react";
 
-export default function HowItWorks() {
-  const t = useTranslations("offer.howitworks");
-  const steps = [1, 2, 3, 4];
+// Sekcja „Kroki” z CMS (np. „Jak to działa?” na liście wycieczek).
+// heading/text – nagłówek i tekst, items – [{ title, text }] (text może być gotowym elementem)
+export default function HowItWorks({ heading, text, items = [] }) {
+  const steps = items.map((_, i) => i + 1);
   const [activeIndex, setActiveIndex] = useState(0);
   const cardsRef = useRef([]);
   const scrollerRef = useRef(null);
@@ -57,8 +57,9 @@ export default function HowItWorks() {
             font-bold tracking-tight text-gray-900
           "
         >
-          {t("header")}
+          {heading}
         </h2>
+        {text && (
         <p
           className="
             mt-4 sm:mt-6 
@@ -66,8 +67,9 @@ export default function HowItWorks() {
             leading-relaxed
           "
         >
-          {t("text")}
+          {text}
         </p>
+        )}
       </div>
 
       {/* Slider mobile / Grid desktop */}
@@ -130,7 +132,7 @@ export default function HowItWorks() {
                   text-center mb-3 tracking-tight
                 "
               >
-                {t(`cards.${num}.header`)}
+                {items[i].title}
               </h3>
 
               <p
@@ -140,7 +142,7 @@ export default function HowItWorks() {
                   text-center font-light
                 "
               >
-                {t(`cards.${num}.text`)}
+                {items[i].text}
               </p>
             </div>
           ))}

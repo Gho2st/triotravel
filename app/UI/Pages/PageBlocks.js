@@ -4,6 +4,18 @@ import Button from "@/app/UI/Buttons/Button";
 import { Block, ICONS } from "@/app/UI/Trips/TripBlocks";
 import FormattedText from "@/app/UI/Trips/FormattedText";
 import TabsClient from "./TabsClient";
+import {
+  EmojiCards,
+  Facts,
+  HeroBanner,
+  Intro,
+  LinkCards,
+  Partners,
+  SleighList,
+  Steps,
+  TripList,
+  WhyCards,
+} from "./ContentBlocks";
 import { hasText } from "@/lib/richtext";
 import { FULL_WIDTH_BLOCKS } from "@/lib/pages";
 
@@ -219,8 +231,28 @@ function Tabs({ block }) {
   return <TabsClient tabs={tabs} open={Math.max(0, (block.open ?? 1) - 1)} />;
 }
 
-function PageBlock({ block }) {
+function PageBlock({ block, locale }) {
   switch (block.blockType) {
+    case "intro":
+      return <Intro block={block} />;
+    case "steps":
+      return <Steps block={block} />;
+    case "whyCards":
+      return <WhyCards block={block} />;
+    case "tripList":
+      return <TripList block={block} locale={locale} />;
+    case "sleighList":
+      return <SleighList block={block} locale={locale} />;
+    case "heroBanner":
+      return <HeroBanner block={block} />;
+    case "emojiCards":
+      return <EmojiCards block={block} />;
+    case "linkCards":
+      return <LinkCards block={block} />;
+    case "facts":
+      return <Facts block={block} />;
+    case "partners":
+      return <Partners block={block} />;
     case "cards":
       return <Cards block={block} />;
     case "features":
@@ -242,7 +274,7 @@ function PageBlock({ block }) {
 
 // Sekcje „zwykłe” (tekst, cennik, listy…) idą razem do środkowej kolumny z marginesami,
 // sekcje na całą szerokość – osobno.
-export default function PageBlocks({ blocks = [] }) {
+export default function PageBlocks({ blocks = [], locale }) {
   const groups = [];
   for (const block of blocks) {
     const full = FULL_WIDTH_BLOCKS.includes(block.blockType);
@@ -252,11 +284,11 @@ export default function PageBlocks({ blocks = [] }) {
   }
   return groups.map((g, i) =>
     g.full ? (
-      <PageBlock key={g.blocks[0].id ?? i} block={g.blocks[0]} />
+      <PageBlock key={g.blocks[0].id ?? i} block={g.blocks[0]} locale={locale} />
     ) : (
       <section key={g.blocks[0].id ?? i} className="px-6 md:px-20 xl:px-32 2xl:px-44 py-16 md:py-20 2xl:py-24">
         {g.blocks.map((b, j) => (
-          <PageBlock key={b.id ?? j} block={b} />
+          <PageBlock key={b.id ?? j} block={b} locale={locale} />
         ))}
       </section>
     ),

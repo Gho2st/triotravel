@@ -44,6 +44,18 @@ export const Pages = {
             { name: "heading", type: "text", label: "Nagłówek strony", localized: true, required: true },
             {
               type: "collapsible",
+              label: "Nagłówek zimą (opcjonalnie)",
+              admin: {
+                initCollapsed: true,
+                description: "Gdy w „Ustawienia sezonu” jest zima – zamiast zwykłego nagłówka niebieski baner.",
+              },
+              fields: [
+                { name: "winterHeading", type: "text", label: "Nagłówek zimą", localized: true },
+                { name: "winterText", type: "text", label: "Tekst pod nagłówkiem zimą", localized: true },
+              ],
+            },
+            {
+              type: "collapsible",
               label: "Pod nagłówkiem: zdjęcie",
               admin: { initCollapsed: true },
               fields: [
@@ -54,6 +66,7 @@ export const Pages = {
                   defaultValue: "narrow",
                   options: [
                     { label: "Wąskie, na środku", value: "narrow" },
+                    { label: "Duże, na środku (jak na podstronach wycieczek)", value: "tall" },
                     { label: "Na całą szerokość", value: "wide" },
                     { label: "Bez zdjęcia", value: "none" },
                   ],

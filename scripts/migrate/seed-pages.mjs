@@ -262,7 +262,197 @@ const PAGES = {
       };
     },
   },
+
+  tripsList: {
+    title: "Lista wycieczek",
+    async build(m) {
+      const O = m.offer;
+      const faq = O.faq;
+      return {
+        heading: O.trips.header,
+        winterHeading: O.trips.winterHeader,
+        winterText: O.trips.winterText,
+        heroStyle: "none",
+        layout: [
+          { blockType: "text", text: rich(O.text2) },
+          {
+            blockType: "steps",
+            heading: O.howitworks.header,
+            text: rich(O.howitworks.text),
+            items: range(4).map((n) => ({ title: O.howitworks.cards[n].header, text: rich(O.howitworks.cards[n].text) })),
+          },
+          {
+            blockType: "tripList",
+            popularHeading: O.trips.heroHeader,
+            polandHeading: O.trips.polandHeader,
+            foreignHeading: O.trips.foreignHeader,
+            activeHeading: O.trips.activeHeader,
+            winterHeading: O.trips.winterHeader2,
+          },
+          whyCards(O.whytrips, 6, O.cta),
+          {
+            blockType: "faq",
+            heading: faq.header,
+            intro: rich(faq.text),
+            items: Object.values(faq.list).map((q) => ({ question: q.header, answer: rich(q.text) })),
+          },
+        ],
+        showCta: false,
+        metaTitle: m.metadata.trips.title,
+        metaDescription: m.metadata.trips.description,
+      };
+    },
+  },
+
+  sleighsList: {
+    title: "Lista kuligów",
+    async build(m) {
+      const K = m.kuligi;
+      return {
+        heading: K.header,
+        heroStyle: "none",
+        layout: [
+          { blockType: "intro", heading: K.header2, text: rich(`<strong>TrioTravel</strong> ${K.text}`) },
+          { blockType: "sleighList" },
+          whyCards(K.whysleighrides, 3, K.ctasleigh),
+        ],
+        showCta: false,
+        metaTitle: m.metadata.kuligi.title,
+        metaDescription: m.metadata.kuligi.description,
+      };
+    },
+  },
+
+  attractions: {
+    title: "Atrakcje Zakopanego",
+    async build(m) {
+      const A = m["atrakcje-zakopane"];
+      const what = ["🏔️", "🎻", "🔥", "♨️", "🛷", "👨‍👩‍👧‍👦"];
+      const offer = [
+        ["🏔️", "/wycieczki-jednodniowe"],
+        ["🛷", "/kuligi"],
+        ["🚐", "/transport"],
+      ];
+      return {
+        heading: A.header,
+        heroStyle: "none",
+        layout: [
+          {
+            blockType: "heroBanner",
+            image: await media("/atrakcje.png", alts(() => "Tatry i Zakopane – najpiękniejsze widoki")),
+            heading: A.hero.header,
+            text: rich(A.hero.text),
+            text2: rich(A.hero.text2),
+          },
+          {
+            blockType: "emojiCards",
+            heading: A.what.header,
+            text: rich(A.what.text),
+            items: what.map((emoji, i) => ({
+              emoji,
+              title: A.what.cards[String(i + 1)].header,
+              text: rich(A.what.cards[String(i + 1)].text),
+            })),
+          },
+          {
+            blockType: "linkCards",
+            heading: A.offer.header,
+            items: offer.map(([emoji, link], i) => ({
+              emoji,
+              link,
+              title: A.offer.cards[String(i + 1)].header,
+              text: rich(A.offer.cards[String(i + 1)].text),
+              linkLabel: A.offer.cards[String(i + 1)].link,
+            })),
+            ctaHeading: A.cta.header,
+            ctaText: rich(A.cta.text),
+            buttons: [
+              { emoji: "☎", label: A.cta.buttons["1"], link: "tel:+48881201205" },
+              { emoji: "✉", label: A.cta.buttons["2"], link: "/kontakt" },
+            ],
+          },
+        ],
+        showCta: false,
+        metaTitle: m.metadata["atrakcje-zakopane"].title,
+        metaDescription: m.metadata["atrakcje-zakopane"].description,
+      };
+    },
+  },
+
+  dunajecFacts: {
+    title: "Ciekawostki o spływie Dunajcem",
+    async build(m) {
+      const F = m.offer.tripslist["splyw-dunajcem-zakopane"].funfact.more;
+      const fAlt = (x) => x.offer.tripslist["splyw-dunajcem-zakopane"].funfact.more.alt["1"];
+      return {
+        heading: F.header,
+        heroStyle: "tall",
+        heroImage: await media("/wycieczki/splyw-dunajcem-zakopane/1.webp", alts(fAlt)),
+        layout: [
+          { blockType: "intro", heading: F.header2, text: rich(F.text) },
+          { blockType: "facts", items: Object.values(F.cards).map((c) => ({ title: c.header, text: rich(c.text) })) },
+        ],
+        showCta: true,
+        metaTitle: m.metadata["ciekawostki-o-splywie-dunajcem"].title,
+        metaDescription: m.metadata["ciekawostki-o-splywie-dunajcem"].description,
+      };
+    },
+  },
+
+  partners: {
+    title: "Partnerzy",
+    async build(m) {
+      const P = m.partners;
+      const links = {
+        skocznia: "http://www.domkipodskocznia.pl/",
+        wierszyki: "https://wierszykishelters.pl/",
+        oldstreet: "https://apartamentoldstreet.pl/",
+        gorski: "http://bsn-zakopane.pl/apartament/",
+        elzbiecina: "https://www.willa-elzbiecina.pl/",
+        rentplanet: "https://www.rentplanet.pl/",
+        nosal: "https://www.hotelnosal.pl/",
+        klimatyczne: "http://www.domkiklimatyczne.pl/pl/",
+        patryk: "http://patryk-zakopane.pl/",
+      };
+      const items = [];
+      for (const [k, link] of Object.entries(links)) {
+        items.push({
+          name: P[k].header,
+          text: rich(P[k].text),
+          link,
+          logo: await media(`/partnerzy/${k}.webp`, alts((x) => x.partners[k].header)),
+        });
+      }
+      return {
+        heading: P.title,
+        heroStyle: "none",
+        layout: [{ blockType: "partners", items }],
+        showCta: false,
+        metaTitle: m.metadata.partners.title,
+        metaDescription: m.metadata.partners.description,
+      };
+    },
+  },
 };
+
+// kafelki „Dlaczego warto” + zachęta (lista wycieczek / kuligów)
+function whyCards(w, count, cta) {
+  return {
+    blockType: "whyCards",
+    heading: w.header,
+    text: rich(w.text),
+    items: range(count).map((n) => ({
+      title: w.cards[n].header,
+      text: rich(w.cards[n].text),
+      linkLabel: w.cards[n].linktext ?? null,
+      link: w.cards[n].link ?? null,
+    })),
+    ctaHeading: cta.header,
+    ctaText: rich(cta.text),
+    buttonLabel: cta.button,
+    buttonLink: "/rezerwacje",
+  };
+}
 
 // identyfikatory sekcji/wierszy z wersji polskiej – inne języki zapisują tylko teksty
 function withIds(data, saved) {

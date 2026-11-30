@@ -5,7 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import Header from "@/app/UI/Header";
 import CtaLink from "@/app/UI/CtaLink";
 import PageBlocks from "./PageBlocks";
-import { getPage } from "@/lib/cms";
+import { getPage, getSeason } from "@/lib/cms";
 import { SITE_URL, localizedPath } from "@/lib/metadata";
 import { STATIC_PAGES } from "@/lib/pages";
 
@@ -37,6 +37,8 @@ export function createCmsPage(key) {
     if (!page) notFound();
 
     const hero = page.heroStyle !== "none" && page.heroImage?.url ? page.heroImage : null;
+    const season = await getSeason(locale);
+    const winter = Boolean(season.isWinter && page.winterHeading);
 
     return (
       <>
@@ -51,20 +53,41 @@ export function createCmsPage(key) {
             </a>
           </div>
         )}
-        <Header text={page.heading} />
+        {winter ? (
+          <section>
+            <div className="px-6 bg-gradient-to-r from-blue-900 via-blue-700 to-cyan-600 text-white py-10 xl:py-20 text-center">
+              <h1 className="text-3xl md:text-5xl 2xl:text-6xl font-bold">{page.winterHeading}</h1>
+              {page.winterText && <p className="text-lg md:text-2xl mt-4 opacity-90">{page.winterText}</p>}
+            </div>
+          </section>
+        ) : (
+          <Header text={page.heading} />
+        )}
 
+        {hero && page.heroStyle === "tall" && (
+          <div className="flex md:w-3/4 mx-auto justify-center md:mt-16 h-[700px]">
+            <Image
+              src={hero.url}
+              width={500}
+              height={500}
+              layout="responsive"
+              className="object-cover"
+              alt={hero.alt ?? ""}
+            />
+          </div>
+        )}
         {hero && page.heroStyle === "wide" && (
           <div className="relative h-136 w-full">
             <Image className="object-cover" src={hero.url} fill alt={hero.alt ?? ""} />
           </div>
         )}
-        {hero && page.heroStyle !== "wide" && (
+        {hero && (page.heroStyle ?? "narrow") === "narrow" && (
           <div className="md:w-2/5 mx-auto">
             <Image src={hero.url} width={500} height={500} layout="responsive" alt={hero.alt ?? ""} />
           </div>
         )}
 
-        <PageBlocks blocks={page.layout ?? []} />
+        <PageBlocks blocks={page.layout ?? []} locale={locale} />
         {page.showCta && <CtaLink />}
       </>
     );

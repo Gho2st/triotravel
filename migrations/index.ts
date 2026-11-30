@@ -1,6 +1,7 @@
 import * as migration_20261129_184103_initial from './20261129_184103_initial';
 import * as migration_20261129_185044_blob_storage from './20261129_185044_blob_storage';
 import * as migration_20261130_095305_strony from './20261130_095305_strony';
+import * as migration_20261130_100903_strony_2 from './20261130_100903_strony_2';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261130_095305_strony.up,
     down: migration_20261130_095305_strony.down,
-    name: '20261130_095305_strony'
+    name: '20261130_095305_strony',
+  },
+  {
+    up: migration_20261130_100903_strony_2.up,
+    down: migration_20261130_100903_strony_2.down,
+    name: '20261130_100903_strony_2'
   },
 ];

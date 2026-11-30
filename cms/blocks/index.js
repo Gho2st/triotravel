@@ -492,5 +492,226 @@ export const TRIP_BLOCKS = [
   Widget,
 ];
 
+const Intro = {
+  slug: "intro",
+  labels: { singular: "Nagłówek z kreską i wstęp", plural: "Nagłówki z kreską i wstęp" },
+  fields: [text("heading", "Nagłówek (wielkie litery, z kreskami po bokach)"), textarea("text", "Tekst pod nagłówkiem")],
+};
+
+const Steps = {
+  slug: "steps",
+  labels: { singular: "Kroki (np. „Jak to działa?”)", plural: "Kroki" },
+  fields: [
+    text("heading", "Nagłówek"),
+    textarea("text", "Tekst pod nagłówkiem"),
+    {
+      name: "items",
+      type: "array",
+      label: "Kroki (numerowane po kolei)",
+      labels: { singular: "Krok", plural: "Kroki" },
+      fields: [text("title", "Tytuł"), textarea("text", "Opis")],
+    },
+  ],
+};
+
+const WhyCards = {
+  slug: "whyCards",
+  labels: { singular: "Kafelki „Dlaczego warto” + zachęta", plural: "Kafelki „Dlaczego warto”" },
+  fields: [
+    text("heading", "Nagłówek"),
+    textarea("text", "Tekst pod nagłówkiem"),
+    {
+      name: "items",
+      type: "array",
+      label: "Kafelki",
+      labels: { singular: "Kafelek", plural: "Kafelki" },
+      fields: [
+        text("title", "Tytuł"),
+        textarea("text", "Tekst"),
+        {
+          type: "row",
+          fields: [
+            text("linkLabel", "Link – tekst (opcjonalnie)"),
+            { name: "link", type: "text", label: "Link – adres" },
+          ],
+        },
+      ],
+    },
+    text("ctaHeading", "Zachęta na dole – nagłówek"),
+    textarea("ctaText", "Zachęta na dole – tekst"),
+    {
+      type: "row",
+      fields: [
+        text("buttonLabel", "Przycisk – tekst"),
+        { name: "buttonLink", type: "text", label: "Przycisk – adres", defaultValue: "/rezerwacje" },
+      ],
+    },
+  ],
+};
+
+const TripList = {
+  slug: "tripList",
+  labels: { singular: "Lista wycieczek (z „Ustawień sezonu”)", plural: "Listy wycieczek" },
+  fields: [
+    {
+      type: "collapsible",
+      label: "Nagłówki grup",
+      admin: {
+        description:
+          "Same wycieczki i ich kolejność ustawiasz w „Ustawienia sezonu”. Latem: polecane na górze, potem grupy wg kategorii. Zimą: jedna lista.",
+      },
+      fields: [
+        text("popularHeading", "Lato – polecane"),
+        text("polandHeading", "Lato – Polska"),
+        text("foreignHeading", "Lato – za granicą"),
+        text("activeHeading", "Lato – aktywnie"),
+        text("winterHeading", "Zima – nagłówek listy"),
+      ],
+    },
+  ],
+};
+
+const SleighList = {
+  slug: "sleighList",
+  labels: { singular: "Lista kuligów (z „Ustawień sezonu”)", plural: "Listy kuligów" },
+  fields: [
+    text("heading", "Nagłówek nad listą (opcjonalnie)", {
+      admin: { description: "Kuligi i ich kolejność ustawiasz w „Ustawienia sezonu” → Kuligi." },
+    }),
+  ],
+};
+
+const HeroBanner = {
+  slug: "heroBanner",
+  labels: { singular: "Duże zdjęcie z tekstem", plural: "Duże zdjęcia z tekstem" },
+  fields: [
+    { name: "image", type: "upload", relationTo: "media", label: "Zdjęcie", required: true },
+    text("heading", "Nagłówek"),
+    textarea("text", "Tekst (większy)"),
+    textarea("text2", "Tekst (mniejszy, pod spodem)"),
+  ],
+};
+
+const emoji = { name: "emoji", type: "text", label: "Emoji (np. 🏔️)", admin: { width: "25%" } };
+
+const EmojiCards = {
+  slug: "emojiCards",
+  labels: { singular: "Kafelki z emoji", plural: "Kafelki z emoji" },
+  fields: [
+    text("heading", "Nagłówek"),
+    textarea("text", "Tekst pod nagłówkiem"),
+    {
+      name: "items",
+      type: "array",
+      label: "Kafelki",
+      labels: { singular: "Kafelek", plural: "Kafelki" },
+      fields: [
+        { type: "row", fields: [emoji, text("title", "Tytuł", { admin: { width: "75%" } })] },
+        textarea("text", "Tekst"),
+      ],
+    },
+  ],
+};
+
+const LinkCards = {
+  slug: "linkCards",
+  labels: { singular: "Kafelki-odnośniki + kontakt", plural: "Kafelki-odnośniki" },
+  fields: [
+    text("heading", "Nagłówek"),
+    {
+      name: "items",
+      type: "array",
+      label: "Kafelki",
+      labels: { singular: "Kafelek", plural: "Kafelki" },
+      fields: [
+        { type: "row", fields: [emoji, text("title", "Tytuł", { admin: { width: "75%" } })] },
+        textarea("text", "Tekst"),
+        {
+          type: "row",
+          fields: [
+            text("linkLabel", "Tekst linku (np. Zobacz wycieczki)"),
+            { name: "link", type: "text", label: "Adres (np. /kuligi)", required: true },
+          ],
+        },
+      ],
+    },
+    text("ctaHeading", "Na dole – nagłówek"),
+    textarea("ctaText", "Na dole – tekst"),
+    {
+      name: "buttons",
+      type: "array",
+      label: "Na dole – przyciski",
+      labels: { singular: "Przycisk", plural: "Przyciski" },
+      admin: { description: "Pierwszy niebieski, kolejne białe. Telefon: adres tel:+48881201205." },
+      fields: [
+        {
+          type: "row",
+          fields: [
+            emoji,
+            text("label", "Tekst", { admin: { width: "40%" } }),
+            { name: "link", type: "text", label: "Adres", required: true, admin: { width: "35%" } },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+const Facts = {
+  slug: "facts",
+  labels: { singular: "Karty ciekawostek", plural: "Karty ciekawostek" },
+  fields: [
+    {
+      name: "items",
+      type: "array",
+      label: "Ciekawostki",
+      labels: { singular: "Ciekawostka", plural: "Ciekawostki" },
+      fields: [text("title", "Tytuł"), textarea("text", "Tekst")],
+    },
+  ],
+};
+
+const Partners = {
+  slug: "partners",
+  labels: { singular: "Partnerzy", plural: "Partnerzy" },
+  fields: [
+    {
+      name: "items",
+      type: "array",
+      label: "Partnerzy",
+      labels: { singular: "Partner", plural: "Partnerzy" },
+      fields: [
+        {
+          type: "row",
+          fields: [
+            text("name", "Nazwa"),
+            { name: "link", type: "text", label: "Strona www (https://…)" },
+          ],
+        },
+        textarea("text", "Opis"),
+        { name: "logo", type: "upload", relationTo: "media", label: "Zdjęcie / logo" },
+      ],
+    },
+  ],
+};
+
 // Strony (transport, Kasprowy itd.): wszystkie sekcje wycieczek + sekcje stron
-export const PAGE_BLOCKS = [...TRIP_BLOCKS, Cards, Features, IconPoints, Tabs, PhotoBanner, GalleryBlock];
+export const PAGE_BLOCKS = [
+  ...TRIP_BLOCKS,
+  Intro,
+  Cards,
+  Features,
+  IconPoints,
+  Tabs,
+  PhotoBanner,
+  GalleryBlock,
+  Steps,
+  WhyCards,
+  TripList,
+  SleighList,
+  HeroBanner,
+  EmojiCards,
+  LinkCards,
+  Facts,
+  Partners,
+];
