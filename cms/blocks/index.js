@@ -27,7 +27,37 @@ export const ICONS = [
   { label: "Gwiazdka", value: "sparkles" },
   { label: "Kościół", value: "church" },
   { label: "Kawa", value: "coffee" },
+  { label: "Autobus", value: "bus" },
+  { label: "Tarcza / bezpieczeństwo", value: "shield" },
+  { label: "Zegar (okrągły)", value: "clock" },
+  { label: "Cena / metka", value: "tag" },
+  { label: "Samolot", value: "plane" },
+  { label: "Globus", value: "globe" },
+  { label: "Lista kontrolna", value: "clipboard" },
+  { label: "Łóżko", value: "bedDouble" },
+  { label: "Dokument", value: "file" },
+  { label: "Ludzie", value: "users" },
+  { label: "Klucz / serwis", value: "wrench" },
+  { label: "Telefon", value: "phone" },
 ];
+
+export const COLORS = [
+  { label: "Niebieski", value: "blue" },
+  { label: "Zielony", value: "green" },
+  { label: "Fioletowy", value: "purple" },
+  { label: "Żółty", value: "yellow" },
+  { label: "Czerwony", value: "red" },
+];
+
+// ikona + kolor w jednym wierszu (sekcje stron: kafelki, usługi, punkty)
+const iconRow = (extra = []) => ({
+  type: "row",
+  fields: [
+    { name: "icon", type: "select", label: "Ikona", options: ICONS, defaultValue: "check", admin: { width: "50%" } },
+    { name: "color", type: "select", label: "Kolor ikony", options: COLORS, defaultValue: "blue", admin: { width: "50%" } },
+    ...extra,
+  ],
+});
 
 export const DAYS = [
   { label: "Poniedziałek", value: "Pon" },
@@ -202,6 +232,9 @@ const Days = {
     },
     { name: "showCallInfo", type: "checkbox", label: "Pokaż informację „zadzwoń, aby ustalić termin”" },
     { name: "details", type: "checkbox", label: "Pokaż dodatkowe szczegóły" },
+    text("note", "Własny opis pod dniami (opcjonalnie)", {
+      admin: { description: "Puste = opis automatyczny, np. „Wycieczka odbywa się codziennie”." },
+    }),
   ],
 };
 
@@ -318,6 +351,131 @@ const Widget = {
   ],
 };
 
+// ---------- sekcje dostępne tylko na stronach (Strony: transport, Kasprowy itd.) ----------
+
+const Cards = {
+  slug: "cards",
+  labels: { singular: "Kafelki (ikona, tytuł, tekst)", plural: "Kafelki" },
+  fields: [
+    text("heading", "Nagłówek"),
+    {
+      name: "items",
+      type: "array",
+      label: "Kafelki",
+      labels: { singular: "Kafelek", plural: "Kafelki" },
+      fields: [iconRow(), text("title", "Tytuł"), textarea("text", "Tekst")],
+    },
+  ],
+};
+
+const Features = {
+  slug: "features",
+  labels: { singular: "Usługi z ikonami (jedna pod drugą)", plural: "Usługi z ikonami" },
+  fields: [
+    text("heading", "Nagłówek"),
+    {
+      name: "items",
+      type: "array",
+      label: "Usługi",
+      labels: { singular: "Usługa", plural: "Usługi" },
+      fields: [iconRow(), text("title", "Tytuł"), textarea("text", "Opis")],
+    },
+  ],
+};
+
+const IconPoints = {
+  slug: "iconPoints",
+  labels: { singular: "Punkty z ikonami", plural: "Punkty z ikonami" },
+  fields: [
+    {
+      name: "style",
+      type: "radio",
+      label: "Wygląd",
+      defaultValue: "cards",
+      options: [
+        { label: "Białe kafelki na szarym tle", value: "cards" },
+        { label: "Ikony w kółkach na białym tle", value: "plain" },
+      ],
+    },
+    textarea("heading", "Nagłówek"),
+    textarea("text", "Tekst pod nagłówkiem"),
+    {
+      name: "items",
+      type: "array",
+      label: "Punkty",
+      labels: { singular: "Punkt", plural: "Punkty" },
+      fields: [iconRow(), text("text", "Tekst")],
+    },
+    textarea("note", "Tekst pod punktami"),
+    {
+      type: "row",
+      fields: [
+        text("buttonLabel", "Przycisk – tekst (opcjonalnie)"),
+        { name: "buttonLink", type: "text", label: "Przycisk – adres (np. /kontakt)" },
+      ],
+    },
+  ],
+};
+
+const Tabs = {
+  slug: "tabs",
+  labels: { singular: "Zakładki (np. Uwagi / Informacje / Ulgi)", plural: "Zakładki" },
+  fields: [
+    {
+      name: "items",
+      type: "array",
+      label: "Zakładki",
+      labels: { singular: "Zakładka", plural: "Zakładki" },
+      minRows: 1,
+      fields: [text("label", "Nazwa zakładki"), textarea("text", "Treść")],
+    },
+    {
+      name: "open",
+      type: "number",
+      label: "Która zakładka otwarta na start",
+      defaultValue: 1,
+      min: 1,
+      admin: { description: "1 = pierwsza z lewej." },
+    },
+  ],
+};
+
+const PhotoBanner = {
+  slug: "photoBanner",
+  labels: { singular: "Sekcja na zdjęciu w tle", plural: "Sekcje na zdjęciu w tle" },
+  fields: [
+    { name: "background", type: "upload", relationTo: "media", label: "Zdjęcie w tle", required: true },
+    text("heading", "Nagłówek"),
+    textarea("text", "Tekst"),
+    { name: "image", type: "upload", relationTo: "media", label: "Zdjęcie obok listy (opcjonalnie)" },
+    text("listHeading", "Nagłówek listy"),
+    {
+      name: "items",
+      type: "array",
+      label: "Lista",
+      labels: { singular: "Punkt", plural: "Punkty" },
+      fields: [textarea("text", "Tekst")],
+    },
+    textarea("note", "Tekst pod listą"),
+  ],
+};
+
+const GalleryBlock = {
+  slug: "gallery",
+  labels: { singular: "Galeria zdjęć", plural: "Galerie zdjęć" },
+  fields: [
+    {
+      name: "images",
+      type: "upload",
+      relationTo: "media",
+      hasMany: true,
+      label: "Zdjęcia",
+      required: true,
+      admin: { isSortable: true },
+    },
+  ],
+};
+
 export const TRIP_BLOCKS = [
   TextImage,
   Heading,
@@ -333,3 +491,6 @@ export const TRIP_BLOCKS = [
   Buttons,
   Widget,
 ];
+
+// Strony (transport, Kasprowy itd.): wszystkie sekcje wycieczek + sekcje stron
+export const PAGE_BLOCKS = [...TRIP_BLOCKS, Cards, Features, IconPoints, Tabs, PhotoBanner, GalleryBlock];

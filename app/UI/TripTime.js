@@ -6,6 +6,7 @@ export default function TripTime({
   showCallInfo = false,
   isKasprowy = false,
   details = false,
+  description, // własny opis z CMS (sekcja „Dni wyjazdów” → „Własny opis”)
 }) {
   const t = useTranslations("triptime");
 
@@ -95,6 +96,7 @@ export default function TripTime({
   });
 
   const getDescription = () => {
+    if (description) return description;
     if (isKasprowy) return t("kasprowyDaily");
     if (normalizedAvailableDays.length === 7) return t("daily");
     return normalizedAvailableDays.length > 0

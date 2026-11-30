@@ -1,0 +1,303 @@
+// MIGRACJA (jednorazowa): przenosi stałe strony do CMS (Strony) – teksty z messages/*.json
+// (6 języków), zdjęcia z /public. Strony: transport, transport nad Morskie Oko, mapa przystanków,
+// bilety na Kasprowy.
+//
+// Uruchomienie:  npm run payload -- run scripts/migrate/seed-pages.mjs
+// Można puszczać wielokrotnie – istniejące strony (po „key”) są nadpisywane treścią z plików.
+import fs from "node:fs";
+import path from "node:path";
+import { getPayload } from "payload";
+import config from "../../payload.config.js";
+import { markupToLexical } from "../../lib/richtext.js";
+
+const LOCALES = ["pl", "en", "de", "ar", "hu", "es"];
+const ROOT = process.cwd();
+// nowy obiekt przy każdym wywołaniu – wtyczka Blob trzyma w nim wgrywany plik
+const ctx = () => ({ skipRevalidate: true, skipTranslate: true });
+const messages = Object.fromEntries(
+  LOCALES.map((l) => [l, JSON.parse(fs.readFileSync(path.join(ROOT, "messages", `${l}.json`), "utf8"))]),
+);
+
+const payload = await getPayload({ config });
+
+// tekst z tłumaczeń (może mieć <strong>) -> edytor CMS
+const rich = (s) =>
+  s == null
+    ? null
+    : markupToLexical(
+        String(s)
+          .trim()
+          .replace(/\*/g, "\\*")
+          .replace(/<\/?(strong|b)>/g, "**")
+          .replace(/<\/?(em|i)>/g, "*")
+          .replace(/<br\s*\/?>/g, "\n"),
+      );
+
+// ---------- zdjęcia (każde wgrywane raz, rozpoznawane po ścieżce w /public) ----------
+const mediaIds = new Map();
+async function media(src, altByLocale) {
+  let id = mediaIds.get(src);
+  if (!id) {
+    const found = await payload.find({ collection: "media", where: { sourcePath: { equals: src } }, limit: 1, depth: 0 });
+    id = found.docs[0]?.id;
+    if (!id) {
+      const doc = await payload.create({
+        collection: "media",
+        data: { alt: altByLocale.pl || path.basename(src), sourcePath: src },
+        filePath: path.join(ROOT, "public", src),
+        locale: "pl",
+        context: ctx(),
+      });
+      id = doc.id;
+      for (const locale of LOCALES.slice(1)) {
+        if (altByLocale[locale]) {
+          await payload.update({ collection: "media", id, data: { alt: altByLocale[locale] }, locale, context: ctx() });
+        }
+      }
+    }
+    mediaIds.set(src, id);
+  }
+  return id;
+}
+const alts = (fn) => Object.fromEntries(LOCALES.map((l) => [l, fn(messages[l])]));
+
+// ---------- strony: (m = tłumaczenia jednego języka) -> pola dokumentu ----------
+const range = (n) => Array.from({ length: n }, (_, i) => String(i + 1));
+
+const PAGES = {
+  transport: {
+    title: "Transport",
+    async build(m) {
+      const T = m.transport;
+      return {
+        heading: T.header,
+        heroStyle: "narrow",
+        heroImage: await media("/transport/bus.webp", alts((x) => x.transport.alt["1"])),
+        layout: [
+          { blockType: "text", text: rich(T.text) },
+          {
+            blockType: "buttons",
+            items: [
+              { label: T.button, link: "/transport/mapa-przystankow" },
+              { label: T.button2, link: "/transport/nad-morskie-oko" },
+            ],
+          },
+          {
+            blockType: "cards",
+            heading: T.why.header,
+            items: ["bus", "shield", "clock", "tag"].map((icon, i) => ({
+              icon,
+              color: "blue",
+              title: T.why[String(i + 1)].title,
+              text: rich(T.why[String(i + 1)].text),
+            })),
+          },
+          {
+            blockType: "features",
+            heading: T.offer.header,
+            items: [
+              ["plane", "blue"],
+              ["mappin", "green"],
+              ["globe", "purple"],
+            ].map(([icon, color], i) => ({
+              icon,
+              color,
+              title: T.offer[String(i + 1)].title,
+              text: rich(T.offer[String(i + 1)].text),
+            })),
+          },
+          {
+            blockType: "iconPoints",
+            style: "cards",
+            heading: rich(T.business.header),
+            text: rich(T.business.text),
+            items: [
+              ["bus", "blue"],
+              ["clipboard", "green"],
+              ["bedDouble", "purple"],
+            ].map(([icon, color], i) => ({ icon, color, text: T.business[String(i + 1)].title })),
+            note: rich(T.business.text2),
+          },
+          {
+            blockType: "gallery",
+            images: await Promise.all(
+              range(4).map((n) =>
+                media(`/transport/${n}.webp`, alts((x) => x.transport.alt[String(Number(n) + 1)])),
+              ),
+            ),
+          },
+          {
+            blockType: "iconPoints",
+            style: "plain",
+            heading: rich(T.cta.header),
+            text: rich(T.cta.text),
+            items: [
+              ["file", "blue"],
+              ["users", "green"],
+              ["wrench", "yellow"],
+            ].map(([icon, color], i) => ({ icon, color, text: T.cta[String(i + 1)].title })),
+            note: rich(T.cta.text2),
+            buttonLabel: T.cta.button,
+            buttonLink: "/kontakt",
+          },
+        ],
+        showCta: false,
+        metaTitle: m.metadata.transport.title,
+        metaDescription: m.metadata.transport.description,
+      };
+    },
+  },
+
+  morskieOkoTransport: {
+    title: "Transport nad Morskie Oko",
+    async build(m) {
+      const M = m["transport-nad-morskie-oko"];
+      return {
+        heading: M.header,
+        heroStyle: "narrow",
+        heroImage: await media("/transport/bus.webp", alts((x) => x.transport.alt["1"])),
+        layout: [
+          { blockType: "text", text: rich(M.text) },
+          {
+            blockType: "prices",
+            col1: M.table.header1,
+            col2: M.table.header2,
+            col3: null,
+            rows: [
+              { label: M.table["1"], price: "20 PLN" },
+              { label: M.table["2"], price: "25 PLN" },
+            ],
+            note: rich(M.table.text),
+          },
+          { blockType: "heading", title: M.header2 },
+          { blockType: "text", text: rich(M.text2) },
+          { blockType: "days", days: [], showCallInfo: true, details: false },
+          {
+            blockType: "gallery",
+            images: await Promise.all(
+              ["morskie-oko", "1", "2", "3"].map((n, i) =>
+                media(`/morskie-oko/${n}.webp`, alts((x) => x["transport-nad-morskie-oko"].alt[String(i + 1)])),
+              ),
+            ),
+          },
+        ],
+        showCta: true,
+        metaTitle: m.metadata["transport-nad-morskie-oko"].title,
+        metaDescription: m.metadata["transport-nad-morskie-oko"].description,
+      };
+    },
+  },
+
+  stops: {
+    title: "Mapa przystanków",
+    async build(m) {
+      const P = m.pickup;
+      return {
+        heading: P.header,
+        heroStyle: "none",
+        layout: [
+          {
+            blockType: "photoBanner",
+            background: await media("/mapa-przystankow/1.webp", alts((x) => x.pickup.header)),
+            heading: P.header2,
+            text: rich(`${P.text}\n\n${P.text2}`),
+            image: await media("/mapa-przystankow/2.webp", alts((x) => x.pickup.alt["1"])),
+            listHeading: P.header3,
+            items: range(3).map((n) => ({ text: rich(P.list[n]) })),
+            note: rich(P.text3),
+          },
+        ],
+        showCta: false,
+        metaTitle: m.metadata["mapa-przystankow"].title,
+        metaDescription: m.metadata["mapa-przystankow"].description,
+      };
+    },
+  },
+
+  kasprowy: {
+    title: "Bilety na Kasprowy Wierch",
+    async build(m) {
+      const K = m.offer.tripslist.kasprowy;
+      const trip = await payload.find({ collection: "trips", where: { key: { equals: "kasprowy" } }, limit: 1, depth: 0 });
+      return {
+        heading: K.header,
+        heroStyle: "wide",
+        heroTrip: trip.docs[0]?.id ?? null,
+        layout: [
+          { blockType: "list", title: K.list.header, items: range(5).map((n) => ({ text: rich(K.list[n]) })) },
+          { blockType: "days", days: [], showCallInfo: false, details: false, note: m.triptime.kasprowyDaily },
+          {
+            blockType: "prices",
+            col1: K.table.header1,
+            col2: K.table.header2,
+            col3: K.table.header3,
+            rows: [
+              [K.table["1"], "140 PLN", "150 PLN"],
+              [K.table["2"], "130 PLN", "130 PLN"],
+              [K.table["3"], "160 PLN", "170 PLN"],
+              [K.table["4"], "140 PLN", "150 PLN"],
+            ].map(([label, price, price2]) => ({ label, price, price2 })),
+            note: rich(K.table.text),
+          },
+          {
+            blockType: "tabs",
+            items: range(3).map((n) => ({ label: K.buttons[n], text: rich(K.buttons[`text${n}`]) })),
+            open: 3,
+          },
+          {
+            blockType: "gallery",
+            images: await Promise.all(
+              range(6).map((n) =>
+                media(
+                  `/wycieczki/kasprowy-wierch/${n}.webp`,
+                  alts((x) => x.offer.tripslist.kasprowy.alt[String(Number(n) + 1)]),
+                ),
+              ),
+            ),
+          },
+        ],
+        showCta: true,
+        metaTitle: m.metadata.kasprowy.title,
+        metaDescription: m.metadata.kasprowy.description,
+      };
+    },
+  },
+};
+
+// identyfikatory sekcji/wierszy z wersji polskiej – inne języki zapisują tylko teksty
+function withIds(data, saved) {
+  if (Array.isArray(data)) return data.map((x, i) => withIds(x, Array.isArray(saved) ? saved[i] : undefined));
+  if (data && typeof data === "object" && !data.root) {
+    const out = {};
+    for (const [k, v] of Object.entries(data)) out[k] = withIds(v, saved?.[k]);
+    if (saved && typeof saved === "object" && saved.id !== undefined) out.id = saved.id;
+    return out;
+  }
+  return data;
+}
+
+const only = process.env.ONLY?.split(",");
+for (const [key, def] of Object.entries(PAGES)) {
+  if (only && !only.includes(key)) continue;
+  const base = { ...(await def.build(messages.pl)), key, title: def.title, _status: "published" };
+  const existing = await payload.find({ collection: "pages", where: { key: { equals: key } }, limit: 1, depth: 0 });
+  const doc = existing.docs[0]
+    ? await payload.update({ collection: "pages", id: existing.docs[0].id, data: base, locale: "pl", context: ctx() })
+    : await payload.create({ collection: "pages", data: base, locale: "pl", context: ctx() });
+
+  for (const locale of LOCALES.slice(1)) {
+    const saved = await payload.findByID({ collection: "pages", id: doc.id, locale, depth: 0 });
+    const data = await def.build(messages[locale]);
+    data.layout = withIds(data.layout, saved.layout);
+    await payload.update({
+      collection: "pages",
+      id: doc.id,
+      data: { ...data, _status: "published" },
+      locale,
+      context: ctx(),
+    });
+  }
+  console.log(`✓ ${key.padEnd(20)} ${base.layout.length} sekcji`);
+}
+console.log("Gotowe.");
+process.exit(0);

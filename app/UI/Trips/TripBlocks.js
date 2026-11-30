@@ -1,19 +1,31 @@
 import Image from "next/image";
 import {
   Bed,
+  BedDouble,
+  Bus,
   Camera,
   Check,
   Church,
   CheckCircle,
+  ClipboardCheck,
+  Clock,
   Coffee,
   Eye,
+  FileText,
+  Globe,
   Info,
   MapPin,
   Mountain,
+  Phone,
+  Plane,
+  ShieldCheck,
   Snowflake,
   Sparkles,
+  Tag,
   Timer,
   Trees,
+  Users,
+  Wrench,
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import Table from "@/app/UI/Table";
@@ -35,7 +47,7 @@ import { hasText } from "@/lib/richtext";
 // Sekcje podstrony wycieczki z CMS (Wycieczki → Podstrona → Sekcje strony).
 // Definicje pól: cms/blocks/index.js
 
-const ICONS = {
+export const ICONS = {
   mountain: [Mountain, "text-blue-500"],
   trees: [Trees, "text-green-600"],
   eye: [Eye, "text-yellow-500"],
@@ -49,6 +61,18 @@ const ICONS = {
   sparkles: [Sparkles, "text-yellow-500"],
   church: [Church, "text-blue-500"],
   coffee: [Coffee, "text-amber-700"],
+  bus: [Bus, "text-blue-500"],
+  shield: [ShieldCheck, "text-blue-500"],
+  clock: [Clock, "text-blue-500"],
+  tag: [Tag, "text-blue-500"],
+  plane: [Plane, "text-blue-500"],
+  globe: [Globe, "text-purple-500"],
+  clipboard: [ClipboardCheck, "text-green-500"],
+  bedDouble: [BedDouble, "text-purple-500"],
+  file: [FileText, "text-blue-600"],
+  users: [Users, "text-green-600"],
+  wrench: [Wrench, "text-yellow-500"],
+  phone: [Phone, "text-blue-500"],
 };
 
 const WIDGETS = {
@@ -164,7 +188,7 @@ function Why({ block }) {
   );
 }
 
-function Block({ block, anchor }) {
+export function Block({ block, anchor }) {
   switch (block.blockType) {
     case "textImage":
       return <TextImage block={block} />;
@@ -208,6 +232,7 @@ function Block({ block, anchor }) {
           {...(block.days?.length > 0 && { availableDays: block.days })}
           showCallInfo={Boolean(block.showCallInfo)}
           details={Boolean(block.details)}
+          description={block.note || undefined}
         />
       );
 

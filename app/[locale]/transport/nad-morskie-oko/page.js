@@ -1,68 +1,7 @@
-import Header from "@/app/UI/Header";
-import Image from "next/image";
-import Gallery from "@/app/UI/Slider";
-import { useTranslations } from "next-intl";
-import Table from "@/app/UI/Table";
-import CtaLink from "@/app/UI/CtaLink";
-import TripTime from "@/app/UI/TripTime";
-import { createMetadata } from "@/lib/metadata";
+// Treść strony: /admin → Strony. Szablon: app/UI/Pages/CmsPage.js
+import { createCmsPage } from "@/app/UI/Pages/CmsPage";
 
-export const generateMetadata = createMetadata(
-  "metadata.transport-nad-morskie-oko",
-  "/transport/nad-morskie-oko",
-);
+const { generateMetadata, Page } = createCmsPage("morskieOkoTransport");
 
-export default function TransportNadMorskie() {
-  const t = useTranslations("transport-nad-morskie-oko");
-
-  // Przykładowe dane dla tabeli
-  const tableHeaders = [t("table.header1"), t("table.header2")];
-  const tableRows = [
-    [t("table.1"), , "20 PLN"],
-    [t("table.2"), , "25 PLN"],
-  ];
-  return (
-    <>
-      <Header text={t("header")} />
-      <div className="md:w-2/5 mx-auto">
-        <Image
-          src={"/transport/bus.webp"}
-          width={500}
-          height={500}
-          layout="responsive"
-          alt={t("alt.1")}
-        />
-      </div>
-      <section>
-        <p className="px-6 md:px-20 xl:px-32 2xl:px-44 pb-12  md:w-3/4 mx-auto  xl:text-xl text-center">
-          {t("text")}
-        </p>
-        <div className="my-16">
-          <Table
-            headers={tableHeaders}
-            rows={tableRows}
-            text={t("table.text")}
-          />
-        </div>
-
-        {/* CO DALEJ? */}
-        <div className="px-6 md:px-20 xl:px-32 2xl:px-44 pb-10 md:pb-24 md:w-3/4 mx-auto  xl:text-xl text-center">
-          <h2 className="text-2xl font-bold xl:text-3xl 2xl:text-4xl leading-snug mt-8 md:mt-16">
-            {t("header2")}
-          </h2>
-          <p className="mt-10">{t("text2")}</p>
-          <TripTime showCallInfo="true" />
-        </div>
-      </section>
-      <Gallery
-        images={[
-          { url: "/morskie-oko/morskie-oko.webp", alt: t("alt.1") },
-          { url: "/morskie-oko/1.webp", alt: t("alt.2") },
-          { url: "/morskie-oko/2.webp", alt: t("alt.3") },
-          { url: "/morskie-oko/3.webp", alt: t("alt.4") },
-        ]}
-      />
-      <CtaLink />
-    </>
-  );
-}
+export { generateMetadata };
+export default Page;

@@ -13,6 +13,7 @@ import { Users } from "./cms/collections/Users";
 import { Media } from "./cms/collections/Media";
 import { Trips } from "./cms/collections/Trips";
 import { Posts } from "./cms/collections/Posts";
+import { Pages } from "./cms/collections/Pages";
 import { Season } from "./cms/globals/Season";
 import { Homepage } from "./cms/globals/Homepage";
 import { Company } from "./cms/globals/Company";
@@ -53,7 +54,7 @@ export default buildConfig({
     fallback: true,
   },
 
-  collections: [Trips, Posts, Media, Users],
+  collections: [Trips, Pages, Posts, Media, Users],
   globals: [Homepage, Season, Company],
 
   editor: lexicalEditor(),
