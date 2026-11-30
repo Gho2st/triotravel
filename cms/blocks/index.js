@@ -75,6 +75,8 @@ export const WIDGETS = [
   { label: "Ciekawostka o spływie Dunajcem", value: "funfact" },
   { label: "Zobacz też: Tatry i Zakopane", value: "tatryZakopane" },
   { label: "Instagram (rowery elektryczne)", value: "instagram" },
+  { label: "Telefon firmy (z „Dane firmy”)", value: "phone" },
+  { label: "Rezerwacja online (widżet Droplabs)", value: "droplabs" },
 ];
 
 const TextImage = {

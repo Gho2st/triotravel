@@ -96,6 +96,24 @@ export const Pages = {
               ],
             },
             {
+              type: "row",
+              admin: { condition: (data) => data?.key === "offer" },
+              fields: [
+                {
+                  name: "pdfPl",
+                  type: "upload",
+                  relationTo: "documents",
+                  label: "Katalog PDF – po polsku",
+                },
+                {
+                  name: "pdfOther",
+                  type: "upload",
+                  relationTo: "documents",
+                  label: "Katalog PDF – pozostałe języki",
+                },
+              ],
+            },
+            {
               name: "layout",
               type: "blocks",
               label: "Sekcje strony",

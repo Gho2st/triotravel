@@ -42,6 +42,7 @@ import Majer from "@/app/UI/Majer";
 import FunFact from "@/app/UI/FunFact";
 import TatryZakopane from "@/app/UI/TatryZakopane";
 import FormattedText, { formattedToHtml } from "./FormattedText";
+import { CompanyPhone, Droplabs } from "@/app/UI/Pages/Widgets";
 import { hasText } from "@/lib/richtext";
 
 // Sekcje podstrony wycieczki z CMS (Wycieczki → Podstrona → Sekcje strony).
@@ -81,6 +82,8 @@ const WIDGETS = {
   funfact: FunFact,
   tatryZakopane: TatryZakopane,
   instagram: InstaLink,
+  phone: CompanyPhone,
+  droplabs: Droplabs,
 };
 
 function SectionLink({ href, className, children }) {

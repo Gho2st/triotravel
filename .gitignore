@@ -39,6 +39,7 @@ yarn-error.log*
 
 # Payload CMS – lokalnie wgrane zdjęcia (na Vercelu idą do Vercel Blob)
 /media
+/documents
 
 # typescript
 *.tsbuildinfo

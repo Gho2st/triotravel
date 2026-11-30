@@ -435,6 +435,55 @@ const PAGES = {
   },
 };
 
+PAGES.booking = {
+  title: "Rezerwacje",
+  async build(m) {
+    const R = m.reservations;
+    return {
+      heading: R.header,
+      heroStyle: "none",
+      layout: [
+        { blockType: "text", text: rich(R.text) },
+        { blockType: "widget", type: "phone" },
+        { blockType: "buttons", items: [{ label: R.button, link: "/transport/mapa-przystankow" }] },
+        { blockType: "widget", type: "droplabs" },
+      ],
+      showCta: false,
+      metaTitle: m.metadata.rezerwacje.title,
+      metaDescription: m.metadata.rezerwacje.description,
+    };
+  },
+};
+
+// pliki PDF (kolekcja „Pliki PDF”), rozpoznawane po ścieżce w /public
+async function documentId(src, title) {
+  const found = await payload.find({ collection: "documents", where: { sourcePath: { equals: src } }, limit: 1, depth: 0 });
+  if (found.docs[0]) return found.docs[0].id;
+  const doc = await payload.create({
+    collection: "documents",
+    data: { title, sourcePath: src },
+    filePath: path.join(ROOT, "public", src),
+    context: ctx(),
+  });
+  return doc.id;
+}
+
+PAGES.offer = {
+  title: "Oferta (PDF)",
+  async build(m) {
+    return {
+      heading: m.metadata.oferta.title,
+      heroStyle: "none",
+      pdfPl: await documentId("/oferta_pol.pdf", "Katalog oferty – PL"),
+      pdfOther: await documentId("/oferta_eng.pdf", "Katalog oferty – EN"),
+      layout: [],
+      showCta: false,
+      metaTitle: m.metadata.oferta.title,
+      metaDescription: m.metadata.oferta.description,
+    };
+  },
+};
+
 // kafelki „Dlaczego warto” + zachęta (lista wycieczek / kuligów)
 function whyCards(w, count, cta) {
   return {

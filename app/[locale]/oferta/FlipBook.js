@@ -23,7 +23,8 @@ const Pages = React.forwardRef(({ number, children, isCover }, ref) => {
 
 Pages.displayName = "Pages";
 
-export default function FlipBook() {
+// file – adres PDF-a z CMS (Strony → Oferta (PDF))
+export default function FlipBook({ file }) {
   const t = useTranslations("offer");
   const locale = useLocale();
 
@@ -33,10 +34,6 @@ export default function FlipBook() {
   const [currentPage, setCurrentPage] = useState(0);
   const [visiblePages, setVisiblePages] = useState([]);
   const flipBookRef = useRef(null);
-
-  const getPdfFile = () => {
-    return locale === "pl" ? "/oferta_pol.pdf" : "/oferta_eng.pdf";
-  };
 
   const onDocumentLoadSuccess = ({ numPages }) => {
     setNumPages(numPages);
@@ -97,7 +94,7 @@ export default function FlipBook() {
     <div className="">
       <Document
         className="flex justify-center items-center bg-slate-300 min-h-screen overflow-hidden"
-        file={getPdfFile()}
+        file={file}
         onLoadSuccess={onDocumentLoadSuccess}
         onItemClick={handleItemClick}
         loading={

@@ -14,6 +14,7 @@ import { Media } from "./cms/collections/Media";
 import { Trips } from "./cms/collections/Trips";
 import { Posts } from "./cms/collections/Posts";
 import { Pages } from "./cms/collections/Pages";
+import { Documents } from "./cms/collections/Documents";
 import { Season } from "./cms/globals/Season";
 import { Homepage } from "./cms/globals/Homepage";
 import { Company } from "./cms/globals/Company";
@@ -54,7 +55,7 @@ export default buildConfig({
     fallback: true,
   },
 
-  collections: [Trips, Pages, Posts, Media, Users],
+  collections: [Trips, Pages, Posts, Media, Documents, Users],
   globals: [Homepage, Season, Company],
 
   editor: lexicalEditor(),
@@ -106,6 +107,7 @@ export default buildConfig({
       collections: {
         // zdjęcia publiczne – serwowane prosto z CDN Vercel Blob, bez pośrednictwa serwera
         media: { disablePayloadAccessControl: true },
+        documents: { disablePayloadAccessControl: true },
       },
       token: process.env.BLOB_READ_WRITE_TOKEN,
       // wgrywanie prosto z przeglądarki do Blob – omija limit 4,5 MB na żądanie na Vercelu

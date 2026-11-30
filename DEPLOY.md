@@ -21,6 +21,7 @@ są w bazie Neon, zdjęcia w Vercel Blob.
    NODE_ENV=production npm run payload -- run scripts/migrate/seed-cms.mjs
    NODE_ENV=production npm run payload -- run scripts/migrate/seed-blog.mjs
    NODE_ENV=production npm run payload -- run scripts/migrate/seed-home.mjs
+   NODE_ENV=production npm run payload -- run scripts/migrate/seed-pages.mjs
    ```
    Skrypty można puszczać wielokrotnie (aktualizują, nie dublują).
 6. Wejdź na `/admin` – pierwsze utworzone konto jest administratorem. Pozostałe konta zakłada
@@ -49,5 +50,8 @@ na automatyczne zmiany tylko na `localhost`, więc `npm run dev` z adresem Neona
 | Konfiguracja CMS | `payload.config.js`, `cms/` (kolekcje, ustawienia, sekcje, edytor) |
 | Pobieranie danych na stronę | `lib/cms.js`, `lib/blog.js` |
 | Szablon podstrony wycieczki/kuligu | `app/UI/Trips/TripPage.js`, `app/UI/Trips/TripBlocks.js` |
+| Stałe strony (transport, Kasprowy, listy, atrakcje, partnerzy, rezerwacje, oferta) | `lib/pages.js` (adresy), `app/UI/Pages/` (szablon i sekcje), CMS: Strony |
+| Nowa stała strona | dopisz klucz w `lib/pages.js`, `page.js` z `createCmsPage("klucz")`, migracja (`migrate:create`) |
+| Polityka cookies | w kodzie (`app/[locale]/polityka-cookies`) – zmienia się razem z kodem narzędzi analitycznych |
 | Automatyczne tłumaczenie | `lib/translate.js`, `cms/hooks/autoTranslate.js` |
 | Migracja danych ze starej strony | `scripts/migrate/` |
