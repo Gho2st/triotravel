@@ -7,7 +7,7 @@ import { routing } from "@/i18n/routing";
 import { getAllPosts, getLatestPosts as latestPosts, getPostSlugs, resolvePost } from "@/lib/blog";
 
 // Wpis bloga – treść z CMS (/admin → Blog). Nowe wpisy działają od razu (dynamicParams).
-export const revalidate = 86400; // 24h
+// Statyczny: odświeża go zapis w panelu (cms/hooks/revalidate.js), nie zegar.
 export const dynamicParams = true;
 
 export async function generateStaticParams() {

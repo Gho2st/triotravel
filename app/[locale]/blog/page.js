@@ -5,8 +5,6 @@ import { getPostsPage } from "@/lib/blog";
 
 const PER_PAGE = 6;
 
-export const revalidate = 86400; // 24h
-
 export async function generateMetadata({ params }) {
   const { locale } = await params;
   const currentLocale = locale || "pl";
@@ -47,7 +45,7 @@ export default async function BlogPage({ params, searchParams }) {
   const currentLocale = locale || "pl";
   setRequestLocale(currentLocale);
 
-  const currentPage = Math.max(1, parseInt(pageParam || "1"));
+  const currentPage = Math.max(1, parseInt(pageParam, 10) || 1);
 
   const t = await getTranslations({ locale: currentLocale, namespace: "blog" });
   const { posts, totalPages } = await getPosts(currentLocale, currentPage);

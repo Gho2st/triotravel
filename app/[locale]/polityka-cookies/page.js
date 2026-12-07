@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import Header from "@/app/UI/Header";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -8,7 +10,8 @@ export const generateMetadata = createMetadata(
   "/polityka-cookies",
 );
 
-export default function PolitykaCookies() {
+export default function PolitykaCookies({ params }) {
+  setRequestLocale(use(params).locale); // bez tego strona nie jest statyczna
   const t = useTranslations("polityka-cookies");
   const tWhich = useTranslations("polityka-cookies.which.list");
   const tAnalytics = useTranslations(

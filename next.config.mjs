@@ -5,6 +5,8 @@ const withNextIntl = createNextIntlPlugin();
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
+  // cache danych z CMS (lib/cms-cache.js): każde wdrożenie zaczyna od świeżych danych
+  env: { CMS_CACHE_KEY: process.env.VERCEL_DEPLOYMENT_ID || String(Date.now()) },
   images: {
     unoptimized: true,
   },
