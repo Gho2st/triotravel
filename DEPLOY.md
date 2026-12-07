@@ -43,25 +43,11 @@ Na Vercelu migracje uruchamia `vercel-build`. Lokalnie (`npm run dev` z bazą na
 aktualizują się same. **Baza produkcyjna nigdy nie zmienia się sama** – `payload.config.js` pozwala
 na automatyczne zmiany tylko na `localhost`, więc `npm run dev` z adresem Neona jej nie przerobi.
 
-## Kopie zapasowe
-
-Co chroni treść, od najprostszego:
+## Odzyskiwanie treści
 
 1. **Kosz** w panelu – usunięte wycieczki, wpisy, zdjęcia i PDF-y można przywrócić.
-2. **Wersje** w panelu – poprzednie wersje każdej treści.
+2. **Wersje** w panelu – poprzednie wersje wycieczek, wpisów, stron i strony głównej.
 3. **Neon → Restore** – cała baza, ale tylko z ostatnich 6 godzin.
-4. **Codzienna kopia** (`.github/workflows/backup.yml`) – 30 dni wstecz, zaszyfrowana. GitHub → Actions →
-   „Kopia zapasowa CMS” → wybrany dzień → Artifacts.
-
-Odtworzenie kopii nadpisuje całą treść CMS (razem z kontami), więc najpierw zrób w Neonie nową gałąź i tam sprawdź:
-
-```bash
-export BACKUP_PASSWORD='hasło z sekretów GitHuba'
-openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSWORD -in cms-2026-12-07.sql.gz.enc | gunzip > cms.sql
-psql -v ON_ERROR_STOP=1 --single-transaction -d "adres bazy" -f cms.sql
-```
-
-Kopia nie zawiera plików zdjęć – te są w Vercel Blob (w kopii są ich adresy i opisy).
 
 ## Gdzie co jest
 
