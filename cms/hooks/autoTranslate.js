@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { translateDocument } from "../../lib/translate.js";
-import { revalidateSite } from "./revalidate";
+import { revalidate } from "./revalidate";
 
 // Pola w panelu bocznym: włącznik, "przetłumacz wszystko" i status tłumaczenia.
 export const translationFields = [
@@ -78,9 +78,10 @@ export const afterTranslate = ({ slugField } = {}) =>
         draft,
         data: { translationStatus: status },
         overrideAccess: true,
-        context: { skipTranslate: true },
+        context: { skipTranslate: true, skipRevalidate: true },
       });
-      revalidateSite({ req });
+      // sam opis zdjęcia nie jest wart odświeżania całego serwisu (patrz cms/collections/Media.js)
+      if (!draft && collection.slug !== "media") revalidate({ doc, req, slug: collection.slug });
     };
 
     try {
@@ -120,9 +121,9 @@ export const afterTranslateGlobal = () =>
         locale: "pl",
         data: { translationStatus: status },
         overrideAccess: true,
-        context: { skipTranslate: true },
+        context: { skipTranslate: true, skipRevalidate: true },
       });
-      revalidateSite({ req });
+      revalidate({ doc, req, slug: global.slug });
     };
 
     try {

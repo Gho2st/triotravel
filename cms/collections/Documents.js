@@ -4,6 +4,7 @@ import { revalidateSite } from "../hooks/revalidate";
 export const Documents = {
   slug: "documents",
   labels: { singular: "Plik PDF", plural: "Pliki PDF" },
+  trash: true, // usunięte trafiają do kosza – można przywrócić
   admin: {
     group: "Treści",
     useAsTitle: "title",

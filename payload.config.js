@@ -39,6 +39,7 @@ export default buildConfig({
   i18n: {
     supportedLanguages: { pl, en },
     fallbackLanguage: "pl",
+    translations: { pl: { general: { trash: "Kosz" } } }, // Payload: „Śmieci”
   },
 
   // Języki treści – te same co na stronie (i18n/routing.js)

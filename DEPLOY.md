@@ -43,12 +43,33 @@ Na Vercelu migracje uruchamia `vercel-build`. Lokalnie (`npm run dev` z bazą na
 aktualizują się same. **Baza produkcyjna nigdy nie zmienia się sama** – `payload.config.js` pozwala
 na automatyczne zmiany tylko na `localhost`, więc `npm run dev` z adresem Neona jej nie przerobi.
 
+## Kopie zapasowe
+
+Co chroni treść, od najprostszego:
+
+1. **Kosz** w panelu – usunięte wycieczki, wpisy, zdjęcia i PDF-y można przywrócić.
+2. **Wersje** w panelu – poprzednie wersje każdej treści.
+3. **Neon → Restore** – cała baza, ale tylko z ostatnich 6 godzin.
+4. **Codzienna kopia** (`.github/workflows/backup.yml`) – 30 dni wstecz, zaszyfrowana. GitHub → Actions →
+   „Kopia zapasowa CMS” → wybrany dzień → Artifacts.
+
+Odtworzenie kopii nadpisuje całą treść CMS (razem z kontami), więc najpierw zrób w Neonie nową gałąź i tam sprawdź:
+
+```bash
+export BACKUP_PASSWORD='hasło z sekretów GitHuba'
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSWORD -in cms-2026-12-07.sql.gz.enc | gunzip > cms.sql
+psql -v ON_ERROR_STOP=1 --single-transaction -d "adres bazy" -f cms.sql
+```
+
+Kopia nie zawiera plików zdjęć – te są w Vercel Blob (w kopii są ich adresy i opisy).
+
 ## Gdzie co jest
 
 | Co | Gdzie |
 |---|---|
 | Konfiguracja CMS | `payload.config.js`, `cms/` (kolekcje, ustawienia, sekcje, edytor) |
-| Pobieranie danych na stronę | `lib/cms.js`, `lib/blog.js` |
+| Pobieranie danych na stronę | `lib/cms.js`, `lib/blog.js` – zawsze przez cache (`lib/cms-cache.js`), inaczej każde wejście budzi bazę |
+| Odświeżanie strony po zapisie | `cms/hooks/revalidate.js` (etykiety opisane w `lib/cms-cache.js`) |
 | Szablon podstrony wycieczki/kuligu | `app/UI/Trips/TripPage.js`, `app/UI/Trips/TripBlocks.js` |
 | Stałe strony (transport, Kasprowy, listy, atrakcje, partnerzy, rezerwacje, oferta) | `lib/pages.js` (adresy), `app/UI/Pages/` (szablon i sekcje), CMS: Strony |
 | Nowa stała strona | dopisz klucz w `lib/pages.js`, `page.js` z `createCmsPage("klucz")`, migracja (`migrate:create`) |

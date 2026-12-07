@@ -5,7 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import Header from "@/app/UI/Header";
 import CtaLink from "@/app/UI/CtaLink";
 import PageBlocks from "./PageBlocks";
-import { getPage, getSeason } from "@/lib/cms";
+import { getIsWinter, getPage } from "@/lib/cms";
 import { SITE_URL, localizedPath } from "@/lib/metadata";
 import { STATIC_PAGES } from "@/lib/pages";
 
@@ -37,8 +37,7 @@ export function createCmsPage(key) {
     if (!page) notFound();
 
     const hero = page.heroStyle !== "none" && page.heroImage?.url ? page.heroImage : null;
-    const season = await getSeason(locale);
-    const winter = Boolean(season.isWinter && page.winterHeading);
+    const winter = Boolean(page.winterHeading && (await getIsWinter()));
 
     return (
       <>

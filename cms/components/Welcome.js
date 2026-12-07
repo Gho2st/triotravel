@@ -22,6 +22,7 @@ const steps = [
       "Otwórz wycieczkę, zmień i kliknij „Opublikuj zmiany” – strona zmieni się po kilku sekundach.",
       "„Zapisz wersję roboczą” + „Podgląd” = zobaczysz zmiany, zanim zobaczą je klienci.",
       "Coś poszło nie tak? Zakładka „Wersje” u góry – przywrócisz poprzednią wersję.",
+      "Usunięte przez pomyłkę? Na liście kliknij „Kosz” i przywróć. Uwaga: opcja „usuń na stałe” omija kosz.",
     ],
   },
   {
@@ -36,6 +37,21 @@ const steps = [
     items: [
       "Ustawienia sezonu → „Oferta zimowa aktywna”. Tam też ustawiasz, które wycieczki i w jakiej kolejności są na liście, w karuzeli i na stronie kuligów.",
       "Kulig to też „Wycieczka” – po prawej wybierz „Rodzaj: Kulig”.",
+    ],
+  },
+  {
+    title: "Strony (transport, Kasprowy, partnerzy…)",
+    items: [
+      "Strony → wybierz stronę. Teksty, ceny i zdjęcia są w „Sekcjach strony” – tak samo jak w wycieczkach.",
+      "„Lista wycieczek” i „Lista kuligów”: tu zmieniasz teksty i FAQ, a same karty w „Ustawienia sezonu”.",
+      "Katalog oferty (PDF): Strony → „Oferta (PDF)” → podmień plik po polsku i plik dla pozostałych języków.",
+    ],
+  },
+  {
+    title: "Zdjęcia",
+    items: [
+      "Możesz wgrywać prosto z telefonu lub aparatu – zmniejszą się same.",
+      "Podmiana zdjęcia w całym serwisie: Zdjęcia → otwórz → usuń plik krzyżykiem → wgraj nowy → „Zapisz”.",
     ],
   },
   {

@@ -1,4 +1,5 @@
 import { revalidateSite } from "../hooks/revalidate";
+import { readPublished } from "../access";
 import { blogEditor } from "../editor";
 import { afterTranslate, beforeTranslate, translationFields } from "../hooks/autoTranslate";
 import { slugify } from "./Trips";
@@ -7,6 +8,7 @@ import { slugify } from "./Trips";
 export const Posts = {
   slug: "posts",
   labels: { singular: "Wpis na blogu", plural: "Blog" },
+  trash: true, // usunięte trafiają do kosza – można przywrócić
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "publishedAt", "_status", "updatedAt"],
@@ -20,7 +22,7 @@ export const Posts = {
     },
   },
   access: {
-    read: () => true,
+    read: readPublished,
   },
   versions: { drafts: true, maxPerDoc: 100 },
   defaultSort: "-publishedAt",

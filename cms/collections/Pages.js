@@ -1,4 +1,5 @@
 import { revalidateSite } from "../hooks/revalidate";
+import { readPublished } from "../access";
 import { PAGE_BLOCKS } from "../blocks";
 import { afterTranslate, beforeTranslate, translationFields } from "../hooks/autoTranslate";
 import { STATIC_PAGES } from "../../lib/pages.js";
@@ -22,7 +23,7 @@ export const Pages = {
     },
   },
   access: {
-    read: () => true,
+    read: readPublished,
     create: isAdmin,
     delete: isAdmin,
   },

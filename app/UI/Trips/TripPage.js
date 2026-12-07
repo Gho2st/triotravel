@@ -11,7 +11,7 @@ import TripBlocks from "@/app/UI/Trips/TripBlocks";
 import FormattedText from "@/app/UI/Trips/FormattedText";
 import { SITE_URL } from "@/lib/metadata";
 import { hasText } from "@/lib/richtext";
-import { PAGE_PATHS, getAllTripPages, getSeason, getTripPaths, resolveTrip } from "@/lib/cms";
+import { PAGE_PATHS, getAllTripPages, getIsWinter, getTripPaths, resolveTrip } from "@/lib/cms";
 
 // Wspólny szablon podstrony z CMS (/admin → Wycieczki → zakładka „Podstrona”) –
 // dla wycieczek (/wycieczki-jednodniowe/[slug]) i kuligów (/kuligi/[slug]).
@@ -65,8 +65,8 @@ export function createTripRoute(kind) {
     if (redirectTo) permanentRedirect(withLocale(locale, redirectTo));
     if (!trip) notFound();
 
-    const season = await getSeason(locale);
-    const image = trip.heroImage || (season.isWinter && trip.imageWinter) || trip.imageSummer;
+    const isWinter = await getIsWinter();
+    const image = trip.heroImage || (isWinter && trip.imageWinter) || trip.imageSummer;
     const video = trip.heroVideo ? youtubeEmbed(trip.heroVideo) : null;
     const gallery = (trip.gallery ?? []).filter((m) => m?.url);
     const here = withLocale(locale, routing.pathnames[PAGE_PATHS[kind]][locale].replace("[slug]", slug));

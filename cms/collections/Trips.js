@@ -1,4 +1,5 @@
 import { revalidateSite } from "../hooks/revalidate";
+import { readPublished } from "../access";
 import { TRIP_BLOCKS } from "../blocks";
 import { richText } from "../editor";
 import { afterTranslate, beforeTranslate, translationFields } from "../hooks/autoTranslate";
@@ -39,6 +40,7 @@ const PAGE_PREFIX = {
 export const Trips = {
   slug: "trips",
   labels: { singular: "Wycieczka", plural: "Wycieczki" },
+  trash: true, // usunięte trafiają do kosza – można przywrócić
   admin: {
     // przycisk „Podgląd” – strona w aktualnie wybranym języku, z niepublikowanymi zmianami
     preview: (doc, { locale }) => {
@@ -56,7 +58,7 @@ export const Trips = {
       "Teksty wpisujesz po polsku, pozostałe języki wybierasz przełącznikiem u góry. Aby wycieczka pojawiła się na liście lub w karuzeli, dodaj ją w „Ustawienia sezonu”.",
   },
   access: {
-    read: () => true,
+    read: readPublished,
   },
   versions: {
     drafts: true,
