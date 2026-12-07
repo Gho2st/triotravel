@@ -22,7 +22,6 @@
     "@payloadcms/translations": "^3.94.2",
     "@vercel/blob": "2.3.1",
     "ai": "^6.0.182",
-    "date-fns": "^4.1.0",
     "framer-motion": "^12.6.3",
     "graphql": "^16.15.0",
     "keen-slider": "^6.8.6",
@@ -46,14 +45,9 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "24.0.10",
-    "@types/pg": "^8.20.0",
-    "@types/react": "^19.2.14",
     "eslint": "^9",
     "eslint-config-next": "^16.4.6",
-    "pg": "^8.21.0",
     "tailwindcss": "^4"
   }
 }

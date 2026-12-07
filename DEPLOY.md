@@ -5,25 +5,18 @@ są w bazie Neon, zdjęcia w Vercel Blob.
 
 ## Pierwsze wdrożenie
 
-1. **Neon** – CMS używa głównej bazy (`neondb`), tabele są w osobnym schemacie `payload`
-   (stare tabele w `public` nie są ruszane). `PAYLOAD_DATABASE_URI` = ta sama wartość co `DATABASE_URL`.
+1. **Neon** – CMS używa głównej bazy (`neondb`), tabele są w schemacie `payload`.
+   `PAYLOAD_DATABASE_URI` = adres tej bazy (w Neonie: „Connection string”, z poolerem).
 2. **Vercel → Storage → Blob** – utwórz Blob Store i podepnij do projektu
    (`BLOB_READ_WRITE_TOKEN` doda się sam).
 3. **Vercel → Settings → Environment Variables** – ustaw zmienne z `.env.example`
    (`PAYLOAD_DATABASE_URI`, `PAYLOAD_SECRET`, `PAYLOAD_PUBLIC_SERVER_URL`, `DEEPSEEK_API_KEY`,
-   `NODEMAILER_EMAIL`, `NODEMAILER_PW`). Usuń nieużywane: `JWT_SECRET`, `ADMIN_LOGIN`.
+   `NODEMAILER_EMAIL`, `NODEMAILER_PW`).
 4. **Vercel → Settings → Build** – Build Command: `npm run vercel-build`
    (najpierw migracja bazy, potem build).
-5. **Dane** – jednorazowo, lokalnie, z `PAYLOAD_DATABASE_URI` i `BLOB_READ_WRITE_TOKEN` ustawionymi
-   na docelowe (zdjęcia wgrają się do Blob):
-   ```bash
-   NODE_ENV=production npm run payload -- migrate
-   NODE_ENV=production npm run payload -- run scripts/migrate/seed-cms.mjs
-   NODE_ENV=production npm run payload -- run scripts/migrate/seed-blog.mjs
-   NODE_ENV=production npm run payload -- run scripts/migrate/seed-home.mjs
-   NODE_ENV=production npm run payload -- run scripts/migrate/seed-pages.mjs
-   ```
-   Skrypty można puszczać wielokrotnie (aktualizują, nie dublują).
+5. **Dane** – nowa baza jest pusta; treść przenosi się z istniejącej bazy (schemat `payload`, np. `pg_dump`).
+   Jednorazowe skrypty, które przeniosły treść ze starej strony, oraz oryginały zdjęć są w historii gita
+   (commit `6a30621`: `scripts/migrate/`, `public/`, `messages/`).
 6. Wejdź na `/admin` – pierwsze utworzone konto jest administratorem. Pozostałe konta zakłada
    administrator (Użytkownicy → Utwórz nowy, rola „Redaktor”).
 
@@ -61,4 +54,3 @@ na automatyczne zmiany tylko na `localhost`, więc `npm run dev` z adresem Neona
 | Nowa stała strona | dopisz klucz w `lib/pages.js`, `page.js` z `createCmsPage("klucz")`, migracja (`migrate:create`) |
 | Polityka cookies | w kodzie (`app/[locale]/polityka-cookies`) – zmienia się razem z kodem narzędzi analitycznych |
 | Automatyczne tłumaczenie | `lib/translate.js`, `cms/hooks/autoTranslate.js` |
-| Migracja danych ze starej strony | `scripts/migrate/` |

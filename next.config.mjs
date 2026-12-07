@@ -16,6 +16,9 @@ const nextConfig = {
       { source: "/cms", destination: "/admin", permanent: false },
       { source: "/cms/:path*", destination: "/admin/:path*", permanent: false },
       { source: "/:locale(en|de|ar|hu|es)/admin/:path*", destination: "/admin", permanent: false },
+      // katalog oferty jest w CMS (Strony → Oferta) – stare bezpośrednie linki do PDF-ów
+      { source: "/oferta_pol.pdf", destination: "/oferta", permanent: true },
+      { source: "/oferta_eng.pdf", destination: "/en/offer", permanent: true },
       // kulig walentynkowy (hu) miał inny początek adresu niż pozostałe kuligi – ujednolicone przy CMS
       {
         source: "/hu/szankozas/valentin-napi",
@@ -134,11 +137,11 @@ const nextConfig = {
         destination: "/wycieczki-jednodniowe/splyw-dunajcem-zakopane",
         permanent: true,
       },
-{
-  source: "/transport-nad-morskie-oko",
-  destination: "/transport/nad-morskie-oko",
-  permanent: true,
-},
+      {
+        source: "/transport-nad-morskie-oko",
+        destination: "/transport/nad-morskie-oko",
+        permanent: true,
+      },
       {
         source:
           "/wycieczki/:slug((?!.*\\.(?:png|jpg|jpeg|webp|gif|svg|css|js|ico|json|map|woff2?)$).*)",
@@ -151,9 +154,6 @@ const nextConfig = {
         permanent: true,
       },
     ];
-  },
-  images: {
-    unoptimized: true,
   },
   reactStrictMode: false,
 };

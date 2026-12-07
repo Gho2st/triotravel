@@ -63,6 +63,7 @@ const CookieConsent = () => {
     const storedConsent = localStorage.getItem("consent_v2");
     if (storedConsent) {
       const parsed = JSON.parse(storedConsent);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- zgoda jest w localStorage, dostępnym dopiero w przeglądarce
       setConsent(parsed);
       updateGtagConsent(parsed);
 

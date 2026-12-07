@@ -6,7 +6,6 @@ import { FaInstagram } from "react-icons/fa6";
 import { FaFacebook } from "react-icons/fa";
 import { IoMail } from "react-icons/io5";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
-import { usePathname } from "next/navigation";
 
 // slides – slajdy z CMS („Strona główna → Slajdy”), już przefiltrowane wg sezonu i z gotowymi
 // adresami: [{ background, text, link }]; company – „Dane firmy” (ikony social media).
@@ -14,7 +13,6 @@ import { usePathname } from "next/navigation";
 export default function Hero({ slides = [], company = {} }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const pathname = usePathname();
 
   // Preload obrazów, aby uniknąć opóźnień
   useEffect(() => {
@@ -23,12 +21,6 @@ export default function Hero({ slides = [], company = {} }) {
       img.src = slide.background;
     });
   }, [slides]);
-
-  useEffect(() => {
-    if (pathname === "/") {
-      setCurrentSlide(0);
-    }
-  }, [pathname]);
 
   // Auto-slide z możliwością pauzowania
   useEffect(() => {
