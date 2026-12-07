@@ -80,6 +80,7 @@ export default function PolitykaCookies({ params }) {
           <ul className="list-disc pl-6 space-y-2 text-gray-700 mt-2">
             <li>
               <Link
+                prefetch={false}
                 href={tBrowsers("chrome").match(/\((.*?)\)/)[1]}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -90,6 +91,7 @@ export default function PolitykaCookies({ params }) {
             </li>
             <li>
               <Link
+                prefetch={false}
                 href={tBrowsers("firefox").match(/\((.*?)\)/)[1]}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -100,6 +102,7 @@ export default function PolitykaCookies({ params }) {
             </li>
             <li>
               <Link
+                prefetch={false}
                 href={tBrowsers("safari").match(/\((.*?)\)/)[1]}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -110,6 +113,7 @@ export default function PolitykaCookies({ params }) {
             </li>
             <li>
               <Link
+                prefetch={false}
                 href={tBrowsers("edge").match(/\((.*?)\)/)[1]}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -141,6 +145,7 @@ export default function PolitykaCookies({ params }) {
           <ul className="list-disc pl-6 space-y-2 text-gray-700">
             <li>
               <Link
+                prefetch={false}
                 href={tTransfer("google").match(/\((.*?)\)/)[1]}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -151,6 +156,7 @@ export default function PolitykaCookies({ params }) {
             </li>
             <li>
               <Link
+                prefetch={false}
                 href={tTransfer("microsoft").match(/\((.*?)\)/)[1]}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -177,6 +183,7 @@ export default function PolitykaCookies({ params }) {
           <ul className="list-disc pl-6 space-y-2 text-gray-700">
             <li>
               <Link
+                prefetch={false}
                 href="mailto:biuro@triotravel.eu"
                 className="text-blue-600 hover:underline"
               >
@@ -185,6 +192,7 @@ export default function PolitykaCookies({ params }) {
             </li>
             <li>
               <Link
+                prefetch={false}
                 href="tel:+48881201205"
                 className="text-blue-600 hover:underline"
               >

@@ -79,6 +79,7 @@ export default async function BlogPage({ params, searchParams }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.map((post) => (
               <Link
+                prefetch={false}
                 key={post.id}
                 href={`${prefix}/blog/${post.slug}`}
                 className="group flex flex-col"
@@ -132,6 +133,7 @@ export default async function BlogPage({ params, searchParams }) {
             <div className="flex items-center justify-between mt-16 pt-8 border-t border-gray-100">
               {prevPage && (
                 <Link
+                  prefetch={false}
                   href={pageUrl(prevPage)}
                   className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors"
                 >
@@ -142,6 +144,7 @@ export default async function BlogPage({ params, searchParams }) {
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(
                   (p) => (
                     <Link
+                      prefetch={false}
                       key={p}
                       href={pageUrl(p)}
                       className={`w-8 h-8 flex items-center justify-center text-sm rounded-lg transition-colors ${
@@ -157,6 +160,7 @@ export default async function BlogPage({ params, searchParams }) {
               </div>
               {nextPage && (
                 <Link
+                  prefetch={false}
                   href={pageUrl(nextPage)}
                   className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors"
                 >

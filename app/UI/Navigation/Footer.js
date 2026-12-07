@@ -103,6 +103,7 @@ export default function Footer({ company = {} }) {
 
             <div className="flex gap-5 sm:gap-6 lg:gap-8 mt-6 sm:mt-8 text-xl sm:text-2xl lg:text-3xl">
               <Link
+                prefetch={false}
                 href={company.facebook}
                 aria-label="Facebook"
                 className="hover:scale-110 hover:opacity-80 transition-all duration-200"
@@ -110,6 +111,7 @@ export default function Footer({ company = {} }) {
                 <FaFacebook />
               </Link>
               <Link
+                prefetch={false}
                 href={company.instagram}
                 aria-label="Instagram"
                 className="hover:scale-110 hover:opacity-80 transition-all duration-200"
@@ -117,6 +119,7 @@ export default function Footer({ company = {} }) {
                 <FaInstagram />
               </Link>
               <Link
+                prefetch={false}
                 href={`https://wa.me/${whatsapp}`}
                 aria-label="WhatsApp"
                 className="hover:scale-110 hover:opacity-80 transition-all duration-200"
@@ -124,6 +127,7 @@ export default function Footer({ company = {} }) {
                 <FaWhatsapp />
               </Link>
               <Link
+                prefetch={false}
                 href={`mailto:${company.email}`}
                 aria-label="Email"
                 className="hover:scale-110 hover:opacity-80 transition-all duration-200"
@@ -149,6 +153,7 @@ export default function Footer({ company = {} }) {
               <li className="flex justify-center xl:justify-start gap-3 items-center">
                 <FaPhoneAlt className="text-base flex-shrink-0 opacity-80" />
                 <Link
+                  prefetch={false}
                   href={`tel:${phone}`}
                   className="hover:underline transition-colors"
                 >
@@ -158,6 +163,7 @@ export default function Footer({ company = {} }) {
               <li className="flex justify-center xl:justify-start gap-3 items-center">
                 <IoMail className="text-base flex-shrink-0 opacity-80" />
                 <Link
+                  prefetch={false}
                   href={`mailto:${company.email}`}
                   className="hover:underline transition-colors break-all"
                 >

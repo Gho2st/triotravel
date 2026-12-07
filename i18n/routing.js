@@ -144,5 +144,12 @@ export const routing = defineRouting({
   },
 });
 
-export const { Link, redirect, usePathname, useRouter } =
-  createNavigation(routing);
+const navigation = createNavigation(routing);
+export const { usePathname, getPathname } = navigation;
+
+// Link bez pobierania stron na zapas. Next 16 zapętla takie pobieranie, gdy adres przekierowuje
+// (np. polski link na stronie angielskiej) – setki żądań na sekundę z przeglądarki klienta.
+// Strony są statyczne, więc po kliknięciu i tak wczytują się od razu.
+export function Link(props) {
+  return <navigation.Link prefetch={false} {...props} />;
+}

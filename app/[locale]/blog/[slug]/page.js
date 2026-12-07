@@ -103,6 +103,7 @@ export default async function BlogPostPage({ params }) {
         {/* Breadcrumb */}
         <nav className="text-xs uppercase tracking-widest text-gray-400 mb-6 flex items-center gap-2 flex-wrap">
           <Link
+            prefetch={false}
             href={`${prefix}/`}
             className="hover:text-green-600 transition-colors"
           >
@@ -110,6 +111,7 @@ export default async function BlogPostPage({ params }) {
           </Link>
           <span className="text-gray-300">›</span>
           <Link
+            prefetch={false}
             href={`${prefix}/blog`}
             className="hover:text-green-600 transition-colors"
           >
@@ -203,6 +205,7 @@ export default async function BlogPostPage({ params }) {
             <div className="flex flex-wrap gap-3">
               {post.ctaPrimaryUrl && post.ctaPrimaryLabel && (
                 <Link
+                  prefetch={false}
                   href={
                     post.ctaPrimaryUrl.startsWith("http")
                       ? post.ctaPrimaryUrl
@@ -215,6 +218,7 @@ export default async function BlogPostPage({ params }) {
               )}
               {post.ctaSecondaryUrl && post.ctaSecondaryLabel && (
                 <Link
+                  prefetch={false}
                   href={
                     post.ctaSecondaryUrl.startsWith("http")
                       ? post.ctaSecondaryUrl
@@ -248,6 +252,7 @@ export default async function BlogPostPage({ params }) {
                 {t("new")}
               </p>
               <Link
+                prefetch={false}
                 href={`${prefix}/blog`}
                 className="text-xs uppercase tracking-widest text-gold-700 hover:text-gold-800 transition-colors"
               >
@@ -257,6 +262,7 @@ export default async function BlogPostPage({ params }) {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {latest.map((p) => (
                 <Link
+                  prefetch={false}
                   key={p.id}
                   href={`${prefix}/blog/${p.slug}`}
                   className="group flex flex-col bg-white border border-gray-100 rounded-xl overflow-hidden hover:border-gray-200 transition-colors"
@@ -294,6 +300,7 @@ export default async function BlogPostPage({ params }) {
         {/* Powrót */}
         <div className="mt-12 pt-8 border-t border-gray-100">
           <Link
+            prefetch={false}
             href={`${prefix}/blog`}
             className="group inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors"
           >

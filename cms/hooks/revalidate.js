@@ -5,9 +5,9 @@ import { revalidateTag } from "next/cache";
 
 const TAGS = {
   posts: () => ["posts"],
-  trips: (doc) => ["trips", `trip:${doc.id}`],
-  pages: (doc) => [`page:${doc.key}`],
-  documents: () => ["page:offer"],
+  trips: () => ["trips"],
+  pages: () => ["pages"],
+  documents: () => ["pages"], // katalog PDF na stronie Oferta
   media: () => ["cms"], // zdjęcie może być wszędzie
   // ustawienia globalne: etykieta = nazwa
   season: () => ["season"],
@@ -23,7 +23,7 @@ export function revalidate({ doc, req, slug }) {
   // Next czyści etykiety po obsłużeniu żądania, więc zapis jest już wtedy w bazie. Nie przenosić do
   // after() – czekałoby na koniec tłumaczenia w tle (autoTranslate.js), nawet minutę.
   try {
-    for (const tag of TAGS[slug](doc)) revalidateTag(tag, { expire: 0 });
+    for (const tag of TAGS[slug]()) revalidateTag(tag, { expire: 0 });
   } catch (err) {
     // poza Next.js (np. skrypt seed) nie ma czego odświeżać
     req?.payload?.logger?.warn(`Pominięto odświeżenie strony: ${err.message}`);

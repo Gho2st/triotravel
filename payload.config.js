@@ -27,7 +27,9 @@ export default buildConfig({
 
   admin: {
     user: Users.slug,
-    meta: { titleSuffix: " – TrioTravel CMS" },
+    // bez obrazków do udostępniania: link do panelu wysłany na Messengerze kazał Facebookowi co chwilę
+    // pobierać /api/og, a to budziło bazę
+    meta: { titleSuffix: " – TrioTravel CMS", defaultOGImageType: "off" },
     importMap: { baseDir: dirname },
     components: {
       // instrukcja dla redaktora na ekranie startowym

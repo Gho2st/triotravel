@@ -1,36 +1,36 @@
 "use client";
 
 import { useState } from "react";
-import { routing, usePathname, useRouter } from "@/i18n/routing";
+import { getPathname, routing, usePathname } from "@/i18n/routing";
 import { useLocale } from "next-intl";
 import ReactCountryFlag from "react-country-flag";
 
+function goTo(path, locale) {
+  // next-intl kieruje wg tego ciasteczka – bez zmiany wróciłby do poprzedniego języka
+  document.cookie = `NEXT_LOCALE=${locale}; path=/; SameSite=Lax`;
+  // zwykłe przejście: podmiana języka „w locie” zapętla pobieranie stron w Next 16
+  window.location.assign(path);
+}
+
 export default function LocaleSwitcher() {
-  const router = useRouter();
   const pathname = usePathname();
   const locale = useLocale();
   const [isOpen, setIsOpen] = useState(false);
 
   function changeLocale(nextLocale) {
-    // strona podaje adres w innym języku (<link rel="alternate" hreflang>) – np. podstrony
-    // wycieczek z CMS, gdzie końcówka adresu jest inna w każdym języku
+    setIsOpen(false);
+    // strona podaje swój adres w innym języku (<link rel="alternate" hreflang>) – np. podstrony
+    // wycieczek i wpisy z CMS, gdzie końcówka adresu jest inna w każdym języku
     const alternate = document.querySelector(
       `link[rel="alternate"][hreflang="${nextLocale}"]`,
     );
-    if (alternate?.href) {
-      setIsOpen(false);
-      window.location.assign(new URL(alternate.href).pathname);
-      return;
-    }
-
-    // jeśli jesteśmy na wpisie bloga - kieruj na listę bloga w nowym języku
-    // (bo slugi mogą się różnić między językami)
-    if (/^\/blog\/[^/]+/.test(pathname)) {
-      router.replace({ pathname: "/blog" }, { locale: nextLocale });
-    } else {
-      router.replace({ pathname }, { locale: nextLocale });
-    }
-    setIsOpen(false);
+    const target = alternate?.href
+      ? new URL(alternate.href).pathname
+      : getPathname({
+          href: pathname.startsWith("/blog/") ? "/blog" : pathname.includes("[") ? "/" : pathname,
+          locale: nextLocale,
+        });
+    goTo(target, nextLocale);
   }
 
   const localeFlags = {
