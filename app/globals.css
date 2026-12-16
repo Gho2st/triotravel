@@ -151,3 +151,30 @@ a {
   z-index: 9999;
 }
 
+
+/* podstrony wycieczek na telefonie mają na dole pasek rezerwacji – ikona WhatsApp nad nim */
+@media (max-width: 767px) {
+  body:has([data-booking-bar]) .floating-contact {
+    bottom: 5.5rem;
+  }
+}
+
+/* płynne rozwijanie informacji i FAQ (starsze przeglądarki: bez animacji) */
+.toggle {
+  interpolate-size: allow-keywords;
+}
+.toggle::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.3s ease,
+    content-visibility 0.3s allow-discrete;
+}
+.toggle[open]::details-content {
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toggle::details-content {
+    transition: none;
+  }
+}

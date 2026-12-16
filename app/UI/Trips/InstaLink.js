@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 export default function InstaLink() {
   const t = useTranslations("offer.tripslist.rowery-elektryczne");
   return (
-    <div className="flex justify-center mt-10">
+    <div className="flex justify-center">
       <a
         href="https://www.instagram.com/ebike.story/"
         target="_blank"

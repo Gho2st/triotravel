@@ -105,9 +105,7 @@
     ],
     "daily": "Wycieczka odbywa się codziennie.",
     "specificDays": "Wycieczka odbywa się w: {days}.",
-    "noDays": "Brak dostępnych dni na wycieczkę.",
-    "call": "Rezerwacja wyłącznie telefonicznie! Z uwagi na duże zainteresowanie i konieczność potwierdzenia miejsc – nie ma możliwości rezerwacji online.",
-    "kasprowyDaily": "Bilety bez stania w kolejce — codziennie."
+    "call": "Rezerwacja wyłącznie telefoniczna. Ze względu na duże zainteresowanie i konieczność potwierdzenia miejsc nie ma możliwości rezerwacji online."
   },
   "polityka-cookies": {
     "header": "Polityka Cookies",
@@ -301,5 +299,21 @@
       "title": "Nasza Polityka Cookies",
       "description": "Dowiedz się, jak używamy plików cookies na triotravel.pl, aby zapewnić Ci najlepsze doświadczenie, personalizować treści i analizować ruch na stronie. Sprawdź, jak możesz zarządzać ustawieniami cookies!"
     }
+  },
+  "trip": {
+    "from": "od {price}",
+    "days": "Dni wyjazdów",
+    "daily": "Codziennie",
+    "departure": "Godzina wyjazdu",
+    "call": "Zadzwoń i zarezerwuj",
+    "play": "Odtwórz film",
+    "related": "Zobacz też"
+  },
+  "gallery": {
+    "title": "Galeria zdjęć",
+    "enlarge": "Powiększ zdjęcie",
+    "close": "Zamknij",
+    "prev": "Poprzednie zdjęcie",
+    "next": "Następne zdjęcie"
   }
 }

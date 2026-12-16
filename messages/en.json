@@ -105,9 +105,7 @@
     ],
     "daily": "The trip runs daily.",
     "specificDays": "The trip is available on: {days}.",
-    "noDays": "No days available for the trip.",
-    "call": "The trip is available only after a phone inquiry.",
-    "kasprowyDaily": "Skip-the-line tickets available daily."
+    "call": "The trip is available only after a phone inquiry."
   },
   "polityka-cookies": {
     "header": "Cookie Policy",
@@ -301,5 +299,21 @@
       "title": "Our Cookie Policy",
       "description": "Learn how we use cookies on triotravel.pl to provide you with the best experience, personalize content, and analyze website traffic. Check how you can manage your cookie settings!"
     }
+  },
+  "trip": {
+    "from": "from {price}",
+    "days": "Trip days",
+    "daily": "Every day",
+    "departure": "Departure time",
+    "call": "Call to book",
+    "play": "Play video",
+    "related": "You may also like"
+  },
+  "gallery": {
+    "title": "Photo gallery",
+    "enlarge": "Enlarge photo",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo"
   }
 }

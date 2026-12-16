@@ -105,9 +105,7 @@
     ],
     "daily": "A kirándulás minden nap elérhető.",
     "specificDays": "A kirándulás elérhető a következő napokon: {days}.",
-    "noDays": "Nincsenek elérhető napok a kiránduláshoz.",
-    "call": "A kirándulás csak telefonos egyeztetés után érhető el.",
-    "kasprowyDaily": "Sorban állás nélküli jegyek minden nap elérhetők."
+    "call": "A kirándulás csak telefonos egyeztetés után érhető el."
   },
   "polityka-cookies": {
     "header": "Sütikre vonatkozó irányelvek",
@@ -253,7 +251,7 @@
   "cta": {
     "trips": {
       "header": "Foglalj még ma!",
-      "text": "Fedezd fel a felejthetetlen helyeket a Trio Travellel! Különleges élményeket, kényelmes utazást GLsizei: Különleges élményeket, kényelmes utazást és minden lépésnél professzionális gondoskodást garantálunk. Ne várj – a legjobb időpontok gyorsan elfogynak!",
+      "text": "Fedezd fel a felejthetetlen helyeket a Trio Travellel! Különleges élményeket, kényelmes utazást és minden lépésnél professzionális gondoskodást garantálunk. Ne várj – a legjobb időpontok gyorsan elfogynak!",
       "button": "Foglalj most"
     }
   },
@@ -301,5 +299,21 @@
       "title": "Süti szabályzatunk",
       "description": "Tudd meg, hogyan használunk sütiket a triotravel.pl oldalon, hogy a legjobb élményt nyújtsuk, személyre szabjuk a tartalmat és elemezzük a weboldal forgalmát. Nézd meg, hogyan kezelheted a süti beállításokat!"
     }
+  },
+  "trip": {
+    "from": "{price}-tól",
+    "days": "Indulási napok",
+    "daily": "Minden nap",
+    "departure": "Indulás időpontja",
+    "call": "Foglalás telefonon",
+    "play": "Videó lejátszása",
+    "related": "Ez is érdekelheti"
+  },
+  "gallery": {
+    "title": "Képgaléria",
+    "enlarge": "Kép nagyítása",
+    "close": "Bezárás",
+    "prev": "Előző kép",
+    "next": "Következő kép"
   }
 }

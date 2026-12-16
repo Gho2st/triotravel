@@ -22,7 +22,7 @@ export async function CompanyPhone() {
 // widżet sprzedaży Droplabs (rezerwacja online)
 export function Droplabs() {
   return (
-    <div className="mt-16 md:w-3/4 mx-auto">
+    <div className="md:w-3/4 mx-auto">
       <iframe
         id="dl-widget"
         style={{

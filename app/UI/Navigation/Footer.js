@@ -218,7 +218,7 @@ export default function Footer({ company = {} }) {
         <a
           href={`https://wa.me/${whatsapp}`}
           aria-label="Napisz na WhatsApp"
-          className="
+          className="floating-contact
             fixed bottom-5 right-5 lg:bottom-10 lg:right-8
             z-30
             bg-[#25D366] hover:bg-[#1ea851]

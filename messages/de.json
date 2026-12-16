@@ -3,7 +3,7 @@
     "links": {
       "link1": "Ausflüge",
       "link2": "Schlittenfahrten",
-      "link3": "Kasprov Wierch Tickets",
+      "link3": "Kasprowy Wierch Tickets",
       "link4": "Transport",
       "link5": "Partner",
       "link6": "Kontakt",
@@ -105,9 +105,7 @@
     ],
     "daily": "Die Reise findet täglich statt.",
     "specificDays": "Die Reise findet statt an: {days}.",
-    "noDays": "Keine verfügbaren Tage für die Reise.",
-    "call": "Reservierung ausschließlich telefonisch! Aufgrund großer Nachfrage und Notwendigkeit der Platzbestätigung – Online-Reservierung nicht möglich.",
-    "kasprowyDaily": "Tickets ohne Anstehen — täglich."
+    "call": "Reservierung ausschließlich telefonisch! Aufgrund großer Nachfrage und Notwendigkeit der Platzbestätigung – Online-Reservierung nicht möglich."
   },
   "polityka-cookies": {
     "header": "Cookie-Richtlinie",
@@ -301,5 +299,21 @@
       "title": "Unsere Cookie-Richtlinie",
       "description": "Erfahren Sie, wie wir Cookies auf triotravel.pl verwenden, um Ihnen das beste Erlebnis zu bieten, Inhalte zu personalisieren und den Datenverkehr auf der Website zu analysieren. Sehen Sie, wie Sie die Cookie-Einstellungen verwalten können!"
     }
+  },
+  "trip": {
+    "from": "ab {price}",
+    "days": "Ausflugstage",
+    "daily": "Täglich",
+    "departure": "Abfahrtszeit",
+    "call": "Anrufen und buchen",
+    "play": "Video abspielen",
+    "related": "Das könnte Ihnen auch gefallen"
+  },
+  "gallery": {
+    "title": "Fotogalerie",
+    "enlarge": "Foto vergrößern",
+    "close": "Schließen",
+    "prev": "Vorheriges Foto",
+    "next": "Nächstes Foto"
   }
 }

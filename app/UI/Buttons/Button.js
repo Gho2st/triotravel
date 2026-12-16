@@ -13,7 +13,6 @@ export default function Button({
   2xl:text-lg 
   rounded-2xl 
   font-medium 
-  // whitespace-nowrap 
   inline-flex                
   justify-center 
   items-center 

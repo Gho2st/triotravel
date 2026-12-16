@@ -105,9 +105,7 @@
     ],
     "daily": "La excursión se realiza diariamente.",
     "specificDays": "La excursión se realiza los: {days}.",
-    "noDays": "No hay días disponibles para la excursión.",
-    "call": "¡Reserva solo telefónica! Debido al gran interés y necesidad de confirmar lugares – no hay posibilidad de reserva online.",
-    "kasprowyDaily": "Entradas sin hacer cola — diariamente."
+    "call": "¡Reserva solo telefónica! Debido al gran interés y necesidad de confirmar lugares – no hay posibilidad de reserva online."
   },
   "polityka-cookies": {
     "header": "Política de Cookies",
@@ -301,5 +299,21 @@
       "title": "Nuestra Política de Cookies",
       "description": "Descubre cómo usamos cookies en triotravel.pl para ofrecerte la mejor experiencia, personalizar contenido y analizar tráfico en la página. ¡Descubre cómo puedes gestionar configuraciones de cookies!"
     }
+  },
+  "trip": {
+    "from": "desde {price}",
+    "days": "Días de salida",
+    "daily": "Todos los días",
+    "departure": "Hora de salida",
+    "call": "Llama para reservar",
+    "play": "Reproducir vídeo",
+    "related": "También te puede interesar"
+  },
+  "gallery": {
+    "title": "Galería de fotos",
+    "enlarge": "Ampliar foto",
+    "close": "Cerrar",
+    "prev": "Foto anterior",
+    "next": "Foto siguiente"
   }
 }

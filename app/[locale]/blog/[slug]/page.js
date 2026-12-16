@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { draftMode } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { redirectPath } from "@/lib/metadata";
 import { getAllPosts, getLatestPosts as latestPosts, getPostSlugs, resolvePost } from "@/lib/blog";
 
 // Wpis bloga – treść z CMS (/admin → Blog). Nowe wpisy działają od razu (dynamicParams).
@@ -74,7 +75,7 @@ export default async function BlogPostPage({ params }) {
   const { post, redirectSlug } = await loadPost(slug, currentLocale);
   const prefix = currentLocale === "pl" ? "" : `/${currentLocale}`;
   // adres z innego języka -> właściwy adres wpisu w tym języku
-  if (redirectSlug) permanentRedirect(`${prefix}/blog/${redirectSlug}`);
+  if (redirectSlug) permanentRedirect(redirectPath(`${prefix}/blog/${redirectSlug}`));
   if (!post) notFound();
 
   const latest = await latestPosts(post.id, currentLocale);

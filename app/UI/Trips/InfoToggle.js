@@ -1,29 +1,18 @@
-"use client";
+import { ChevronDown } from "lucide-react";
 
-import { useState } from "react";
-import ClickButton from "@/app/UI/Buttons/ClickButton";
-
-// Przycisk rozwijający dodatkowe informacje o wycieczce
-// (np. "Warunki uczestnictwa", "Co zabrać"). Treść podajesz jako children:
-//
-//   <InfoToggle label={t("buttons.header")}>
-//     <ul className="text-lg mt-10">...</ul>
-//   </InfoToggle>
-export default function InfoToggle({ label, children }) {
-  const [open, setOpen] = useState(false);
-
+// Rozwijane informacje o wycieczce (np. „Warunki uczestnictwa”, „Co zabrać”).
+// Zwykłe <details> – działa bez JavaScriptu, a treść widzą też wyszukiwarki.
+export default function InfoToggle({ label, children, className = "" }) {
   return (
-    <>
-      <div className="flex justify-center mt-16">
-        <ClickButton
-          onClick={() => setOpen((prev) => !prev)}
-          text={label}
-          bgColor={open ? "bg-blue-700" : "bg-customBlue"}
+    <details className={`toggle group rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 ${className}`}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 md:px-6 md:py-5 font-semibold text-slate-900 md:text-lg hover:text-customBlue [&::-webkit-details-marker]:hidden">
+        {label}
+        <ChevronDown
+          className="h-5 w-5 shrink-0 text-customBlue transition-transform duration-300 group-open:rotate-180"
+          aria-hidden="true"
         />
-      </div>
-      {open && (
-        <div className="text-center mt-10 md:w-3/4 mx-auto">{children}</div>
-      )}
-    </>
+      </summary>
+      <div className="px-5 pb-5 md:px-6 md:pb-6 leading-relaxed text-slate-700">{children}</div>
+    </details>
   );
 }

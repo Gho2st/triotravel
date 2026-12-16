@@ -25,5 +25,10 @@ export default async function Oferta({ params }) {
   const { locale, page } = await load(params);
   const pdf = locale === "pl" ? page?.pdfPl : page?.pdfOther || page?.pdfPl;
   if (!pdf?.url) notFound();
-  return <FlipBook file={pdf.url} />;
+  return (
+    <>
+      <h1 className="sr-only">{page.heading}</h1>
+      <FlipBook file={pdf.url} />
+    </>
+  );
 }

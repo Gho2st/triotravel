@@ -41,9 +41,11 @@ import Slovakia from "@/app/UI/Slovakia";
 import Majer from "@/app/UI/Majer";
 import FunFact from "@/app/UI/FunFact";
 import TatryZakopane from "@/app/UI/TatryZakopane";
-import FormattedText, { formattedToHtml } from "./FormattedText";
+import SectionTitle from "@/app/UI/SectionTitle";
+import FormattedText from "./FormattedText";
 import { CompanyPhone, Droplabs } from "@/app/UI/Pages/Widgets";
 import { hasText } from "@/lib/richtext";
+import { isLongList } from "@/lib/trip-facts";
 
 // Sekcje podstrony wycieczki z CMS (Wycieczki → Podstrona → Sekcje strony).
 // Definicje pól: cms/blocks/index.js
@@ -103,93 +105,96 @@ function SectionLink({ href, className, children }) {
 
 function TextImage({ block }) {
   const imageLeft = block.imagePosition === "left";
+  const hasImage = Boolean(block.image?.url);
   return (
-    <div className="py-4 md:py-10 my-16 bg-gray-50">
-      <div className="mx-auto px-4 md:px-10 grid lg:grid-cols-2 gap-10 items-center">
-        <div className={imageLeft ? "order-2" : "order-2 lg:order-1"}>
-          {block.heading && (
-            <h2 className="text-2xl xl:text-3xl font-semibold mb-4">{block.heading}</h2>
-          )}
-          {hasText(block.text) && (
-            <p className="text-sm xl:text-base mb-4">
-              <FormattedText text={block.text} />
-            </p>
-          )}
-          {block.listHeading && (
-            <h3 className="text-xl font-medium mt-6 mb-3">{block.listHeading}</h3>
-          )}
-          {block.items?.length > 0 && (
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6 text-sm sm:text-base text-gray-700">
-              {block.items.map((item) => {
-                const [Icon, color] = ICONS[item.icon] ?? ICONS.check;
-                return (
-                  <li key={item.id} className="flex items-start gap-3">
-                    <Icon className={`${color} w-5 h-5 flex-shrink-0 mt-0.5`} />
-                    <span>{item.text}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          {block.buttons?.length > 0 && (
-            <div className="mt-6 flex flex-wrap gap-4">
-              {block.buttons.map((b, i) => (
-                <SectionLink
-                  key={b.id}
-                  href={b.link}
-                  className={
-                    i === 0
-                      ? "px-5 py-3 bg-red-500 text-white rounded-xl hover:bg-red-600 transition"
-                      : "px-5 py-3 border rounded-xl hover:bg-gray-50 transition flex items-center gap-2"
-                  }
-                >
-                  {b.label}
-                </SectionLink>
-              ))}
-            </div>
-          )}
-        </div>
-        {block.image?.url && (
-          <div className={`relative rounded-2xl overflow-hidden shadow-lg ${imageLeft ? "order-1" : "order-1 lg:order-2"}`}>
-            <Image
-              src={block.image.url}
-              alt={block.image.alt ?? ""}
-              className="w-full h-full object-cover"
-              width={block.image.width ?? 1200}
-              height={block.image.height ?? 800}
-            />
-            {block.imageCaption && (
-              <span className="absolute bottom-4 left-4 bg-black/60 text-white px-3 py-1 rounded-lg text-sm flex items-center gap-2">
-                <MapPin className="w-4 h-4" /> {block.imageCaption}
-              </span>
-            )}
+    <div className={`grid items-center gap-8 lg:gap-12 ${hasImage ? "lg:grid-cols-2" : ""}`}>
+      <div className={`order-2 ${imageLeft ? "" : "lg:order-1"}`}>
+        {block.heading && (
+          <h2 className="text-2xl md:text-3xl font-bold text-balance text-slate-900">{block.heading}</h2>
+        )}
+        {hasText(block.text) && (
+          <p className="mt-4 leading-relaxed text-slate-700">
+            <FormattedText text={block.text} />
+          </p>
+        )}
+        {block.listHeading && (
+          <h3 className="mt-6 text-lg font-semibold text-slate-900">{block.listHeading}</h3>
+        )}
+        {block.items?.length > 0 && (
+          <ul className="mt-4 grid gap-x-6 gap-y-3 text-slate-700 sm:grid-cols-2">
+            {block.items.map((item) => {
+              const [Icon, color] = ICONS[item.icon] ?? ICONS.check;
+              return (
+                <li key={item.id} className="flex items-start gap-3">
+                  <Icon className={`${color} mt-0.5 h-5 w-5 shrink-0`} aria-hidden="true" />
+                  <span>{item.text}</span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {block.buttons?.length > 0 && (
+          <div className="mt-7 flex flex-wrap gap-3">
+            {block.buttons.map((b, i) => (
+              <SectionLink
+                key={b.id}
+                href={b.link}
+                className={
+                  i === 0
+                    ? "rounded-xl bg-customBlue px-5 py-3 font-semibold text-white transition hover:bg-[#00446d]"
+                    : "rounded-xl bg-white px-5 py-3 font-semibold text-customBlue ring-1 ring-slate-300 transition hover:ring-[#005588]"
+                }
+              >
+                {b.label}
+              </SectionLink>
+            ))}
           </div>
         )}
       </div>
+      {hasImage && (
+        <div
+          className={`relative order-1 aspect-[4/3] overflow-hidden rounded-3xl bg-slate-200 ${imageLeft ? "" : "lg:order-2"}`}
+        >
+          <Image
+            src={block.image.url}
+            alt={block.image.alt ?? ""}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
+          />
+          {block.imageCaption && (
+            <span className="absolute bottom-4 start-4 flex items-center gap-2 rounded-lg bg-black/60 px-3 py-1 text-sm text-white">
+              <MapPin className="h-4 w-4" aria-hidden="true" /> {block.imageCaption}
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }
 
+const WHY_COLS = { 1: "", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3" };
+
 function Why({ block }) {
+  const items = block.items ?? [];
   return (
-    <div className="flex py-16 flex-col justify-center items-center text-center">
-      <h3 className="text-3xl font-semibold text-gray-900">{block.heading}</h3>
-      <div className="mt-16">
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {block.items?.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-col items-center bg-blue-50 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow"
-            >
-              <CheckCircle className="w-8 h-8 text-blue-500 mb-4" />
-              <p className="text-lg text-gray-800">{item.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <section>
+      {block.heading && <SectionTitle className="mb-8">{block.heading}</SectionTitle>}
+      <ul className={`grid gap-4 ${WHY_COLS[items.length] ?? "sm:grid-cols-2 lg:grid-cols-4"}`}>
+        {items.map((item) => (
+          <li key={item.id} className="rounded-2xl bg-slate-50 p-5 md:p-6">
+            <CheckCircle className="mb-3 h-7 w-7 text-customRed" aria-hidden="true" />
+            <p className="font-medium text-slate-800">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
+
+// odstępy między sekcjami (wspólne dla podstron wycieczek i stałych stron)
+export const BLOCK_STACK =
+  "space-y-14 md:space-y-20 [&>.block-heading+*]:!mt-8 [&>.block-text+.block-text]:!mt-6 [&>.block-text+.block-buttons]:!mt-8";
 
 export function Block({ block, anchor }) {
   switch (block.blockType) {
@@ -198,21 +203,20 @@ export function Block({ block, anchor }) {
 
     case "list":
       return (
-        <div className="mt-16">
-          <BackgroundList
-            title={block.title}
-            items={(block.items ?? []).map((item) => <FormattedText key={item.id} text={item.text} />)}
-            text={hasText(block.note) ? <FormattedText text={block.note} /> : undefined}
-          />
-        </div>
+        <BackgroundList
+          title={block.title}
+          items={(block.items ?? []).map((item) => <FormattedText key={item.id} text={item.text} />)}
+          text={hasText(block.note) ? <FormattedText text={block.note} /> : undefined}
+          long={isLongList(block.items)}
+        />
       );
 
     case "prices":
       return (
-        <div className="mt-16" id={anchor ? "szczegoly-wycieczki" : undefined}>
+        <div className="scroll-mt-28" id={anchor ? "szczegoly-wycieczki" : undefined}>
           <Table
-            headers={block.col3 ? [block.col1, block.col2, block.col3] : [block.col1, block.col2]}
-            rows={(block.rows ?? []).map((r) => (block.col3 ? [r.label, r.price, r.price2] : [r.label, r.price]))}
+            headers={[block.col1, block.col2, ...(block.col3 ? [block.col3] : [])]}
+            rows={block.rows ?? []}
             text={hasText(block.note) ? <FormattedText text={block.note} /> : undefined}
           />
         </div>
@@ -220,10 +224,10 @@ export function Block({ block, anchor }) {
 
     case "program":
       return (
-        <div id={anchor ? "szczegoly-wycieczki" : undefined}>
+        <div className="scroll-mt-28" id={anchor ? "szczegoly-wycieczki" : undefined}>
           <TripProgram
             title={block.title}
-            items={(block.items ?? []).map((i) => (i.time ? `${i.time} - ${i.text}` : i.text))}
+            items={block.items ?? []}
             info={hasText(block.info) ? <FormattedText text={block.info} /> : undefined}
           />
         </div>
@@ -234,16 +238,15 @@ export function Block({ block, anchor }) {
         <TripTime
           {...(block.days?.length > 0 && { availableDays: block.days })}
           showCallInfo={Boolean(block.showCallInfo)}
-          details={Boolean(block.details)}
           description={block.note || undefined}
         />
       );
 
     case "toggle":
       return (
-        <InfoToggle label={block.label}>
+        <InfoToggle label={block.label} className="max-w-3xl mx-auto">
           {block.items?.length > 1 ? (
-            <ul className="text-lg mt-10">
+            <ul className="list-disc space-y-2 ps-5">
               {block.items.map((item) => (
                 <li key={item.id}>
                   <FormattedText text={item.text} />
@@ -251,59 +254,38 @@ export function Block({ block, anchor }) {
               ))}
             </ul>
           ) : (
-            <p className="text-lg mt-10">
-              <FormattedText text={block.items?.[0]?.text} />
-            </p>
+            <FormattedText text={block.items?.[0]?.text} />
           )}
         </InfoToggle>
       );
 
     case "faq":
-      return (
-        <FAQSection
-          faq={{
-            header: block.heading,
-            text: hasText(block.intro) ? formattedToHtml(block.intro) : "",
-            list: Object.fromEntries(
-              (block.items ?? []).map((item, i) => [
-                String(i + 1),
-                { header: item.question, text: formattedToHtml(item.answer ?? "") },
-              ]),
-            ),
-          }}
-        />
-      );
+      return <FAQSection heading={block.heading} intro={block.intro} items={block.items ?? []} />;
 
     case "why":
       return <Why block={block} />;
 
     case "heading":
       return (
-        <div className="mt-20 text-center">
-          {block.title && (
-            <h3 className="text-xl xl:text-2xl md:w-3/4 mx-auto mb-10 font-semibold">{block.title}</h3>
-          )}
-          {block.subtitle && <h4 className="mb-10 text-lg font-medium">{block.subtitle}</h4>}
+        <div className="block-heading mx-auto max-w-3xl text-center">
+          {block.title && <h2 className="text-xl md:text-2xl font-semibold text-slate-900">{block.title}</h2>}
+          {block.subtitle && <p className="mt-3 text-slate-600 md:text-lg">{block.subtitle}</p>}
         </div>
       );
 
     case "checklist":
-      return (
-        <div className="text-center">
-          <CheckList title={block.title} items={(block.items ?? []).map((i) => i.text)} />
-        </div>
-      );
+      return <CheckList title={block.title} items={(block.items ?? []).map((i) => i.text)} />;
 
     case "text":
       return (
-        <p className="mt-8 text-center md:w-3/4 mx-auto xl:text-xl">
+        <p className="block-text mx-auto max-w-3xl leading-relaxed text-slate-700 md:text-lg">
           <FormattedText text={block.text} />
         </p>
       );
 
     case "buttons":
       return (
-        <div className="flex flex-wrap gap-4 justify-center mt-10">
+        <div className="block-buttons flex flex-wrap justify-center gap-4">
           {block.items?.map((b) => (
             <Button key={b.id} text={b.label} link={b.link} />
           ))}

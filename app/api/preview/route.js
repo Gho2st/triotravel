@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { routing } from "@/i18n/routing";
-import { localizedPath } from "@/lib/metadata";
+import { localizedPath, redirectPath } from "@/lib/metadata";
 import { STATIC_PAGES } from "@/lib/pages";
 
 // Podgląd z panelu CMS (przycisk „Podgląd”): włącza tryb wersji roboczych i przenosi na stronę.
@@ -23,7 +23,7 @@ export async function GET(request) {
   const draft = await draftMode();
   if (searchParams.get("exit")) {
     draft.disable();
-    redirect(path);
+    redirect(redirectPath(path));
   }
 
   const payload = await getPayload({ config });
@@ -33,5 +33,5 @@ export async function GET(request) {
   }
 
   draft.enable();
-  redirect(path);
+  redirect(redirectPath(path));
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Gallery from "@/app/UI/Slider";
+import Gallery from "@/app/UI/Gallery";
 import Button from "@/app/UI/Buttons/Button";
-import { Block, ICONS } from "@/app/UI/Trips/TripBlocks";
+import { BLOCK_STACK, Block, ICONS } from "@/app/UI/Trips/TripBlocks";
 import FormattedText from "@/app/UI/Trips/FormattedText";
 import TabsClient from "./TabsClient";
 import {
@@ -286,7 +286,10 @@ export default function PageBlocks({ blocks = [], locale }) {
     g.full ? (
       <PageBlock key={g.blocks[0].id ?? i} block={g.blocks[0]} locale={locale} />
     ) : (
-      <section key={g.blocks[0].id ?? i} className="px-6 md:px-20 xl:px-32 2xl:px-44 py-16 md:py-20 2xl:py-24">
+      <section
+        key={g.blocks[0].id ?? i}
+        className={`mx-auto max-w-6xl px-6 py-12 md:px-10 md:py-16 ${BLOCK_STACK}`}
+      >
         {g.blocks.map((b, j) => (
           <PageBlock key={b.id ?? j} block={b} locale={locale} />
         ))}

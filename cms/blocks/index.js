@@ -177,7 +177,7 @@ const Prices = {
       labels: { singular: "Wiersz", plural: "Wiersze" },
       admin: {
         description:
-          "Np. „Bilet normalny” – „100 PLN”. Wiersz z pustą nazwą = nagłówek sekcji (np. „Dodatkowo płatne”).",
+          "Np. „Bilet normalny” – „100 PLN”. Wiersz z pustą nazwą = nagłówek sekcji (np. „Dodatkowo płatne”). Cena z pierwszego wiersza pokazuje się też u góry strony, obok przycisku rezerwacji.",
       },
       fields: [
         {
@@ -230,10 +230,10 @@ const Days = {
       label: "Dni, w które odbywa się wycieczka",
       hasMany: true,
       options: DAYS,
-      admin: { description: "Puste = codziennie." },
+      admin: { description: "Puste = codziennie. Dni pokazują się też u góry strony." },
     },
-    { name: "showCallInfo", type: "checkbox", label: "Pokaż informację „zadzwoń, aby ustalić termin”" },
-    { name: "details", type: "checkbox", label: "Pokaż dodatkowe szczegóły" },
+    { name: "showCallInfo", type: "checkbox", label: "Rezerwacja tylko telefoniczna (na stronie przycisk „Zadzwoń” zamiast „Zarezerwuj”)" },
+    { name: "details", type: "checkbox", admin: { hidden: true } }, // nieużywane – zostaje, żeby nie zmieniać bazy
     text("note", "Własny opis pod dniami (opcjonalnie)", {
       admin: { description: "Puste = opis automatyczny, np. „Wycieczka odbywa się codziennie”." },
     }),

@@ -5,7 +5,7 @@ import { isLexical, markupToLexical } from "@/lib/richtext";
 // Tekst z edytora CMS (pogrubienie, kursywa, linki, nowe linie, akapity).
 // Renderowany wewnątrz <p>, więc akapity rozdziela podwójne <br>.
 
-const LINK_CLASS = "text-blue-600 underline";
+const LINK_CLASS = "text-customBlue underline";
 
 function TextLink({ url = "", children }) {
   if (url.startsWith("/")) {
@@ -59,28 +59,4 @@ export default function FormattedText({ text }) {
       {renderNodes(p.children)}
     </Fragment>
   ));
-}
-
-// To samo jako HTML (dla komponentów, które przyjmują HTML, np. FAQ)
-export function formattedToHtml(text) {
-  const doc = toLexical(text);
-  if (!doc) return "";
-  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const html = (nodes = []) =>
-    nodes
-      .map((n) => {
-        if (n.type === "linebreak") return "<br>";
-        if (n.type === "link" || n.type === "autolink") {
-          return `<a href="${esc(n.fields?.url ?? "")}" class="${LINK_CLASS}">${html(n.children)}</a>`;
-        }
-        if (n.type === "text") {
-          let s = esc(n.text);
-          if (n.format & 2) s = `<em>${s}</em>`;
-          if (n.format & 1) s = `<strong>${s}</strong>`;
-          return s;
-        }
-        return html(n.children);
-      })
-      .join("");
-  return doc.root.children.map((p) => html(p.children)).join("<br><br>");
 }

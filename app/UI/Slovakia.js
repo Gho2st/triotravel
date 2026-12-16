@@ -4,8 +4,8 @@ import Image from "next/image";
 export default function Slovakia() {
   const t = useTranslations("slovakia");
   return (
-    <div className="flex justify-center items-center my-16">
-      <div className="flex items-center gap-5 p-5 bg-gray-100 rounded-lg max-w-md">
+    <div className="flex justify-center items-center">
+      <div className="flex items-center gap-5 p-5 bg-slate-50 rounded-2xl max-w-md">
         {/* Mapa Słowacji z pliku SVG */}
         <Image
           src="/slovakia.svg"
