@@ -6,6 +6,7 @@ import { FaInstagram } from "react-icons/fa6";
 import { FaFacebook } from "react-icons/fa";
 import { IoMail } from "react-icons/io5";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { imageVariant, photoBackground } from "@/lib/images";
 
 // slides – slajdy z CMS („Strona główna → Slajdy”), już przefiltrowane wg sezonu i z gotowymi
 // adresami: [{ background, text, link }]; company – „Dane firmy” (ikony social media).
@@ -18,7 +19,7 @@ export default function Hero({ slides = [], company = {} }) {
   useEffect(() => {
     slides.forEach((slide) => {
       const img = new Image();
-      img.src = slide.background;
+      img.src = window.innerWidth < 768 ? imageVariant(slide.background, 1200) : slide.background;
     });
   }, [slides]);
 
@@ -71,16 +72,12 @@ export default function Hero({ slides = [], company = {} }) {
       <AnimatePresence>
         <motion.div
           key={slides[currentSlide].background}
-          className="absolute inset-0 z-0"
+          className="photo-bg absolute inset-0 z-0"
           variants={backgroundTransition}
           initial={currentSlide === 0 ? false : "initial"} // brak animacji na pierwszym slajdzie
           animate="animate"
           exit="exit"
-          style={{
-            backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url(${slides[currentSlide].background})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
+          style={photoBackground(slides[currentSlide].background, 0.3)}
         />
       </AnimatePresence>
 

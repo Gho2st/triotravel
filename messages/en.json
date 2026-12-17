@@ -242,7 +242,8 @@
       "header": "Featured",
       "button": "Read more...",
       "error": "No available articles"
-    }
+    },
+    "metaDescription": "Tips from a local Zakopane travel agency: trails, Kasprowy, Morskie Oko, thermal baths, Dunajec rafting and ideas for families and couples."
   },
   "hero": {
     "button": "View",
@@ -288,7 +289,7 @@
   },
   "metadata": {
     "homepage": {
-      "title": "Zakopane Travel Agency: Trips, Sleigh Rides, Rafting - Trio Travel",
+      "title": "Zakopane Travel Agency: Trips, Sleigh Rides | Trio Travel",
       "description": "Trio Travel Agency offers one-day trips, sleigh rides, Dunajec River rafting, and passenger transport in Zakopane. We warmly invite you to explore our offer."
     },
     "kontakt": {
@@ -297,7 +298,7 @@
     },
     "polityka-cookies": {
       "title": "Our Cookie Policy",
-      "description": "Learn how we use cookies on triotravel.pl to provide you with the best experience, personalize content, and analyze website traffic. Check how you can manage your cookie settings!"
+      "description": "How we use cookies on triotravel.pl and how you can manage your cookie settings."
     }
   },
   "trip": {

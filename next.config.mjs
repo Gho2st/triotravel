@@ -8,7 +8,12 @@ const nextConfig = {
   // cache danych z CMS (lib/cms-cache.js): każde wdrożenie zaczyna od świeżych danych
   env: { CMS_CACHE_KEY: process.env.VERCEL_DEPLOYMENT_ID || String(Date.now()) },
   images: {
-    unoptimized: true,
+    // gotowe mniejsze kopie zdjęć z CMS zamiast płatnej optymalizacji Vercela (lib/images.js);
+    // największa szerokość = oryginał
+    loader: "custom",
+    loaderFile: "./lib/image-loader.js",
+    deviceSizes: [640, 1200, 2000],
+    imageSizes: [],
   },
   async redirects() {
     return [

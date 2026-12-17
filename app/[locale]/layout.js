@@ -21,17 +21,6 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export const metadata = {
-  openGraph: {
-    type: "website",
-    url: "https://triotravel.pl/",
-    title: "Biuro Podróży Zakopane - TrioTravel",
-    description:
-      "Wycieczki jednodniowe z Zakopanego do Słowacji i nie tylko! Spływ Dunajcem, Kasprowy, kuligi, zamki. Odkrywaj Tatry z Trio Travel - rezerwuj online.",
-    images: "https://triotravel.pl/opengraph-image.png",
-  },
-};
-
 export default async function LocaleLayout({ children, params }) {
   const { locale } = await params;
 

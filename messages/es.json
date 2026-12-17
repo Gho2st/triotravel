@@ -242,7 +242,8 @@
       "header": "Destacados",
       "button": "Leer más...",
       "error": "No hay artículos disponibles"
-    }
+    },
+    "metaDescription": "Consejos de una agencia local de Zakopane: rutas, Kasprowy, Morskie Oko, termas, descenso del Dunajec e ideas para familias y parejas."
   },
   "hero": {
     "button": "Ver",
@@ -288,8 +289,8 @@
   },
   "metadata": {
     "homepage": {
-      "title": "Agencia de Viajes Zakopane: Excursiones, Paseos en Trineo, Descenso - Trio Travel",
-      "description": "¡Excursiones de un día desde Zakopane a Eslovaquia y más! Descenso del Dunajec, Kasprowy, paseos en trineo, castillos. Descubre los Tatras con Trio Travel - reserva online."
+      "title": "Agencia de viajes en Zakopane: excursiones | Trio Travel",
+      "description": "Excursiones de un día desde Zakopane a Eslovaquia y más: descenso del Dunajec, Kasprowy, paseos en trineo y castillos. Reserva online con Trio Travel."
     },
     "kontakt": {
       "title": "Contacto Trio Travel Zakopane - Llama o Escribe",
@@ -297,7 +298,7 @@
     },
     "polityka-cookies": {
       "title": "Nuestra Política de Cookies",
-      "description": "Descubre cómo usamos cookies en triotravel.pl para ofrecerte la mejor experiencia, personalizar contenido y analizar tráfico en la página. ¡Descubre cómo puedes gestionar configuraciones de cookies!"
+      "description": "Cómo usamos las cookies en triotravel.pl y cómo puedes cambiar su configuración."
     }
   },
   "trip": {

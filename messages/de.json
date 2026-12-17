@@ -242,7 +242,8 @@
       "header": "Ausgewählte",
       "button": "Mehr lesen...",
       "error": "Keine verfügbaren Artikel"
-    }
+    },
+    "metaDescription": "Tipps vom lokalen Reisebüro in Zakopane: Wanderwege, Kasprowy, Morskie Oko, Thermalbäder, Dunajec-Floßfahrt und Ideen für Familien und Paare."
   },
   "hero": {
     "button": "Ansehen",
@@ -288,8 +289,8 @@
   },
   "metadata": {
     "homepage": {
-      "title": "Reisebüro Zakopane: Ausflüge, Schlittenfahrten, Floßfahrt - Trio Travel",
-      "description": "Tagesausflüge ab Zakopane in die Slowakei und mehr! Dunajec-Floßfahrt, Kasprowy, Schlittenfahrten, Burgen. Entdecken Sie die Tatra mit Trio Travel - buchen Sie online."
+      "title": "Reisebüro Zakopane: Ausflüge, Schlittenfahrten | Trio Travel",
+      "description": "Tagesausflüge ab Zakopane in die Slowakei und mehr: Dunajec-Floßfahrt, Kasprowy, Schlittenfahrten, Burgen. Mit Trio Travel online buchen."
     },
     "kontakt": {
       "title": "Kontakt Trio Travel Zakopane - Rufen Sie an oder schreiben Sie",
@@ -297,7 +298,7 @@
     },
     "polityka-cookies": {
       "title": "Unsere Cookie-Richtlinie",
-      "description": "Erfahren Sie, wie wir Cookies auf triotravel.pl verwenden, um Ihnen das beste Erlebnis zu bieten, Inhalte zu personalisieren und den Datenverkehr auf der Website zu analysieren. Sehen Sie, wie Sie die Cookie-Einstellungen verwalten können!"
+      "description": "Wie wir Cookies auf triotravel.pl verwenden und wie Sie Ihre Cookie-Einstellungen ändern können."
     }
   },
   "trip": {

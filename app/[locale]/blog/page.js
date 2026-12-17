@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getPostsPage } from "@/lib/blog";
+import { localizedPath, pageMetadata } from "@/lib/metadata";
 
 const PER_PAGE = 6;
 
@@ -12,28 +13,12 @@ export async function generateMetadata({ params }) {
 
   const t = await getTranslations({ locale: currentLocale, namespace: "blog" });
 
-  const canonical = currentLocale === "pl" ? "/blog" : `/${currentLocale}/blog`;
-
-  const languages = {
-    "x-default": "/blog",
-    pl: "/blog",
-    en: "/en/blog",
-    de: "/de/blog",
-    ar: "/ar/blog",
-    hu: "/hu/blog",
-    es: "/es/blog",
-  };
-
-  return {
+  return pageMetadata({
+    locale: currentLocale,
+    pathFor: (l) => localizedPath("/blog", l),
     title: `${t("header")} | TrioTravel`,
-    description: t("text"),
-    openGraph: {
-      title: `${t("header")} | TrioTravel`,
-      description: t("text"),
-      type: "website",
-    },
-    alternates: { canonical, languages },
-  };
+    description: t("metaDescription"),
+  });
 }
 
 // lista wpisów z CMS (/admin → Blog), od najnowszego

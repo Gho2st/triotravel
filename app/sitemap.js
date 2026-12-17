@@ -1,68 +1,34 @@
 import { routing } from "@/i18n/routing";
-import { localizedPath } from "@/lib/metadata";
-import { getAllTripPages } from "@/lib/cms";
+import { languageUrls, localizedPath, withLocale } from "@/lib/metadata";
+import { STATIC_PAGES } from "@/lib/pages";
+import { getAllTripPages, getPageDates } from "@/lib/cms";
 import { getAllPosts } from "@/lib/blog";
-
-const baseUrl = `https://${process.env.SITE_DOMAIN}`;
 
 export const revalidate = 86400; // 24h — bez tego sitemapa zamarza na buildzie
 
+// Każda wersja językowa strony to osobny wpis; lastModified tylko wtedy, gdy znamy datę zmiany
+// (zmyślona data uczy Google, żeby ją ignorował).
+function entries(pathFor, updatedAt) {
+  const languages = languageUrls(pathFor);
+  return routing.locales.map((locale) => ({
+    url: languages[locale],
+    ...(updatedAt && { lastModified: new Date(updatedAt) }),
+    alternates: { languages },
+  }));
+}
+
 export default async function sitemap() {
-  const posts = await getAllPosts(); // blog z CMS, od najnowszego
+  const [trips, posts, pageDates] = await Promise.all([getAllTripPages(), getAllPosts(), getPageDates()]);
+  const keys = Object.fromEntries(Object.entries(STATIC_PAGES).map(([key, path]) => [path, key]));
 
-  const postUrl = (locale, slug) =>
-    locale === routing.defaultLocale
-      ? `${baseUrl}/blog/${slug}`
-      : `${baseUrl}/${locale}/blog/${slug}`;
-
-  const blogPostEntries = posts.flatMap((post) => {
-    const languages = {};
-    routing.locales.forEach((locale) => {
-      languages[locale] = postUrl(locale, post.slugs[locale]);
-    });
-    languages["x-default"] = languages[routing.defaultLocale];
-
-    // każde tłumaczenie = osobny URL w sitemapie
-    return routing.locales.map((locale) => ({
-      url: languages[locale],
-      lastModified: new Date(post.updatedAt ?? post.publishedAt ?? Date.now()),
-      alternates: { languages },
-    }));
-  });
-
-  // Strony statyczne – generowane z i18n/routing.js (każda ścieżka we wszystkich językach);
-  // wzorce z [slug] (np. podstrony wycieczek) są dodawane niżej z CMS
-  const pageEntries = Object.keys(routing.pathnames)
-    .filter((pathKey) => !pathKey.includes("["))
-    .map((pathKey) => {
-      const languages = {
-        "x-default": `${baseUrl}${localizedPath(pathKey, routing.defaultLocale)}`,
-      };
-      routing.locales.forEach((locale) => {
-        languages[locale] = `${baseUrl}${localizedPath(pathKey, locale)}`;
-      });
-
-      return {
-        url: languages[routing.defaultLocale],
-        lastModified: new Date(),
-        alternates: { languages },
-      };
-    });
-
-  // Podstrony wycieczek z CMS
-  const withLocale = (locale, path) =>
-    locale === routing.defaultLocale ? path : `/${locale}${path}`;
-  const tripEntries = (await getAllTripPages()).map((trip) => {
-    const languages = { "x-default": `${baseUrl}${trip.paths[routing.defaultLocale]}` };
-    routing.locales.forEach((locale) => {
-      languages[locale] = `${baseUrl}${withLocale(locale, trip.paths[locale])}`;
-    });
-    return {
-      url: languages[routing.defaultLocale],
-      lastModified: trip.updatedAt ? new Date(trip.updatedAt) : new Date(),
-      alternates: { languages },
-    };
-  });
-
-  return [...pageEntries, ...tripEntries, ...blogPostEntries];
+  return [
+    // stałe strony z i18n/routing.js; wzorce z [slug] (podstrony wycieczek) są niżej, z CMS
+    ...Object.keys(routing.pathnames)
+      .filter((pathKey) => !pathKey.includes("["))
+      .flatMap((pathKey) => entries((l) => localizedPath(pathKey, l), pageDates[keys[pathKey]])),
+    ...trips.flatMap((trip) => entries((l) => withLocale(l, trip.paths[l]), trip.updatedAt)),
+    ...posts.flatMap((post) =>
+      entries((l) => withLocale(l, `/blog/${post.slugs[l]}`), post.updatedAt ?? post.publishedAt),
+    ),
+  ];
 }

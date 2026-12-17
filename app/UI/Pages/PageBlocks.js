@@ -17,6 +17,7 @@ import {
   WhyCards,
 } from "./ContentBlocks";
 import { hasText } from "@/lib/richtext";
+import { photoBackground } from "@/lib/images";
 import { FULL_WIDTH_BLOCKS } from "@/lib/pages";
 
 // Sekcje stałych stron z CMS (/admin → Strony). Sekcje z podstron wycieczek renderuje
@@ -174,15 +175,10 @@ function IconPoints({ block }) {
 }
 
 function PhotoBanner({ block }) {
-  const bg = block.background?.url;
   return (
     <section
-      className="min-h-[100vh] "
-      style={{
-        backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.3))${bg ? `, url("${bg}")` : ""}`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
+      className="photo-bg min-h-[100vh]"
+      style={photoBackground(block.background?.url, 0.3)}
     >
       <div className="text-center text-white xl:text-xl lg:w-3/4 mx-auto px-6 md:px-20 xl:px-32 2xl:px-44 py-16 md:py-20 2xl:py-24">
         {block.heading && (

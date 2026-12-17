@@ -4,7 +4,9 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { draftMode } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { redirectPath } from "@/lib/metadata";
+import JsonLd from "@/app/UI/JsonLd";
+import { SITE_URL, pageMetadata, redirectPath, withLocale } from "@/lib/metadata";
+import { breadcrumbs } from "@/lib/structured-data";
 import { getAllPosts, getLatestPosts as latestPosts, getPostSlugs, resolvePost } from "@/lib/blog";
 
 // Wpis bloga – treść z CMS (/admin → Blog). Nowe wpisy działają od razu (dynamicParams).
@@ -24,9 +26,6 @@ async function loadPost(slug, locale) {
 
 const getPost = async (slug, locale) => (await loadPost(slug, locale)).post ?? null;
 
-const getAllTranslationsForPost = async (post) =>
-  Object.entries(await getPostSlugs(post.id)).map(([locale, slug]) => ({ locale, slug }));
-
 function calculateReadingTime(html) {
   const text = html.replace(/<[^>]+>/g, " ");
   const words = text.trim().split(/\s+/).length;
@@ -41,29 +40,15 @@ export async function generateMetadata({ params }) {
   const post = await getPost(slug, currentLocale);
   if (!post) return {};
 
-  const allTranslations = await getAllTranslationsForPost(post);
-  const languages = { "x-default": `/blog/${post.slug}` };
-  allTranslations.forEach((t) => {
-    if (t.locale === "pl") languages["pl"] = `/blog/${t.slug}`;
-    else languages[t.locale] = `/${t.locale}/blog/${t.slug}`;
+  const slugs = await getPostSlugs(post.id);
+  return pageMetadata({
+    locale: currentLocale,
+    pathFor: (l) => withLocale(l, `/blog/${slugs[l]}`),
+    title: post.metaTitle || post.title,
+    description: post.metaDescription || post.excerpt || "",
+    image: post.coverImage,
+    type: "article",
   });
-
-  const canonical =
-    currentLocale === "pl"
-      ? `/blog/${post.slug}`
-      : `/${currentLocale}/blog/${post.slug}`;
-
-  return {
-    title: `${post.title} | Blog TrioTravel`,
-    description: post.excerpt || "",
-    openGraph: {
-      title: post.title,
-      description: post.excerpt || "",
-      images: post.coverImage ? [post.coverImage] : [],
-      type: "article",
-    },
-    alternates: { canonical, languages },
-  };
 }
 
 export default async function BlogPostPage({ params }) {
@@ -89,15 +74,18 @@ export default async function BlogPostPage({ params }) {
     image: post.coverImage || "",
     datePublished: post.publishedAt || post.createdAt,
     dateModified: post.updatedAt,
-    author: { "@type": "Organization", name: "TrioTravel" },
-    publisher: { "@type": "Organization", name: "TrioTravel" },
+    author: { "@type": "Organization", name: "Trio Travel", url: SITE_URL },
+    publisher: { "@type": "Organization", "@id": `${SITE_URL}/#firma`, name: "Trio Travel" },
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      <JsonLd data={schema} />
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Blog", path: withLocale(currentLocale, "/blog") },
+          { name: post.title, path: withLocale(currentLocale, `/blog/${post.slug}`) },
+        ])}
       />
 
       <article className="max-w-3xl mx-auto px-6 py-16 lg:py-24">

@@ -1,3 +1,4 @@
+import JsonLd from "@/app/UI/JsonLd";
 import SectionTitle from "@/app/UI/SectionTitle";
 import FormattedText from "./FormattedText";
 import InfoToggle from "./InfoToggle";
@@ -18,10 +19,7 @@ export default function FAQSection({ heading, intro, items = [] }) {
 
   return (
     <section className="max-w-3xl mx-auto">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={jsonLd} />
       {heading && <SectionTitle>{heading}</SectionTitle>}
       {hasText(intro) && (
         <p className="mt-3 text-center text-slate-600 md:text-lg">

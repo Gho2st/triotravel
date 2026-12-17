@@ -6,7 +6,7 @@ import Header from "@/app/UI/Header";
 import CtaLink from "@/app/UI/CtaLink";
 import PageBlocks from "./PageBlocks";
 import { getIsWinter, getPage } from "@/lib/cms";
-import { SITE_URL, localizedPath } from "@/lib/metadata";
+import { localizedPath, pageMetadata } from "@/lib/metadata";
 import { STATIC_PAGES } from "@/lib/pages";
 
 // Wspólny szablon stałych stron z CMS (/admin → Strony). Użycie w app/[locale]/.../page.js:
@@ -24,11 +24,13 @@ export function createCmsPage(key) {
   async function generateMetadata({ params }) {
     const { locale, page } = await load(params);
     if (!page) return {};
-    return {
+    return pageMetadata({
+      locale,
+      pathFor: (l) => localizedPath(pathKey, l),
       title: page.metaTitle || page.heading,
       description: page.metaDescription,
-      alternates: { canonical: `${SITE_URL}${localizedPath(pathKey, locale)}` },
-    };
+      image: page.heroImage?.url,
+    });
   }
 
   async function Page({ params }) {

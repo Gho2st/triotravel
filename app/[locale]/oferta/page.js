@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { draftMode } from "next/headers";
 import FlipBook from "./FlipBook";
 import { getPage } from "@/lib/cms";
-import { SITE_URL, localizedPath } from "@/lib/metadata";
+import { localizedPath, pageMetadata } from "@/lib/metadata";
 
 // Katalog oferty (kartkowany PDF). Pliki PDF i opis dla Google: /admin → Strony → „Oferta (PDF)”.
 async function load(params) {
@@ -14,11 +14,12 @@ async function load(params) {
 export async function generateMetadata({ params }) {
   const { locale, page } = await load(params);
   if (!page) return {};
-  return {
+  return pageMetadata({
+    locale,
+    pathFor: (l) => localizedPath("/oferta", l),
     title: page.metaTitle || page.heading,
     description: page.metaDescription,
-    alternates: { canonical: `${SITE_URL}${localizedPath("/oferta", locale)}` },
-  };
+  });
 }
 
 export default async function Oferta({ params }) {

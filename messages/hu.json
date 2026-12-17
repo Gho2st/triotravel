@@ -242,7 +242,8 @@
       "header": "Kiemelt",
       "button": "Olvass tovább...",
       "error": "Nincsenek elérhető cikkek"
-    }
+    },
+    "metaDescription": "Tippek egy zakopanei utazási irodától: túraútvonalak, Kasprowy, Morskie Oko, termálfürdők, Dunajec-tutajozás, ötletek családoknak és pároknak."
   },
   "hero": {
     "button": "Megnézem",
@@ -288,8 +289,8 @@
   },
   "metadata": {
     "homepage": {
-      "title": "Zakopanei Utazási Iroda: Kirándulások, Szánkózás, Tutajozás - Trio Travel",
-      "description": "A Trio Travel utazási iroda egynapos kirándulásokat, szánkózásokat, Dunajec tutajozást és személyszállítást kínál Zakopanéban. Szívélyesen meghívunk, hogy ismerkedj meg ajánlatunkkal."
+      "title": "Zakopanei utazási iroda: kirándulások, szánkózás | Trio Travel",
+      "description": "Egynapos kirándulások, szánkózás, tutajozás a Dunajecen és személyszállítás Zakopanéból. Ismerd meg a Trio Travel ajánlatát!"
     },
     "kontakt": {
       "title": "Kapcsolat a Trio Travellel Zakopanéban - Hívj vagy Írj",
@@ -297,7 +298,7 @@
     },
     "polityka-cookies": {
       "title": "Süti szabályzatunk",
-      "description": "Tudd meg, hogyan használunk sütiket a triotravel.pl oldalon, hogy a legjobb élményt nyújtsuk, személyre szabjuk a tartalmat és elemezzük a weboldal forgalmát. Nézd meg, hogyan kezelheted a süti beállításokat!"
+      "description": "Hogyan használunk sütiket a triotravel.pl oldalon, és hogyan módosíthatod a süti-beállításokat."
     }
   },
   "trip": {

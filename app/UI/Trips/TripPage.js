@@ -1,24 +1,26 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { draftMode } from "next/headers";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Gallery from "@/app/UI/Gallery";
 import CtaLink from "@/app/UI/CtaLink";
+import JsonLd from "@/app/UI/JsonLd";
 import SectionTitle from "@/app/UI/SectionTitle";
 import TripBlocks, { BLOCK_STACK } from "@/app/UI/Trips/TripBlocks";
 import TripHero, { BookingBar } from "@/app/UI/Trips/TripHero";
 import RelatedTrips from "@/app/UI/Trips/RelatedTrips";
 import FormattedText from "@/app/UI/Trips/FormattedText";
-import { SITE_URL, redirectPath } from "@/lib/metadata";
+import { localizedPath, pageMetadata, redirectPath, withLocale } from "@/lib/metadata";
 import { hasText } from "@/lib/richtext";
+import { breadcrumbs } from "@/lib/structured-data";
 import { tripFacts } from "@/lib/trip-facts";
 import { PAGE_PATHS, getAllTripPages, getCompany, getIsWinter, getTripPaths, resolveTrip } from "@/lib/cms";
 
 // Wspólny szablon podstrony z CMS (/admin → Wycieczki → zakładka „Podstrona”) –
 // dla wycieczek (/wycieczki-jednodniowe/[slug]) i kuligów (/kuligi/[slug]).
 
-const withLocale = (locale, path) =>
-  locale === routing.defaultLocale ? path : `/${locale}${path}`;
+// zdjęcie na górze podstrony (i w podglądzie linku), wg sezonu
+const heroImage = (trip, isWinter) => trip.heroImage || (isWinter && trip.imageWinter) || trip.imageSummer;
 
 // link z YouTube (watch?v=, youtu.be/, /embed/) -> adres odtwarzacza
 export function youtubeEmbed(url = "") {
@@ -45,16 +47,14 @@ export function createTripRoute(kind) {
     if (!trip) return {};
 
     const paths = await getTripPaths(trip.id);
-    const languages = Object.fromEntries(
-      routing.locales.map((l) => [l, `${SITE_URL}${withLocale(l, paths[l])}`]),
-    );
-    languages["x-default"] = languages[routing.defaultLocale];
-
-    return {
+    const image = heroImage(trip, await getIsWinter());
+    return pageMetadata({
+      locale,
+      pathFor: (l) => withLocale(l, paths[l]),
       title: trip.metaTitle || trip.heading || trip.title,
       description: trip.metaDescription || trip.excerpt,
-      alternates: { canonical: languages[locale], languages },
-    };
+      image: image?.url,
+    });
   }
 
   async function Page({ params }) {
@@ -65,15 +65,27 @@ export function createTripRoute(kind) {
     if (redirectTo) permanentRedirect(redirectPath(withLocale(locale, redirectTo)));
     if (!trip) notFound();
 
-    const [isWinter, company] = await Promise.all([getIsWinter(), getCompany(locale)]);
-    const image = trip.heroImage || (isWinter && trip.imageWinter) || trip.imageSummer;
+    const [isWinter, company, nav] = await Promise.all([
+      getIsWinter(),
+      getCompany(locale),
+      getTranslations({ locale, namespace: "nav.links" }),
+    ]);
+    const image = heroImage(trip, isWinter);
     const video = trip.heroVideo ? youtubeEmbed(trip.heroVideo) : null;
     const facts = tripFacts(trip.layout);
     const gallery = (trip.gallery ?? []).filter((m) => m?.url);
     const here = withLocale(locale, routing.pathnames[PAGE_PATHS[kind]][locale].replace("[slug]", slug));
 
+    const [listName, listPath] = kind === "sleigh" ? ["link2", "/kuligi"] : ["link1", "/wycieczki-jednodniowe"];
+
     return (
       <>
+        <JsonLd
+          data={breadcrumbs([
+            { name: nav(listName), path: localizedPath(listPath, locale) },
+            { name: trip.heading || trip.title, path: here },
+          ])}
+        />
         {draft && (
           <div className="sticky top-0 z-50 bg-amber-400 text-black text-center text-sm py-2 px-4">
             Podgląd z panelu CMS – widzisz wersję roboczą, której klienci jeszcze nie widzą.{" "}

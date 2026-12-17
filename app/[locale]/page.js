@@ -6,7 +6,9 @@ import Why from "../UI/Homepage/Why";
 import Services from "../UI/Homepage/Services";
 import Reviews from "../UI/Reviews";
 import FacebookPosts from "../UI/Homepage/FacebookPosts";
+import JsonLd from "../UI/JsonLd";
 import { createMetadata } from "@/lib/metadata";
+import { travelAgency } from "@/lib/structured-data";
 import {
   getCarouselItems,
   getCompany,
@@ -21,16 +23,18 @@ export const generateMetadata = createMetadata("metadata.homepage", "/");
 // Usługi, Opinie, Sekcja Kasprowy), karuzelę w „Ustawienia sezonu”, kontakt w „Dane firmy”.
 export default async function Home({ params }) {
   const { locale } = await params;
-  const [home, slides, carousel, kasprowy, company] = await Promise.all([
+  const [home, slides, carousel, kasprowy, company, companyPl] = await Promise.all([
     getHomepage(locale),
     getHeroSlides(locale),
     getCarouselItems(locale),
     getTripImage(locale, "kasprowy"),
     getCompany(locale),
+    getCompany("pl"),
   ]);
 
   return (
     <>
+      <JsonLd data={travelAgency(companyPl)} />
       <Hero slides={slides} company={company} />
       <About data={home.about ?? {}} />
       <Offer items={carousel} />

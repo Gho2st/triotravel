@@ -133,8 +133,20 @@ export const Pages = {
         {
           label: "SEO (Google)",
           fields: [
-            { name: "metaTitle", type: "text", label: "Tytuł w Google", localized: true },
-            { name: "metaDescription", type: "textarea", label: "Opis w Google", localized: true },
+            {
+              name: "metaTitle",
+              type: "text",
+              label: "Tytuł w Google",
+              localized: true,
+              admin: { description: "Do ok. 60 znaków – dłuższy Google utnie. Puste = nagłówek strony." },
+            },
+            {
+              name: "metaDescription",
+              type: "textarea",
+              label: "Opis w Google",
+              localized: true,
+              admin: { description: "Do ok. 155 znaków – dłuższy Google utnie." },
+            },
           ],
         },
       ],

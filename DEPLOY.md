@@ -52,5 +52,8 @@ na automatyczne zmiany tylko na `localhost`, więc `npm run dev` z adresem Neona
 | Szablon podstrony wycieczki/kuligu | `app/UI/Trips/TripPage.js`, `app/UI/Trips/TripBlocks.js` |
 | Stałe strony (transport, Kasprowy, listy, atrakcje, partnerzy, rezerwacje, oferta) | `lib/pages.js` (adresy), `app/UI/Pages/` (szablon i sekcje), CMS: Strony |
 | Nowa stała strona | dopisz klucz w `lib/pages.js`, `page.js` z `createCmsPage("klucz")`, migracja (`migrate:create`) |
+| SEO: tytuły, opisy, hreflang, podgląd linków | `lib/metadata.js`; teksty w CMS („SEO (Google)”) i `messages/` (`metadata`) |
+| SEO: dane firmy i ścieżki stron dla Google (schema.org) | `lib/structured-data.js` |
+| Mniejsze kopie zdjęć (640 i 1200 px) | `lib/images.js` – robią się przy wgrywaniu; zmiana szerokości = trzeba dorobić kopie starych zdjęć |
 | Polityka cookies | w kodzie (`app/[locale]/polityka-cookies`) – zmienia się razem z kodem narzędzi analitycznych |
 | Automatyczne tłumaczenie | `lib/translate.js`, `cms/hooks/autoTranslate.js` |

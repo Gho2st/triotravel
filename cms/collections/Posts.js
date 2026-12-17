@@ -39,6 +39,27 @@ export const Posts = {
       label: "Zajawka (na liście wpisów i w Google)",
       localized: true,
     },
+    {
+      type: "collapsible",
+      label: "SEO (Google) – opcjonalnie",
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: "metaTitle",
+          type: "text",
+          label: "Tytuł w Google",
+          localized: true,
+          admin: { description: "Krótki, do ok. 60 znaków – dłuższy Google utnie. Puste = tytuł wpisu." },
+        },
+        {
+          name: "metaDescription",
+          type: "textarea",
+          label: "Opis w Google",
+          localized: true,
+          admin: { description: "Do ok. 155 znaków. Puste = zajawka." },
+        },
+      ],
+    },
     { name: "coverImage", type: "upload", relationTo: "media", label: "Zdjęcie główne" },
     {
       name: "content",

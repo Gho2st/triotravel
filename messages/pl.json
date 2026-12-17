@@ -242,7 +242,8 @@
       "header": "Wyróżnione",
       "button": "Czytaj więcej...",
       "error": "Brak dostępnych artykułów"
-    }
+    },
+    "metaDescription": "Porady lokalnego biura z Zakopanego: szlaki, Kasprowy, Morskie Oko, termy, spływ Dunajcem i pomysły na wyjazd z dziećmi lub we dwoje."
   },
   "hero": {
     "button": "Zobacz",
@@ -297,7 +298,7 @@
     },
     "polityka-cookies": {
       "title": "Nasza Polityka Cookies",
-      "description": "Dowiedz się, jak używamy plików cookies na triotravel.pl, aby zapewnić Ci najlepsze doświadczenie, personalizować treści i analizować ruch na stronie. Sprawdź, jak możesz zarządzać ustawieniami cookies!"
+      "description": "Jak używamy plików cookies na triotravel.pl i jak możesz zmienić ich ustawienia."
     }
   },
   "trip": {

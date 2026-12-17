@@ -54,6 +54,7 @@ export default function LocaleSwitcher() {
             svg
             style={{ width: "1.5em", height: "1.5em", marginRight: "0.25em" }}
             title={locale.toUpperCase()}
+            alt=""
           />
           <span className="ml-1">{locale.toUpperCase()}</span>
         </span>
@@ -95,6 +96,7 @@ export default function LocaleSwitcher() {
                     marginRight: "0.25em",
                   }}
                   title={cur.toUpperCase()}
+                  alt=""
                 />
                 <span className="ml-2">{cur.toUpperCase()}</span>
               </span>

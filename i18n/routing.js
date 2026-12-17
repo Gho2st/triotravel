@@ -5,6 +5,9 @@ export const routing = defineRouting({
   locales: ["pl", "en", "de", "ar", "hu", "es"],
   defaultLocale: "pl",
   localePrefix: "as-needed",
+  // adresy w innych językach podaje kod strony (lib/metadata.js) i sitemapa; next-intl nie zna
+  // przetłumaczonych końcówek adresów wycieczek i wpisów, więc podawałby Google błędne
+  alternateLinks: false,
 
   pathnames: {
     "/": { pl: "/", en: "/", de: "/", ar: "/", hu: "/", es: "/" },

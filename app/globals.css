@@ -23,10 +23,16 @@ body {
   overflow-x: hidden !important;
 }
 
-.bg-img {
-  background-size: cover; /* dostosowuje rozmiar obrazu */
-  background-position: center; /* wyśrodkowuje obraz */
-  height: 100vh; /* przykładowa wysokość */
+/* ściemnione zdjęcie w tle; zmienne ustawia photoBackground() z lib/images.js */
+.photo-bg {
+  --photo-dim: linear-gradient(to bottom, rgb(0 0 0 / 0.5), rgb(0 0 0 / var(--photo-shade, 0.5)));
+  background: var(--photo-dim), var(--photo-sm, none) center / cover;
+}
+
+@media (min-width: 768px) {
+  .photo-bg {
+    background: var(--photo-dim), var(--photo, none) center / cover;
+  }
 }
 
 /* the slides */
